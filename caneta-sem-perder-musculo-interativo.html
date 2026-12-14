@@ -46,7 +46,17 @@ h1 .gr{background:linear-gradient(transparent 62%,var(--lime) 62%)}
 .btn-coral{background:var(--coral);color:#fff;box-shadow:0 12px 26px rgba(255,107,74,.35)}
 .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.badges span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.88rem;font-weight:700}
+.badges span,.badges a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.88rem;font-weight:700}
+.badges a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.badges a:hover,.badges a:active{background:var(--surface2);border-color:var(--teal2)}
+.badges a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+section[id],div[id]{scroll-margin-top:100px}
+@media(max-width:760px){section[id],div[id]{scroll-margin-top:262px}}
+#exTitle{scroll-margin-top:112px;border-radius:14px;padding:6px 10px;margin-left:-10px}
+@media(max-width:760px){#exTitle{scroll-margin-top:274px}}
+#exTitle.flash{animation:planFlash 1.1s ease}
+@keyframes planFlash{0%,55%{background:var(--lime);color:var(--lime-ink)}100%{background:transparent}}
 .hero-img{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);position:relative}
 .hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.4}
 @media(min-width:860px){.hero-img img{aspect-ratio:4/4.7}}
@@ -207,8 +217,9 @@ footer .brand{font-family:Sora;font-weight:800;font-size:1.2rem;margin-bottom:8p
 .remind-banner b{font-family:Sora,sans-serif;display:block;font-size:1.1rem;color:var(--lime)}
 .remind-banner button{flex:0 0 auto;background:var(--lime);color:var(--lime-ink);border:none;border-radius:12px;padding:12px 18px;font-weight:800}
 .diet-toggle{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 4px}
-.diet-toggle button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:800;font-size:1rem}
+.diet-toggle button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:14px 22px;font-weight:800;font-size:1rem;min-height:54px;flex:1 1 160px;cursor:pointer}
 .diet-toggle button.on{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.diet-toggle button:active{transform:scale(.98)}
 .diet-toggle button.on.vegan{background:#2e7d1e;border-color:#2e7d1e}
 .food[hidden]{display:none}
 .leaf-box{display:grid;gap:20px;align-items:center;background:var(--surface2);border-radius:24px;padding:22px;margin-top:22px}
@@ -305,8 +316,8 @@ footer .brand{font-family:Sora;font-weight:800;font-size:1.2rem;margin-bottom:8p
       <a class="btn btn-ghost" href="#cardapio">Ver o cardápio de 7 dias</a>
     </div>
     <div class="badges">
-      <span>📱 Versão interativa + PDF</span><span>🥚 Comida barata de verdade</span><span>🌱 Cardápio vegano também</span><span>🥗 Folhas e salada todo dia</span><span>🍽️ Dietas orgânicas e comuns</span><span>📍 Feiras orgânicas: capitais, interior e litoral</span>
-      <span>⏰ Horários e lembretes do dia</span><span>🏠 Treino em casa, 15 min</span><span>🤸 Calistenia, sem equipamento</span><span>🏋️ Ficha de academia A e B</span><span>💧 Controle de água e sono</span><span>📸 Foto de progresso semanal</span><span>🛡️ Garantia de 7 dias</span>
+      <a href="#comprar">📱 Versão interativa + PDF</a><a href="#monte">🥚 Comida barata de verdade</a><a href="#vegano">🌱 Cardápio vegano também</a><a href="#vegano">🥗 Folhas e salada todo dia</a><a href="#dietas">🍽️ Dietas orgânicas e comuns</a><a href="#feiras">📍 Feiras orgânicas: capitais, interior e litoral</a>
+      <a href="#horarios">⏰ Horários e lembretes do dia</a><a href="#treino" data-mode="casa" aria-label="Abrir o treino em casa">🏠 Treino em casa, 15 min ›</a><a href="#treino" data-mode="calistenia" aria-label="Abrir o treino de calistenia">🤸 Calistenia, sem equipamento ›</a><a href="#treino" data-mode="A" aria-label="Abrir a ficha de academia">🏋️ Ficha de academia A e B ›</a><a href="#cuidados">💧 Controle de água e sono</a><a href="#cuidados">📸 Foto de progresso semanal</a><a href="#comprar">🛡️ Garantia de 7 dias</a>
     </div>
   </div>
   <div class="hero-img">
@@ -712,6 +723,7 @@ footer .brand{font-family:Sora;font-weight:800;font-size:1.2rem;margin-bottom:8p
         <button type="button" id="modeCalistenia" aria-pressed="false">🤸 Calistenia (peso do corpo)</button>
         <button type="button" id="modeAcademia" aria-pressed="false">🏋️ Na academia (ficha)</button>
       </div>
+      <p class="muted" style="margin-top:10px;font-weight:700">👆 Toque num botão: a lista de exercícios abre logo abaixo.</p>
       <div class="row-btns" id="fichaBtns" role="group" aria-label="Qual ficha de academia" hidden>
         <button class="chip-btn on" type="button" data-ficha="A" aria-pressed="true">Ficha A · pernas, peito e costas</button>
         <button class="chip-btn" type="button" data-ficha="B" aria-pressed="false">Ficha B · posterior, costas e ombros</button>
@@ -1199,7 +1211,7 @@ footer .brand{font-family:Sora;font-weight:800;font-size:1.2rem;margin-bottom:8p
     });
     $("copyFichaMsg").textContent="";
   }
-  function setMode(key){
+  function setMode(key,open){
     planKey=key;
     var gym=(key==="A"||key==="B");
     $("modeCasa").className=(key==="casa")?"on":""; $("modeCasa").setAttribute("aria-pressed",key==="casa"?"true":"false");
@@ -1212,12 +1224,27 @@ footer .brand{font-family:Sora;font-weight:800;font-size:1.2rem;margin-bottom:8p
       });
     }
     renderPlan();
+    if(open){
+      var t=$("exTitle");
+      t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
+      var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var far=Math.abs(t.getBoundingClientRect().top)>window.innerHeight*1.5;
+      t.scrollIntoView({behavior:(reduced||far)?"instant":"smooth",block:"start"});
+    }
   }
-  $("modeCasa").addEventListener("click",function(){ setMode("casa"); });
-  $("modeCalistenia").addEventListener("click",function(){ setMode("calistenia"); });
-  $("modeAcademia").addEventListener("click",function(){ setMode((planKey==="A"||planKey==="B")?planKey:"A"); });
+  $("modeCasa").addEventListener("click",function(){ setMode("casa",true); });
+  $("modeCalistenia").addEventListener("click",function(){ setMode("calistenia",true); });
+  $("modeAcademia").addEventListener("click",function(){ setMode((planKey==="A"||planKey==="B")?planKey:"A",true); });
   document.querySelectorAll("[data-ficha]").forEach(function(b){
-    b.addEventListener("click",function(){ setMode(b.getAttribute("data-ficha")); });
+    b.addEventListener("click",function(){ setMode(b.getAttribute("data-ficha"),true); });
+  });
+  /* Selos do topo (ex.: "Calistenia, sem equipamento") abrem o treino certo */
+  document.querySelectorAll("[data-mode]").forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      setMode(a.getAttribute("data-mode"),true);
+      try{ history.replaceState(null,"","#treino"); }catch(e){}
+    });
   });
   $("copyFicha").addEventListener("click",function(){
     var plan=PLANS[planKey];

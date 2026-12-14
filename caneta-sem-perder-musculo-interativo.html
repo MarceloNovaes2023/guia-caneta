@@ -368,13 +368,46 @@ details p{font-size:1.02rem;line-height:1.6}
 .care-card{min-width:0}
 .sleep-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .sleep-grid label,.sleep-grid input[type=time]{min-width:0}
+/* Painel Monte seu dia: categorias, busca, totais ao vivo e alimento próprio */
+.day-totals{position:sticky;top:calc(var(--nav-h,64px) + 8px);z-index:20;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--teal);color:#eef7ec;border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+.day-totals b{font-family:Sora,sans-serif;font-size:1.7rem;color:var(--lime);line-height:1.1}
+.day-totals span{display:block;font-size:.92rem;color:#c2dcd2;font-weight:700}
+.day-totals .meta-mini{margin-left:auto;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px}
+.plate-check{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.plate-check span{border:2px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:800;background:var(--surface);color:var(--muted)}
+.plate-check span.done{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.food-search{margin-top:20px}
+.food-count{font-weight:800;margin-top:12px}
+.food-cat{grid-column:1/-1;font-size:1.3rem;margin-top:14px}
+.food-cat[hidden]{display:none}
+.food{border:2px solid transparent}
+.food.selected{border-color:var(--teal2);background:var(--surface)}
+@media(prefers-color-scheme:dark){.food.selected{border-color:var(--lime)}}
+.food .info span{display:block}
+.custom-food{margin-top:26px;background:var(--surface2);border-radius:20px;padding:20px}
+.custom-food h3{font-size:1.35rem;margin-bottom:6px}
+.custom-grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:760px){.custom-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.custom-grid label{font-weight:800;display:block}
+.custom-grid input[type=text],.custom-grid input[type=number],.custom-grid select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;margin-top:6px}
+.custom-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px}
+.vegan-check{display:flex;align-items:center;gap:10px;font-weight:800;min-height:52px;cursor:pointer}
+.vegan-check input{width:28px;height:28px;accent-color:var(--teal2)}
+.plate-summary{margin-top:24px;background:var(--teal);color:#eef7ec;border-radius:20px;padding:20px}
+.plate-summary h3{font-size:1.35rem}
+.plate-summary .plate-totals{font-family:Sora,sans-serif;font-weight:800;font-size:1.15rem;color:var(--lime);margin-top:8px}
+#plateList{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#plateList span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 13px;font-weight:700}
+#plateList .empty{background:none;border:none;padding:0;color:#c2dcd2}
+#plateHint{margin-top:12px;color:#c2dcd2;font-weight:600}
+@media(max-width:560px){.day-totals{gap:6px 16px;padding:11px 14px}.day-totals b{font-size:1.4rem}.day-totals span{font-size:.84rem}.day-totals .meta-mini{margin-left:0;padding:6px 11px;font-size:.92rem}}
 @media print{nav,.cta-row,.row-btns,.tabs,.remind-banner{display:none}section{padding:24px 0}}
 </style>
 </head>
 <body>
 <nav aria-label="Seções do guia"><div class="wrap">
   <a href="#meta">Sua meta</a><a href="#monte">Monte seu dia</a><a href="#cardapio">Cardápio</a>
-  <a href="#vegano">🌱 Vegano e saladas</a><a href="#organicos">🥬 Orgânicos</a><a href="#feiras">📍 Feiras orgânicas</a><a href="#dietas">🍽️ Dietas</a><a href="#horarios">Horários</a><a href="#treino">Treino</a><a href="#planner">30 dias</a><a href="#cuidados">💧 Água, sono e foto</a><a href="#mulheres">🌸 Mulheres 40+, 50+ e 60+</a><a href="#comprar" class="buy">Quero o guia</a>
+  <a href="#vegano">🌱 Vegano e saladas</a><a href="#doces">🍰 Doces veganos</a><a href="#organicos">🥬 Orgânicos</a><a href="#feiras">📍 Feiras orgânicas</a><a href="#dietas">🍽️ Dietas</a><a href="#horarios">Horários</a><a href="#treino">Treino</a><a href="#planner">30 dias</a><a href="#cuidados">💧 Água, sono e foto</a><a href="#mulheres">🌸 Mulheres 40+, 50+ e 60+</a><a href="#comprar" class="buy">Quero o guia</a>
 </div></nav>
 
 <header class="hero"><div class="wrap hero-grid">
@@ -387,7 +420,7 @@ details p{font-size:1.02rem;line-height:1.6}
       <a class="btn btn-ghost" href="#cardapio">Ver o cardápio de 7 dias</a>
     </div>
     <div class="badges">
-      <a href="#comprar">📱 Versão interativa + PDF</a><a href="#monte">🥚 Comida barata de verdade</a><a href="#vegano">🌱 Cardápio vegano também</a><a href="#vegano">🥗 Folhas e salada todo dia</a><a href="#dietas">🍽️ Dietas orgânicas e comuns</a><a href="#feiras">📍 Feiras orgânicas: capitais, interior e litoral</a>
+      <a href="#comprar">📱 Versão interativa + PDF</a><a href="#monte">🥚 Comida barata de verdade</a><a href="#vegano">🌱 Cardápio vegano também</a><a href="#vegano">🥗 Folhas e salada todo dia</a><a href="#doces">🍰 Doces veganos saudáveis</a><a href="#dietas">🍽️ Dietas orgânicas e comuns</a><a href="#feiras">📍 Feiras orgânicas: capitais, interior e litoral</a>
       <a href="#horarios">⏰ Horários e lembretes do dia</a><a href="#treino" data-mode="casa" aria-label="Abrir o treino em casa">🏠 Treino em casa, 15 min ›</a><a href="#treino" data-mode="calistenia" aria-label="Abrir o treino de calistenia">🤸 Calistenia, sem equipamento ›</a><a href="#treino" data-mode="A" aria-label="Abrir a ficha de academia">🏋️ Ficha de academia A e B ›</a><a href="#cuidados">💧 Controle de água e sono</a><a href="#cuidados">📸 Foto de progresso semanal</a><a href="#mulheres">🌸 Mulheres 40+, 50+ e 60+ ›</a><a href="#comprar">🛡️ Garantia de 7 dias</a>
     </div>
   </div>
@@ -460,24 +493,63 @@ details p{font-size:1.02rem;line-height:1.6}
 </div></section>
 
 <section id="monte" style="padding-top:8px"><div class="wrap">
-  <h2>2 · Monte seu dia e veja a meta encher</h2>
-  <p class="sub">Toque no <b>+</b> pra adicionar os alimentos do seu dia. A barra mostra quanto falta pra proteger seu músculo.</p>
+  <h2>2 · Monte seu dia do seu jeito — e veja a proteína e as calorias</h2>
+  <p class="sub">Aqui quem escolhe é você: <b>proteína</b>, <b>salada e folhas</b> (escarola no lugar da rúcula, espinafre, agrião…), <b>legumes e vegetais</b> (brócolis, couve-flor, abobrinha…), <b>acompanhamento</b> (batata-doce, mandioca, quinoa…), <b>fruta</b> e até um <b>docinho vegano</b>. Toque no <b>+</b> e no <b>−</b>: a <b>proteína total</b> e as <b>calorias do dia</b> somam na hora, aqui em cima do painel.</p>
   <div class="tool">
-    <div class="progress-line"><span id="totalTxt">0 g de proteína</span><span id="metaTxt" class="muted">meta: 90 g</span></div>
-    <div class="progress" role="progressbar" aria-label="Progresso da meta de proteína" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
-    <div class="feedback" id="feedback">Comece pelo café da manhã: 2 ovos já são 12 g. Toque no + e veja a barra andar. 👇</div>
-    <div class="row-btns" role="group" aria-label="Filtrar alimentos">
-      <button class="chip-btn on" type="button" data-filter="all">Todos os alimentos</button>
-      <button class="chip-btn" type="button" data-filter="trad">Tradicional</button>
-      <button class="chip-btn" type="button" data-filter="vegan">🌱 Só vegano</button>
+    <div class="day-totals" aria-live="polite">
+      <div><b id="totalTxt">0 g</b><span>de proteína no dia</span></div>
+      <div><b id="kcalTxt">0 kcal</b><span>calorias do dia montado</span></div>
+      <div class="meta-mini" id="metaTxt">meta: 90 g</div>
     </div>
+    <div class="progress" role="progressbar" aria-label="Progresso da meta de proteína" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
+    <div class="feedback" id="feedback">Comece pelo café da manhã: 2 ovos já são 12 g. Toque no + e veja a barra, a proteína e as calorias andarem. 👇</div>
+    <div class="plate-check" id="plateCheck" aria-label="O que já tem no seu dia">
+      <span data-check="proteina">○ Proteína</span><span data-check="salada">○ Salada ou folha</span><span data-check="legume">○ Legume</span><span data-check="acomp">○ Acompanhamento</span><span data-check="fruta">○ Fruta</span><span data-check="doce">○ Docinho vegano (se quiser)</span>
+    </div>
+    <label for="foodSearch" style="font-weight:800;display:block;margin-top:22px">🔎 Procurar um alimento</label>
+    <input class="fair-search food-search" id="foodSearch" type="search" inputmode="search" placeholder="Ex.: escarola, brócolis, batata-doce, espinafre, tofu, brigadeiro vegano…" autocomplete="off" style="margin-top:8px">
+    <div class="row-btns" role="group" aria-label="Filtrar alimentos por tipo">
+      <button class="chip-btn on" type="button" data-filter="popular" aria-pressed="true">⭐ Mais usados</button>
+      <button class="chip-btn" type="button" data-filter="all" aria-pressed="false">Todos</button>
+      <button class="chip-btn" type="button" data-filter="proteina" aria-pressed="false">🍗 Proteínas</button>
+      <button class="chip-btn" type="button" data-filter="salada" aria-pressed="false">🥗 Saladas e folhas</button>
+      <button class="chip-btn" type="button" data-filter="legume" aria-pressed="false">🥦 Legumes e vegetais</button>
+      <button class="chip-btn" type="button" data-filter="acomp" aria-pressed="false">🍠 Acompanhamentos</button>
+      <button class="chip-btn" type="button" data-filter="fruta" aria-pressed="false">🍌 Frutas</button>
+      <button class="chip-btn" type="button" data-filter="doce" aria-pressed="false">🍰 Doces veganos</button>
+      <button class="chip-btn" type="button" data-filter="vegan" aria-pressed="false">🌱 Só vegano</button>
+    </div>
+    <p class="food-count" id="foodCount" role="status"></p>
     <div class="foods" id="foods"></div>
+    <p class="feedback" id="foodEmpty" hidden>Não achei esse alimento na lista. Sem problema: adicione o seu aqui embaixo, do seu jeito. 👇</p>
+    <form class="custom-food" id="customFoodForm">
+      <h3>➕ Não achou o que você gosta? Coloque o seu</h3>
+      <p class="muted">Escreva o alimento do seu jeito — ele entra no painel já marcado no seu dia, com a proteína e as calorias que você informar. Não sabe os números? Deixe 0 e ajuste depois.</p>
+      <div class="custom-grid">
+        <div><label for="customName">Nome do alimento</label><input type="text" id="customName" maxlength="60" placeholder="Ex.: escarola refogada da feira" autocomplete="off"></div>
+        <div><label for="customCat">Tipo</label><select id="customCat">
+          <option value="proteina">🍗 Proteína</option><option value="salada" selected>🥗 Salada ou folha</option><option value="legume">🥦 Legume</option><option value="acomp">🍠 Acompanhamento</option><option value="fruta">🍌 Fruta</option><option value="doce">🍰 Doce vegano</option>
+        </select></div>
+        <div><label for="customProtein">Proteína (g)</label><input type="number" id="customProtein" min="0" max="80" step="1" inputmode="numeric" placeholder="0"></div>
+        <div><label for="customKcal">Calorias (kcal)</label><input type="number" id="customKcal" min="0" max="1500" step="5" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="custom-row">
+        <label class="vegan-check"><input type="checkbox" id="customVegan" aria-label="É vegano"> 🌱 É vegano</label>
+        <button class="btn btn-coral" type="submit">Adicionar ao meu dia</button>
+      </div>
+    </form>
+    <div class="plate-summary">
+      <h3>🍽️ Seu dia montado</h3>
+      <p class="plate-totals" id="plateTotals">0 g de proteína · 0 kcal</p>
+      <div id="plateList"><span class="empty">Ainda nada por aqui. Toque no + dos alimentos que você gosta.</span></div>
+      <p id="plateHint">Um dia completo tem proteína + salada ou folha + legume + acompanhamento. Troque qualquer item pelo que você prefere — escarola no lugar da rúcula, por exemplo.</p>
+    </div>
     <div class="row-btns">
-      <button class="chip-btn" id="exemplo" type="button">✨ Dia tradicional pronto (82 g)</button>
-      <button class="chip-btn" id="exemploVegano" type="button">🌱 Dia vegano pronto (79 g)</button>
+      <button class="chip-btn" id="exemplo" type="button">✨ Dia tradicional pronto (90 g · ≈1.130 kcal)</button>
+      <button class="chip-btn" id="exemploVegano" type="button">🌱 Dia vegano pronto (88 g · ≈1.095 kcal)</button>
       <button class="chip-btn" id="limpar" type="button">Limpar</button>
     </div>
-    <p class="note muted">Valores aproximados de proteína por porção, como na tabela do PDF.</p>
+    <p class="note muted">Proteína e calorias aproximadas por porção, arredondadas — servem pra você enxergar o dia montado. A meta do guia é a <b>proteína</b>; as calorias são referência, não uma dieta fechada: a quantidade total certa pra você quem ajusta é seu médico ou nutricionista. Comer quase nada também perde músculo.</p>
   </div>
 </div></section>
 
@@ -495,10 +567,11 @@ details p{font-size:1.02rem;line-height:1.6}
     <div class="swap"><b>🍗 Proteína do almoço</b>Frango ↔ carne moída magra ↔ sardinha ↔ atum ↔ peixe</div>
     <div class="swap"><b>🥚 Ovo de todo jeito</b>Mexido ↔ omelete ↔ cozido</div>
     <div class="swap"><b>🥛 Lanche</b>Iogurte natural ↔ leite ↔ queijo branco</div>
-    <div class="swap"><b>🍚 Acompanhamento</b>Arroz ↔ batata cozida ↔ mandioca (porção pequena)</div>
+    <div class="swap"><b>🍠 Acompanhamento</b>Batata-doce ↔ arroz ↔ mandioca ↔ inhame ↔ quinoa (porção pequena)</div>
     <div class="swap"><b>🫘 Fibra</b>Feijão ↔ lentilha ↔ grão-de-bico</div>
     <div class="swap"><b>🍌 Fruta</b>Banana ↔ maçã ↔ laranja — a que estiver barata</div>
-    <div class="swap"><b>🥗 Folhas da salada</b>Alface ↔ rúcula ↔ couve crua fatiada ↔ espinafre — misture 2 tipos e varie na semana</div>
+    <div class="swap"><b>🥗 Folhas da salada</b>Escarola ↔ espinafre ↔ alface ↔ rúcula ↔ agrião ↔ couve crua fatiada — escolha a que você gosta, misture 2 tipos e varie na semana</div>
+    <div class="swap"><b>🥦 Legumes e vegetais</b>Brócolis ↔ couve-flor ↔ abobrinha ↔ vagem ↔ abóbora ↔ beterraba — no vapor, refogados ou assados</div>
     <div class="swap"><b>🌱 Proteína vegana</b>Tofu ↔ tempeh ↔ proteína de soja (PTS) ↔ lentilha ↔ grão-de-bico ↔ edamame</div>
     <div class="swap"><b>🍋 Tempero da salada</b>Azeite + limão + sal ↔ vinagre + mostarda — evite molho cremoso pronto, que pesa e enjoa</div>
   </div>
@@ -527,7 +600,7 @@ details p{font-size:1.02rem;line-height:1.6}
       <p>Salada não é enfeite: é fibra pro intestino (que a caneta deixa preguiçoso), volume no prato e vitamina — quase sem caloria. Mas tem uma ordem que protege seu músculo:</p>
       <ul>
         <li><b>1º a proteína, 2º a salada.</b> Com pouco apetite, quem enche o prato só de folha fica sem proteína — e perde músculo.</li>
-        <li><b>Um prato de folhas no almoço e no jantar:</b> alface, rúcula, couve ou espinafre + tomate, cenoura ou pepino.</li>
+        <li><b>Um prato de folhas no almoço e no jantar:</b> escarola, espinafre, alface, rúcula, agrião ou couve + tomate, cenoura, pepino e brócolis.</li>
         <li><b>Tempere com azeite e limão.</b> O limão (vitamina C) ainda ajuda a absorver o ferro do feijão, da lentilha e das folhas verdes.</li>
         <li><b>Lave bem as folhas</b> e guarde já lavadas na geladeira: salada pronta é salada comida.</li>
       </ul>
@@ -544,12 +617,41 @@ details p{font-size:1.02rem;line-height:1.6}
     <div class="swap"><b>🥜 Gordura boa sem exagero</b>Pasta de amendoim, castanhas e azeite ajudam na saciedade — em colher, não em xícara, porque pesam no enjoo.</div>
     <div class="swap"><b>🧪 Exames em dia</b>B12, ferro/ferritina e vitamina D merecem acompanhamento de perto durante o tratamento. Leve este cardápio pra sua nutricionista ajustar.</div>
   </div>
-  <p class="vegan-note">🌱 Dia vegano que bate a meta: tofu mexido (12 g) + proteína de soja no almoço com salada de folhas (25 g) + edamame (17 g) + sopa de lentilha com couve (18 g) + leite de soja (7 g) = <b>79 g de proteína</b>, sem nenhum produto animal. Veja ele montado no “Monte seu dia” aqui em cima.</p>
+  <p class="vegan-note">🌱 Dia vegano que bate a meta: tofu mexido (12 g) + proteína de soja no almoço (25 g) + edamame (17 g) + sopa de lentilha com couve (18 g) + leite de soja (7 g) = <b>79 g de proteína</b> — e com espinafre, brócolis, batata-doce e banana pra fechar o prato, chega a <b>88 g e ≈1.095 kcal</b>, sem nenhum produto animal. Veja ele montado no painel “Monte seu dia” aqui em cima, e troque qualquer item pelo que você gosta.</p>
+</div></section>
+
+<section id="doces" style="padding-top:8px"><div class="wrap">
+  <h2>🍰 Doce vegano e saudável também cabe</h2>
+  <p class="sub">Vegano não precisa viver sem doce. A regra com a caneta é simples: <b>proteína primeiro, docinho depois, em porção pequena</b> — doce não substitui refeição, e muito açúcar de uma vez pode piorar o enjoo. Quem tem diabetes ou outra condição confirma a porção com o médico. No painel aqui em cima, toque em <b>🍰 Doces veganos</b> pra montar o dia já contando o docinho nas calorias:</p>
+  <div class="row-btns">
+    <a class="chip-btn" href="#monte" data-goto-filter="doce" style="text-decoration:none;display:inline-flex;align-items:center">🍰 Ver os doces veganos no painel ↑</a>
+    <a class="chip-btn" href="#monte" data-goto-filter="vegan" style="text-decoration:none;display:inline-flex;align-items:center">🌱 Ver tudo que é vegano ↑</a>
+  </div>
+  <div class="swaps">
+    <div class="swap"><b>🍌 Sem açúcar adicionado</b>Banana assada com canela, maçã assada, sorvete de banana congelada batida e salada de frutas. Doce da própria fruta.</div>
+    <div class="swap"><b>🥄 Cremoso sem leite</b>Pudim de chia com leite de coco, mousse de abacate com cacau e curau de milho com leite de coco.</div>
+    <div class="swap"><b>🍫 Pra vontade de chocolate</b>Chocolate 70% sem leite (confira o rótulo), brownie vegano em fatia pequena e brigadeiro vegano — 1 ou 2, sem culpa.</div>
+    <div class="swap"><b>🥜 Docinho brasileiro</b>Paçoca de amendoim (1 só), goiabada em fatia fina, doce de abóbora com coco e canjica vegana com leite de coco.</div>
+  </div>
+  <h3 style="margin-top:36px;font-size:1.5rem">📍 Onde comprar doce vegano saudável</h3>
+  <p class="sub" style="margin-top:8px">Lojas pesquisadas em <b>14/12/2026</b>, começando por <b>Santana e Zona Norte</b>, depois o centro expandido de São Paulo e o litoral norte. <b>Confirme endereço, horário e se o doce é mesmo vegano antes de ir</b> — loja muda de lugar e cardápio muda. Onde está <b>“⚠️ Não confirmado”</b>, a fonte é listagem, rede social ou material antigo: trate como pista, não como certeza.</p>
+  <div class="fair-grid">
+    <article class="fair"><span class="diet-tags"><span class="org">Santana · Zona Norte</span></span><h3>Salvi Café e Cozinha</h3><p>Restaurante saudável com opções veganas e sem glúten no cardápio — brigadeiros e tortinhas veganas aparecem entre as sobremesas. Não é 100% vegano: confirme o ingrediente do doce escolhido.</p><p class="when">📍 Rua Tupiguaes, 140 — Santana, São Paulo/SP</p><a class="src" href="https://spinach.guide/venues/salvi-cafe-e-cozinha-176552/" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+    <article class="fair"><span class="diet-tags"><span class="comum">⚠️ Não confirmado — confirme antes de ir</span><span>Santana · Zona Norte</span></span><h3>Pra Lá de Bom (sem glúten)</h3><p>Confeitaria sem glúten com linha “sem leite / vegano”: docinhos, brigadeiro, brownie, bolo de pote e bolos. As fontes divergem no endereço de Santana — cardápio de 2024 indica Rua Augusto Tolle, 588; uma listagem indica Rua Dona Luiza Tolle, 678. Confirme antes de sair.</p><p class="when">📍 Santana, São Paulo/SP — endereço a confirmar (ver acima)</p><a class="src" href="https://praladebom.com.br/wp-content/uploads/2024/07/BASE-CARDAPIO-DIGITAL-JULHO-24-v2-.pdf" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+    <article class="fair"><span class="diet-tags"><span class="comum">⚠️ Não confirmado — confirme antes de ir</span><span>Consolação</span></span><h3>Guna Vegan</h3><p>Sobremesas veganas saudáveis, com ingredientes integrais e sem açúcar refinado: tortinhas, mini bolos, brownie e pão de melado. A listagem pesquisada indica possível fechamento temporário — confirme se está aberta.</p><p class="when">📍 Rua Augusta, 1524, loja 43 — Consolação, São Paulo/SP</p><a class="src" href="http://www.goomer.app/guna-vegan/" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+    <article class="fair"><span class="diet-tags"><span class="org">Jardins</span></span><h3>Crazy Candy Circus</h3><p>Loja de doces artesanais saudáveis e veganos nos Jardins, sem leite, ovos e soja nos produtos pesquisados. Boa pra docinho pequeno e presente.</p><p class="when">📍 Rua Oscar Freire, 562 — Jardim Paulista, São Paulo/SP</p><a class="src" href="https://crazycandycircus.com.br/" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+    <article class="fair"><span class="diet-tags"><span class="org">Consolação</span></span><h3>Hera Veggie</h3><p>Padaria artesanal vegana, com ingredientes de pequenos produtores e maioria orgânicos: bolo no pote, chocotone vegano e pães de fermentação natural.</p><p class="when">📍 Rua Fernando de Albuquerque, 93 — Consolação, São Paulo/SP</p><a class="src" href="https://www.instagram.com/heraveggie/" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+    <article class="fair"><span class="diet-tags"><span class="org">Consolação</span></span><h3>Pop Vegan Food</h3><p>Restaurante 100% vegano com sobremesas pra levar: brigadeiro de colher, brownie, bolo de pote de chocolate com paçoca, pavê e curau de milho.</p><p class="when">📍 Rua Fernando de Albuquerque, 142/144 — Consolação, São Paulo/SP</p><a class="src" href="https://spinach.guide/venues/pop-vegan-food-consolacao-174935/" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+    <article class="fair"><span class="diet-tags"><span class="org">Santa Cecília</span></span><h3>Jaca Bô-Ah</h3><p>Confeitaria e café 100% vegano: banoffee, bolo gelado de coco, brigadeiros e tortas. Doce de confeitaria, pra ocasião especial — porção pequena.</p><p class="when">📍 Rua Tupi, 177 — Santa Cecília, São Paulo/SP</p><a class="src" href="https://spinach.guide/venues/jaca-bo-ah-176685/" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+    <article class="fair"><span class="diet-tags"><span class="org">Sumarezinho · Vila Madalena</span></span><h3>Riná — vegano e sem glúten</h3><p>Padaria e café vegano e sem glúten, com bolo caseiro, bolo zero açúcar (pergunte a disponibilidade), brownie e brigadeiro.</p><p class="when">📍 Rua Paulistânia, 215, loja 01 — Sumarezinho, São Paulo/SP</p><a class="src" href="https://spinach.guide/venues/rina-vegano-e-sem-gluten-176906/" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+    <article class="fair"><span class="diet-tags"><span class="comum">⚠️ Não confirmado — confirme antes de ir</span><span>Caraguatatuba · Litoral Norte</span></span><h3>Frutta Pão Bistrô Vegetal</h3><p>Bistrô 100% vegano no litoral norte, com sobremesas caseiras (bolos e tortas veganas) e um pequeno empório vegano. Fonte de listagem e avaliações — confirme horário e endereço antes de ir.</p><p class="when">📍 Av. Ver. Aristides Anizio dos Santos, 250 — Indaiá, Caraguatatuba/SP</p><a class="src" href="https://restaurantguru.com.br/Frutta-Pao-Caraguatatuba/reviews/3?negative=1" target="_blank" rel="noopener">Ver a fonte ↗</a></article>
+  </div>
+  <p class="feedback" style="margin-top:18px">📍 <b>Não achou loja na sua cidade?</b> Abra o Google Maps e busque <b>“doces veganos perto de mim”</b>, <b>“confeitaria vegana” + sua cidade</b> ou <b>“doces saudáveis sem açúcar” + seu bairro</b>. Antes de comprar, pergunte: <b>“é vegano mesmo, sem leite e sem ovo? Tem açúcar?”</b> — e confira o rótulo.</p>
 </div></section>
 
 <section id="organicos" style="padding-top:8px"><div class="wrap">
   <h2>🥬 Onde comprar comida sem agrotóxico (orgânica)</h2>
-  <p class="sub">Comida orgânica é a plantada <b>sem veneno (agrotóxico)</b> e sem adubo químico. Não precisa trocar tudo de uma vez: comece pelas <b>folhas que você come cruas</b> — alface, rúcula, couve e tomate. Veja onde achar, do mais barato pro mais prático:</p>
+  <p class="sub">Comida orgânica é a plantada <b>sem veneno (agrotóxico)</b> e sem adubo químico. Não precisa trocar tudo de uma vez: comece pelas <b>folhas que você come cruas</b> — alface, rúcula, escarola, espinafre, couve e tomate. Veja onde achar, do mais barato pro mais prático:</p>
   <div class="swaps">
     <div class="swap"><b>🧺 1. Feira orgânica</b>É onde costuma sair mais barato, porque você compra direto de quem planta. Pergunte na feira do seu bairro ou na prefeitura: “tem feira orgânica aqui perto? Que dia é?”</div>
     <div class="swap"><b>📦 2. Cesta de produtor local</b>Você assina e recebe toda semana uma caixa com folhas, legumes e frutas da época, em casa ou num ponto de retirada. Sem atravessador, o preço cai. Comece pela cesta pequena.</div>
@@ -625,7 +727,7 @@ details p{font-size:1.02rem;line-height:1.6}
       <h3>🥬 Dieta orgânica</h3>
       <ul>
         <li>Sem agrotóxico e sem adubo químico; procure o <b>selo de orgânico</b>.</li>
-        <li>Melhor pra folhas e o que você come cru: alface, rúcula, couve, tomate.</li>
+        <li>Melhor pra folhas e o que você come cru: alface, rúcula, escarola, espinafre, couve, tomate.</li>
         <li>Mais barata na <b>feira orgânica</b> e na cesta do produtor — veja o guia das capitais aqui em cima.</li>
         <li>Compre da estação: folha e fruta da época custam bem menos.</li>
       </ul>
@@ -1073,7 +1175,7 @@ details p{font-size:1.02rem;line-height:1.6}
   <details><summary>Preciso de whey ou produto caro?</summary><p>Não. O plano usa ovo, frango, sardinha, feijão, iogurte e leite — comida barata de mercado. Whey pode ajudar quem quer, mas não é obrigatório.</p></details>
   <details><summary>Sou vegana. Consigo bater a meta de proteína?</summary><p>Consegue: o guia tem o cardápio vegano de 7 dias (tofu, tempeh, proteína de soja, lentilha, grão-de-bico, edamame e leite de soja) e o filtro “Só vegano” na calculadora do dia. Só não esqueça da vitamina B12 — confirme a suplementação e os exames com seu médico.</p></details>
   <details><summary>Posso comer salada à vontade?</summary><p>Folhas e salada entram todo dia, no almoço e no jantar. Só respeite a ordem: proteína primeiro, salada depois — com o apetite pequeno da caneta, encher-se só de folha deixa a proteína de fora e o músculo desprotegido. Nos dias de enjoo, prefira folhas cozidas ou refogadas, em porção menor.</p></details>
-  <details><summary>Preciso comprar tudo orgânico?</summary><p>Não. Se o bolso apertar, priorize as folhas e o que você come cru (alface, rúcula, couve, tomate) e compre da estação, em feira orgânica ou cesta de produtor local — costuma sair bem mais barato que no mercado. O resto, lave bem e siga o plano: comer a salada todo dia importa mais que ela ser perfeita.</p></details>
+  <details><summary>Preciso comprar tudo orgânico?</summary><p>Não. Se o bolso apertar, priorize as folhas e o que você come cru (alface, rúcula, escarola, espinafre, couve, tomate) e compre da estação, em feira orgânica ou cesta de produtor local — costuma sair bem mais barato que no mercado. O resto, lave bem e siga o plano: comer a salada todo dia importa mais que ela ser perfeita.</p></details>
   <details><summary>Comida orgânica tem mais proteína? Preciso dela pra proteger o músculo?</summary><p>Não tem mais proteína: ovo, frango, feijão e tofu protegem seu músculo igual, orgânicos ou comuns. O orgânico evita o agrotóxico — vale priorizar nas folhas e no que você come cru, comprando em feira orgânica ou cesta de produtor pra não pesar no bolso. Se não der, lave bem a comida comum e siga o plano: proteína todo dia importa mais que a origem.</p></details>
   <details><summary>O dia da feira orgânica da minha cidade está certo?</summary><p>Confirme antes de ir: feira muda de dia, de lugar e até acaba. No guia das capitais, cada feira tem o link da fonte e as que não foram confirmadas em fonte oficial estão marcadas com aviso. Toque em “Confirmar dia e horário na fonte” antes de sair de casa.</p></details>
   <details><summary>Não treino nada. Consigo fazer?</summary><p>Consegue. São 5 exercícios em casa, 15 a 20 minutos, 2 a 3× por semana, usando cadeira, parede e garrafa de água. Comece devagar e respeite seu corpo.</p></details>
@@ -1121,88 +1223,329 @@ details p{font-size:1.02rem;line-height:1.6}
   }
   peso.addEventListener("input",calcMeta);
 
-  /* ---------- Monte seu dia ---------- */
-  var FOODS=[
-    {name:"2 ovos mexidos",detail:"café da manhã clássico",g:12},
-    {name:"100 g de frango cozido",detail:"almoço que segura o músculo",g:30},
-    {name:"100 g de carne moída magra",detail:"troca do frango",g:26},
-    {name:"1 lata de sardinha",detail:"barata e poderosa",g:25},
-    {name:"1 lata de atum",detail:"prático, sem cozinhar",g:26},
-    {name:"Iogurte grego (170 g)",detail:"lanche proteico",g:15},
-    {name:"Iogurte natural (170 g)",detail:"lanche leve",g:6},
-    {name:"1 copo de leite (200 ml)",detail:"antes de dormir",g:7},
-    {name:"30 g de queijo branco",detail:"com o omelete do jantar",g:6},
-    {name:"1 concha de feijão",detail:"fibra + proteína",g:7,vegan:true},
-    {name:"1 ovo cozido",detail:"lanche rápido",g:6},
-    {name:"Omelete de 2 ovos c/ queijo",detail:"jantar completo",g:18},
-    {name:"🌱 Tofu firme (100 g)",detail:"mexido, grelhado ou na sopa",g:12,vegan:true},
-    {name:"🌱 Tempeh (100 g)",detail:"proteína vegetal concentrada",g:19,vegan:true},
-    {name:"🌱 Proteína de soja — PTS (50 g seca)",detail:"refogada, tipo carne moída",g:25,vegan:true},
-    {name:"🌱 Lentilha cozida (1 xícara)",detail:"sopa ou acompanhamento",g:18,vegan:true},
-    {name:"🌱 Grão-de-bico cozido (1 xícara)",detail:"ensopado ou homus",g:15,vegan:true},
-    {name:"🌱 Edamame (1 xícara)",detail:"lanche proteico vegano",g:17,vegan:true},
-    {name:"🌱 Leite de soja (200 ml)",detail:"café da manhã ou ceia",g:7,vegan:true},
-    {name:"🌱 Pasta de amendoim (2 col. sopa)",detail:"com fruta ou aveia",g:8,vegan:true}
+  /* ---------- Monte seu dia: proteínas, saladas, legumes, acompanhamentos, frutas e doces veganos ---------- */
+  var CATS=[
+    ["proteina","🍗 Proteínas","Proteína"],
+    ["salada","🥗 Saladas e folhas","Salada ou folha"],
+    ["legume","🥦 Legumes e vegetais","Legume"],
+    ["acomp","🍠 Acompanhamentos","Acompanhamento"],
+    ["fruta","🍌 Frutas","Fruta"],
+    ["doce","🍰 Doces veganos e saudáveis","Docinho vegano"]
   ];
+  /* nome, detalhe, proteína (g), calorias (kcal), tipo, vegano, mais usado — valores aproximados por porção */
+  var FOOD_ROWS=[
+    ["2 ovos mexidos","café da manhã clássico",12,170,"proteina",0,1],
+    ["1 ovo cozido","lanche rápido",6,70,"proteina",0,0],
+    ["Omelete de 2 ovos com queijo","jantar completo",18,260,"proteina",0,1],
+    ["100 g de frango cozido","almoço que segura o músculo",30,165,"proteina",0,1],
+    ["100 g de carne moída magra","troca do frango",26,210,"proteina",0,0],
+    ["100 g de carne de panela magra","bem macia, sem gordura aparente",28,220,"proteina",0,0],
+    ["100 g de peixe grelhado ou cozido","tilápia, pescada, o que estiver barato",26,140,"proteina",0,1],
+    ["1 lata de sardinha escorrida","barata e poderosa",25,200,"proteina",0,1],
+    ["1 lata de atum em água escorrido","prático, sem cozinhar",26,130,"proteina",0,0],
+    ["100 g de camarão cozido","quando tiver, sem fritar",24,100,"proteina",0,0],
+    ["Iogurte grego natural (170 g)","lanche proteico",15,150,"proteina",0,1],
+    ["Iogurte natural (170 g)","lanche leve",6,110,"proteina",0,0],
+    ["1 copo de leite (200 ml)","antes de dormir",7,120,"proteina",0,0],
+    ["30 g de queijo branco (minas)","com o omelete do jantar",6,80,"proteina",0,0],
+    ["100 g de cottage","leve e proteico",12,100,"proteina",0,0],
+    ["50 g de ricota temperada","com ervas e azeite",6,80,"proteina",0,0],
+    ["🌱 1 concha de feijão carioca","fibra + proteína",7,100,"proteina",1,1],
+    ["🌱 1 concha de feijão preto","com laranja ou limão, absorve melhor o ferro",7,110,"proteina",1,0],
+    ["🌱 Lentilha cozida (1 xícara)","sopa ou acompanhamento",18,230,"proteina",1,1],
+    ["🌱 Grão-de-bico cozido (1 xícara)","ensopado ou homus",15,270,"proteina",1,0],
+    ["🌱 Ervilha cozida (1 xícara)","na sopa, no arroz ou refogada",9,135,"proteina",1,0],
+    ["🌱 Soja em grão cozida (1 xícara)","salada de soja bem temperada",29,300,"proteina",1,0],
+    ["🌱 Tofu firme (100 g)","mexido, grelhado ou na sopa",12,130,"proteina",1,1],
+    ["🌱 Tempeh (100 g)","proteína vegetal concentrada",19,190,"proteina",1,0],
+    ["🌱 Proteína de soja — PTS (50 g seca)","refogada, tipo carne moída",25,170,"proteina",1,1],
+    ["🌱 Edamame (1 xícara)","lanche proteico vegano",17,190,"proteina",1,1],
+    ["🌱 Seitan (100 g)","glúten de trigo; evite se for celíaco",25,145,"proteina",1,0],
+    ["🌱 Homus (4 colheres de sopa)","com cenoura ou pepino",5,110,"proteina",1,0],
+    ["🌱 Pasta de amendoim (2 col. sopa)","com fruta ou aveia",8,190,"proteina",1,1],
+    ["🌱 Leite de soja (200 ml)","café da manhã ou ceia",7,110,"proteina",1,1],
+    ["🌱 Iogurte vegetal de soja (170 g)","confira a proteína no rótulo",6,130,"proteina",1,0],
+    ["🌱 Queijo vegano (30 g)","é pelo sabor: tem pouca proteína",1,90,"proteina",1,0],
+    ["🌱 Castanha-de-caju (30 g)","um punhadinho pequeno",5,165,"proteina",1,0],
+    ["🌱 Amendoim torrado sem sal (30 g)","barato e sacia",8,170,"proteina",1,0],
+    ["🌱 Sementes de abóbora (2 col. sopa)","na salada ou na sopa",6,115,"proteina",1,0],
+    ["🌱 Chia (2 colheres de sopa)","no iogurte, na fruta ou no pudim",4,115,"proteina",1,0],
+    ["🌱 Linhaça moída (2 col. sopa)","na aveia ou na vitamina",4,110,"proteina",1,0],
+    ["Escarola (1 prato)","no lugar da rúcula, se você prefere",1,15,"salada",1,1],
+    ["Espinafre (1 prato)","cru na salada ou refogado rapidinho",2,15,"salada",1,1],
+    ["Alface (1 prato)","lisa, crespa, romana ou roxa",1,10,"salada",1,1],
+    ["Rúcula (1 prato)","o amarguinho que muita gente ama",1,10,"salada",1,1],
+    ["Couve crua fatiada (1 prato)","bem fininha, com limão",2,25,"salada",1,1],
+    ["Agrião (1 prato)","picante e cheio de ferro",1,10,"salada",1,0],
+    ["Acelga (1 prato)","crua fatiada ou refogada",1,10,"salada",1,0],
+    ["Repolho fatiado (1 xícara)","verde ou roxo, crocante",1,20,"salada",1,0],
+    ["Chicória (1 prato)","prima da escarola",1,15,"salada",1,0],
+    ["Folhas de mostarda (1 prato)","refogadas ficam suaves",2,15,"salada",1,0],
+    ["Ora-pro-nóbis (1 prato)","refogada com alho",2,25,"salada",1,0],
+    ["Taioba bem cozida (1 prato)","sempre bem cozida, nunca crua",2,30,"salada",1,0],
+    ["Bertalha (1 prato)","refogada, tipo espinafre",1,15,"salada",1,0],
+    ["Tomate (1 unidade)","com azeite e orégano",1,20,"salada",1,1],
+    ["Pepino (1/2 unidade)","frescor e volume no prato",0,10,"salada",1,1],
+    ["Cenoura ralada (1/2 xícara)","crocância e cor na salada",1,25,"salada",1,1],
+    ["Beterraba crua ralada (1/2 xícara)","docinha, com limão",1,30,"salada",1,0],
+    ["Cebola roxa (1/2 unidade)","fatiada bem fina",0,20,"salada",1,0],
+    ["Rabanete (5 unidades)","crocante e picante",0,10,"salada",1,0],
+    ["Pimentão cru (1/2 unidade)","verde, vermelho ou amarelo",0,15,"salada",1,0],
+    ["Broto de feijão — moyashi (1 xícara)","refogado rapidinho",3,30,"salada",1,0],
+    ["Palmito pupunha (1/2 xícara)","na salada, com limão",1,20,"salada",1,0],
+    ["Salsinha e cebolinha (2 col. sopa)","tempero que levanta tudo",0,5,"salada",1,0],
+    ["Brócolis cozido (1 xícara)","no vapor, com limão e alho",4,55,"legume",1,1],
+    ["Couve-flor cozida (1 xícara)","no vapor ou assada",2,30,"legume",1,1],
+    ["Abobrinha refogada (1 xícara)","macia e leve",1,20,"legume",1,1],
+    ["Berinjela refogada (1 xícara)","com tomate e ervas",1,35,"legume",1,0],
+    ["Vagem cozida (1 xícara)","com alho, sem passar do ponto",2,45,"legume",1,1],
+    ["Quiabo refogado (1 xícara)","sequinho, na frigideira quente",3,35,"legume",1,0],
+    ["Abóbora cabotiá (1 xícara)","assada ou cozida, docinha",2,60,"legume",1,1],
+    ["Abóbora moranga (1 xícara)","na sopa ou refogada",1,40,"legume",1,0],
+    ["Chuchu cozido (1 xícara)","leve, pega o tempero da panela",1,25,"legume",1,0],
+    ["Cenoura cozida (1 xícara)","em rodelas, com ervas",1,55,"legume",1,1],
+    ["Beterraba cozida (1 xícara)","com limão, depois de cozida",3,75,"legume",1,1],
+    ["Couve refogada (1 xícara)","com um fio de azeite e alho",3,60,"legume",1,0],
+    ["Couve-de-bruxelas (1 xícara)","assada fica douradinha",4,55,"legume",1,0],
+    ["Aspargos (1 xícara)","grelhados rapidinho",4,40,"legume",1,0],
+    ["Alcachofra (1 unidade média)","cozida, com limão",4,60,"legume",1,0],
+    ["Ervilha-torta (1 xícara)","refogada, ainda crocante",3,45,"legume",1,0],
+    ["Jiló refogado (1 xícara)","pra quem gosta do amargo",1,30,"legume",1,0],
+    ["Maxixe cozido (1 xícara)","refogado com tomate",1,20,"legume",1,0],
+    ["Cogumelos shimeji/shiitake (1 xícara)","no azeite com shoyu",3,40,"legume",1,0],
+    ["Alho-poró refogado (1 xícara)","macio e perfumado",1,50,"legume",1,0],
+    ["Cebola refogada (1 xícara)","dourada, adoça o prato",1,60,"legume",1,0],
+    ["Pimentão refogado (1 xícara)","com cebola e tomate",1,45,"legume",1,0],
+    ["Molho de tomate caseiro (1 xícara)","tomate cozido com ervas",2,35,"legume",1,0],
+    ["Nabo cozido (1 xícara)","na sopa ou refogado",1,35,"legume",1,0],
+    ["Batata-doce cozida (100 g)","energia que sustenta, porção pequena",2,90,"acomp",1,1],
+    ["Batata cozida (100 g)","com casca, mais fibra",2,85,"acomp",1,0],
+    ["Mandioca cozida (100 g)","aipim/macaxeira, bem macia",1,125,"acomp",1,1],
+    ["Inhame cozido (100 g)","macio, bom pra sopa",2,95,"acomp",1,0],
+    ["Cará cozido (100 g)","primo do inhame",2,100,"acomp",1,0],
+    ["Mandioquinha cozida (100 g)","batata-baroa, docinha",1,85,"acomp",1,0],
+    ["Arroz branco cozido (1/2 xícara)","porção pequena, proteína primeiro",2,100,"acomp",1,1],
+    ["Arroz integral cozido (1/2 xícara)","mais fibra que o branco",2,110,"acomp",1,0],
+    ["Quinoa cozida (1/2 xícara)","grão com proteína de verdade",4,110,"acomp",1,1],
+    ["Aveia (3 colheres de sopa)","com leite, iogurte ou fruta",4,115,"acomp",1,1],
+    ["Cuscuz de milho cozido (100 g)","com ovo ou tofu mexido",3,160,"acomp",1,0],
+    ["Polenta mole (1 xícara)","com molho de tomate e proteína",3,145,"acomp",1,0],
+    ["Macarrão cozido (1/2 xícara)","porção pequena, molho com proteína",4,110,"acomp",1,0],
+    ["Pão integral (1 fatia)","com ovo, homus ou pasta de amendoim",3,80,"acomp",0,0],
+    ["Pão francês (1 unidade)","com ovo mexido dentro",4,140,"acomp",0,0],
+    ["Tapioca (3 col. sopa de goma)","recheie com proteína: ovo, frango ou tofu",0,170,"acomp",1,0],
+    ["Milho cozido (1 espiga)","com um fio de azeite e sal",3,90,"acomp",1,0],
+    ["Farinha de mandioca (2 col. sopa)","farofinha por cima, sem exagerar",0,70,"acomp",1,0],
+    ["Granola sem açúcar (3 col. sopa)","confira o rótulo: algumas são doces",3,130,"acomp",1,0],
+    ["Banana (1 unidade)","a fruta mais prática que existe",1,105,"fruta",1,1],
+    ["Maçã (1 unidade)","com casca, bem lavada",0,95,"fruta",1,1],
+    ["Laranja (1 unidade)","depois do feijão, ajuda o ferro",1,60,"fruta",1,1],
+    ["Mamão papaia (1/2 unidade)","ajuda o intestino",1,60,"fruta",1,1],
+    ["Melancia (1 fatia grande)","hidrata e refresca",2,90,"fruta",1,0],
+    ["Abacaxi (1 fatia)","gelado, desce bem",0,50,"fruta",1,0],
+    ["Manga (1/2 unidade)","docinha, porção pequena",1,100,"fruta",1,0],
+    ["Morango (1 xícara)","com iogurte fica sobremesa",1,50,"fruta",1,0],
+    ["Uva (1 xícara)","congele e coma como balinha",1,105,"fruta",1,0],
+    ["Pera (1 unidade)","macia e docinha",1,100,"fruta",1,0],
+    ["Kiwi (1 unidade)","vitamina C pra acompanhar o ferro",1,45,"fruta",1,0],
+    ["Abacate (1/2 unidade)","gordura boa que sacia",2,160,"fruta",1,0],
+    ["Goiaba (1 unidade)","fibra e vitamina C",3,70,"fruta",1,0],
+    ["Maracujá (polpa de 1 unidade)","azedinho, no iogurte vegetal",1,35,"fruta",1,0],
+    ["Caqui (1 unidade)","bem maduro, docinho",1,120,"fruta",1,0],
+    ["Ameixa (2 unidades)","ajuda o intestino",1,60,"fruta",1,0],
+    ["Pêssego (1 unidade)","da estação, mais barato",1,60,"fruta",1,0],
+    ["Coco fresco (50 g)","um pedacinho, porque é calórico",2,175,"fruta",1,0],
+    ["🍰 Banana assada com canela (1 unidade)","doce sem açúcar adicionado",1,110,"doce",1,1],
+    ["🍰 Maçã assada com canela (1 unidade)","quentinha, com cravo",0,100,"doce",1,0],
+    ["🍰 Sorvete de banana congelada (1 banana batida)","só banana congelada batida",1,110,"doce",1,1],
+    ["🍰 Pudim de chia com leite de coco (1 potinho)","chia hidratada com fruta por cima",4,220,"doce",1,1],
+    ["🍰 Mousse de abacate com cacau (1/2 xícara)","cremoso, sem leite",2,180,"doce",1,0],
+    ["🍰 Chocolate 70% vegano (30 g)","confira no rótulo: sem leite",2,170,"doce",1,1],
+    ["🍰 Tâmaras grandes (2 unidades)","doce natural, bem concentrado",1,130,"doce",1,0],
+    ["🍰 Damasco seco (4 unidades)","docinho pra matar a vontade",1,95,"doce",1,0],
+    ["🍰 Uva-passa (2 colheres de sopa)","na aveia ou pura, pouquinho",1,90,"doce",1,0],
+    ["🍰 Paçoca de amendoim (1 unidade)","amendoim, açúcar e sal — 1 só",3,110,"doce",1,1],
+    ["🍰 Brigadeiro vegano (1 unidade)","feito com leite vegetal",1,90,"doce",1,0],
+    ["🍰 Beijinho vegano (1 unidade)","coco com leite vegetal",1,90,"doce",1,0],
+    ["🍰 Brownie vegano (fatia pequena)","de cacau, bem chocolatudo",3,220,"doce",1,0],
+    ["🍰 Bolo de banana sem açúcar (1 fatia)","adoçado pela banana madura",3,180,"doce",1,0],
+    ["🍰 Bolo de cenoura vegano (1 fatia)","com cobertura fina de cacau",3,240,"doce",1,0],
+    ["🍰 Cookie vegano (1 unidade)","com gotas de chocolate sem leite",2,160,"doce",1,0],
+    ["🍰 Goiabada (30 g)","uma fatia fina, com queijo vegano",0,80,"doce",1,0],
+    ["🍰 Açaí com banana sem xarope (300 ml)","sem xarope de guaraná nem leite condensado",4,280,"doce",1,0],
+    ["🍰 Salada de frutas (1 xícara)","sem açúcar, com suco de laranja",1,110,"doce",1,0],
+    ["🍰 Gelatina de ágar-ágar com fruta (1 potinho)","firme sem gelatina animal",0,60,"doce",1,0],
+    ["🍰 Cocada vegana pequena (1 unidade)","coco com açúcar de coco ou mascavo",1,150,"doce",1,0],
+    ["🍰 Pão de melado vegano (1 unidade)","especiarias e melado, sem mel",3,220,"doce",1,0],
+    ["🍰 Curau de milho vegano (1 xícara)","milho com leite de coco e canela",4,210,"doce",1,0],
+    ["🍰 Canjica vegana (1 xícara)","com leite de coco, amendoim e canela",5,280,"doce",1,0],
+    ["🍰 Doce de abóbora com coco (1/2 xícara)","caseiro, com cravo e canela",1,160,"doce",1,0]
+  ];
+  var FOODS=FOOD_ROWS.map(function(r){return {name:r[0],detail:r[1],g:r[2],kcal:r[3],cat:r[4],vegan:!!r[5],popular:!!r[6]};});
   var counts=FOODS.map(function(){return 0});
-  var foodsEl=$("foods");
-  FOODS.forEach(function(f,i){
-    var div=document.createElement("div"); div.className="food"; div.setAttribute("data-vegan",f.vegan?"1":"0"); f._el=div;
-    div.innerHTML='<div class="info"><b>'+f.name+'</b><span>'+f.detail+' · '+f.g+' g</span></div>'+
-      '<div class="stepper"><button type="button" aria-label="Tirar '+f.name+'">−</button><output>0</output><button type="button" aria-label="Adicionar '+f.name+'">+</button></div>';
-    var btns=div.querySelectorAll("button"), out=div.querySelector("output");
-    btns[0].addEventListener("click",function(){ if(counts[i]>0){counts[i]--; out.textContent=counts[i]; updateDay();} });
-    btns[1].addEventListener("click",function(){ if(counts[i]<6){counts[i]++; out.textContent=counts[i]; updateDay();} });
+  var foodsEl=$("foods"), headings={}, currentFilter="popular", foodQuery="";
+  function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+  function fmt(n){return n.toLocaleString("pt-BR");}
+  function createFoodEl(f,i){
+    var div=document.createElement("div"); div.className="food"; f._el=div;
+    var info=document.createElement("div"); info.className="info";
+    var b=document.createElement("b"); b.textContent=f.name;
+    var span=document.createElement("span"); span.textContent=f.detail+" · ≈"+f.g+" g de proteína · ≈"+fmt(f.kcal)+" kcal";
+    info.appendChild(b); info.appendChild(span);
+    var stepper=document.createElement("div"); stepper.className="stepper";
+    var minus=document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Tirar "+f.name);
+    var out=document.createElement("output"); out.textContent=counts[i]; out.setAttribute("aria-label","Quantidade de "+f.name);
+    var plus=document.createElement("button"); plus.type="button"; plus.textContent="+"; plus.setAttribute("aria-label","Adicionar "+f.name);
+    minus.addEventListener("click",function(){ if(counts[i]>0){counts[i]--; out.textContent=counts[i]; updateDay();} });
+    plus.addEventListener("click",function(){ if(counts[i]<6){counts[i]++; out.textContent=counts[i]; updateDay();} });
+    stepper.appendChild(minus); stepper.appendChild(out); stepper.appendChild(plus);
+    div.appendChild(info); div.appendChild(stepper);
     f._out=out;
-    foodsEl.appendChild(div);
+    return div;
+  }
+  CATS.forEach(function(c){
+    var h=document.createElement("h3"); h.className="food-cat"; h.textContent=c[1]; headings[c[0]]=h; foodsEl.appendChild(h);
+    FOODS.forEach(function(f,i){ if(f.cat===c[0]) foodsEl.appendChild(createFoodEl(f,i)); });
   });
+  function foodVisible(f){
+    if(foodQuery) return norm(f.name+" "+f.detail).indexOf(foodQuery)>-1;
+    if(currentFilter==="all") return true;
+    if(currentFilter==="popular") return f.popular;
+    if(currentFilter==="vegan") return f.vegan;
+    return f.cat===currentFilter;
+  }
+  function applyFoodView(){
+    var shown=0, shownByCat={};
+    FOODS.forEach(function(f){
+      var show=foodVisible(f);
+      f._el.hidden=!show;
+      if(show){ shown++; shownByCat[f.cat]=true; }
+    });
+    CATS.forEach(function(c){ headings[c[0]].hidden=!shownByCat[c[0]]; });
+    $("foodEmpty").hidden=shown>0;
+    $("foodCount").textContent=foodQuery
+      ? "Busca: "+shown+" alimento(s) encontrado(s), de "+FOODS.length+" no painel."
+      : "Mostrando "+shown+" de "+FOODS.length+" alimentos. Use a busca ou os botões pra ver todos — folhas, legumes, frutas e doces veganos.";
+  }
+  function setFilter(mode){
+    currentFilter=mode;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
+      var on=b.getAttribute("data-filter")===mode;
+      b.className="chip-btn"+(on?" on":"");
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    applyFoodView();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
+    b.addEventListener("click",function(){ setFilter(b.getAttribute("data-filter")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto-filter]"),function(a){
+    a.addEventListener("click",function(){ $("foodSearch").value=""; foodQuery=""; setFilter(a.getAttribute("data-goto-filter")); });
+  });
+  $("foodSearch").addEventListener("input",function(){ foodQuery=norm(this.value.trim()); applyFoodView(); });
   function updateDay(){
-    var total=0;
-    FOODS.forEach(function(f,i){ total+=f.g*counts[i]; });
-    $("totalTxt").textContent=total+" g de proteína";
+    var total=0, kcal=0, byCat={}, selected=[];
+    FOODS.forEach(function(f,i){
+      total+=f.g*counts[i]; kcal+=f.kcal*counts[i];
+      if(counts[i]>0){ byCat[f.cat]=true; selected.push(f.name+(counts[i]>1?" ×"+counts[i]:"")); }
+      f._el.classList.toggle("selected",counts[i]>0);
+    });
+    $("totalTxt").textContent=total+" g";
+    $("kcalTxt").textContent=fmt(kcal)+" kcal";
+    $("plateTotals").textContent=total+" g de proteína · "+fmt(kcal)+" kcal no dia montado";
     var pct=Math.min(100,Math.round(total/metaAtual*100));
     $("barFill").style.width=pct+"%";
     $("barWrap").setAttribute("aria-valuenow",pct);
     var fb=$("feedback"), falta=metaAtual-total;
     fb.className="feedback";
-    if(total===0){ fb.textContent="Comece pelo café da manhã: 2 ovos já são 12 g. Toque no + e veja a barra andar. 👇"; }
-    else if(falta>40){ fb.textContent="Bom começo! Faltam "+falta+" g. Uma proteína forte no almoço (frango, sardinha, tofu ou proteína de soja) resolve metade disso."; }
-    else if(falta>15){ fb.textContent="Quase lá: faltam "+falta+" g. Um lanche proteico (iogurte, edamame) ou um reforço no jantar fecha o dia."; }
-    else if(falta>0){ fb.textContent="Faltam só "+falta+" g — um copo de leite (ou de soja) e você bate a meta. 🎯"; }
-    else { fb.className="feedback win"; fb.textContent="🎉 Meta batida: "+total+" g! É assim que se protege o músculo — proteína primeiro, todo dia."; }
+    if(total===0&&selected.length===0){ fb.textContent="Comece pelo café da manhã: 2 ovos já são 12 g. Toque no + e veja a barra, a proteína e as calorias andarem. 👇"; }
+    else if(falta>40){ fb.textContent="Bom começo! Faltam "+falta+" g de proteína (você está em "+total+" g e "+fmt(kcal)+" kcal). Uma proteína forte no almoço — frango, sardinha, tofu ou proteína de soja — resolve metade disso."; }
+    else if(falta>15){ fb.textContent="Quase lá: faltam "+falta+" g de proteína (total até agora: "+total+" g · "+fmt(kcal)+" kcal). Um lanche proteico ou um reforço no jantar fecha o dia."; }
+    else if(falta>0){ fb.textContent="Faltam só "+falta+" g de proteína — um copo de leite (ou de soja) e você bate a meta. 🎯 Total: "+total+" g · "+fmt(kcal)+" kcal."; }
+    else { fb.className="feedback win"; fb.textContent="🎉 Meta de proteína batida: "+total+" g, com "+fmt(kcal)+" kcal no dia montado! É assim que se protege o músculo — proteína primeiro, todo dia."; }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(el){
+      var cat=el.getAttribute("data-check"), label="";
+      CATS.forEach(function(c){ if(c[0]===cat) label=c[2]; });
+      el.className=byCat[cat]?"done":"";
+      el.textContent=(byCat[cat]?"✓ ":"○ ")+label+(cat==="doce"?" (se quiser)":"");
+    });
+    var list=$("plateList"); list.innerHTML="";
+    if(!selected.length){
+      var empty=document.createElement("span"); empty.className="empty";
+      empty.textContent="Ainda nada por aqui. Toque no + dos alimentos que você gosta.";
+      list.appendChild(empty);
+    }else{
+      selected.forEach(function(name){ var s=document.createElement("span"); s.textContent=name; list.appendChild(s); });
+    }
+    var missing=[];
+    CATS.forEach(function(c){ if(c[0]!=="doce"&&c[0]!=="fruta"&&!byCat[c[0]]) missing.push(c[2].toLowerCase()); });
+    $("plateHint").textContent=!selected.length
+      ? "Um dia completo tem proteína + salada ou folha + legume + acompanhamento. Troque qualquer item pelo que você prefere — escarola no lugar da rúcula, por exemplo."
+      : missing.length
+        ? "Pra fechar o dia, ainda falta escolher: "+missing.join(", ")+". Pegue o que você gosta — tem escarola, espinafre, brócolis, batata-doce e muito mais na lista."
+        : "Dia completo: proteína + salada ou folha + legume + acompanhamento, do seu jeito. Se as calorias ficaram muito baixas pro seu tamanho, acrescente uma fruta ou um acompanhamento maior e converse com seu médico ou nutricionista.";
+  }
+  function setExample(names){
+    counts=FOODS.map(function(){return 0});
+    names.forEach(function(name){
+      FOODS.forEach(function(f,i){ if(f.name===name) counts[i]=1; });
+    });
+    FOODS.forEach(function(f,i){ f._out.textContent=counts[i]; });
+    $("foodSearch").value=""; foodQuery="";
+    setFilter("popular");
+    updateDay();
+    $("monte").scrollIntoView({behavior:"smooth"});
   }
   $("exemplo").addEventListener("click",function(){
-    counts=FOODS.map(function(){return 0});
-    [0,1,5,11,7].forEach(function(i){counts[i]=1});
-    FOODS.forEach(function(f,i){ f._out.textContent=counts[i]; });
-    updateDay();
-    $("monte").scrollIntoView({behavior:"smooth"});
+    setExample(["2 ovos mexidos","100 g de frango cozido","Iogurte grego natural (170 g)","Omelete de 2 ovos com queijo","1 copo de leite (200 ml)","Escarola (1 prato)","Brócolis cozido (1 xícara)","Batata-doce cozida (100 g)","Banana (1 unidade)"]);
   });
   $("exemploVegano").addEventListener("click",function(){
-    counts=FOODS.map(function(){return 0});
-    [12,14,17,15,18].forEach(function(i){counts[i]=1});
-    FOODS.forEach(function(f,i){ f._out.textContent=counts[i]; });
-    setFilter("vegan");
-    updateDay();
-    $("monte").scrollIntoView({behavior:"smooth"});
-  });
-  function setFilter(mode){
-    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
-      b.className="chip-btn"+(b.getAttribute("data-filter")===mode?" on":"");
-    });
-    FOODS.forEach(function(f){
-      var show=mode==="all"||(mode==="vegan"&&f.vegan)||(mode==="trad"&&!f.vegan);
-      f._el.hidden=!show;
-    });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
-    b.addEventListener("click",function(){ setFilter(b.getAttribute("data-filter")); });
+    setExample(["🌱 Tofu firme (100 g)","🌱 Proteína de soja — PTS (50 g seca)","🌱 Edamame (1 xícara)","🌱 Lentilha cozida (1 xícara)","🌱 Leite de soja (200 ml)","Espinafre (1 prato)","Brócolis cozido (1 xícara)","Batata-doce cozida (100 g)","Banana (1 unidade)"]);
   });
   $("limpar").addEventListener("click",function(){
     counts=FOODS.map(function(){return 0});
     FOODS.forEach(function(f){ f._out.textContent=0; });
     updateDay();
   });
+  $("customFoodForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var name=$("customName").value.trim().slice(0,60);
+    if(!name){ $("customName").focus(); return; }
+    var existing=-1;
+    FOODS.forEach(function(f,i){ if(norm(f.name)===norm(name)) existing=i; });
+    if(existing>-1){
+      if(counts[existing]<6) counts[existing]++;
+      FOODS[existing]._out.textContent=counts[existing];
+      $("foodSearch").value=""; foodQuery="";
+      setFilter(FOODS[existing].cat);
+      updateDay();
+    }else{
+      var f={
+        name:name,
+        detail:"alimento colocado por você",
+        g:Math.max(0,Math.min(80,parseInt($("customProtein").value,10)||0)),
+        kcal:Math.max(0,Math.min(1500,parseInt($("customKcal").value,10)||0)),
+        cat:$("customCat").value,
+        vegan:$("customVegan").checked,
+        popular:false
+      };
+      FOODS.push(f); counts.push(1);
+      var el=createFoodEl(f,FOODS.length-1);
+      foodsEl.insertBefore(el,headings[f.cat].nextSibling);
+      $("foodSearch").value=""; foodQuery="";
+      setFilter(f.cat);
+      updateDay();
+    }
+    $("customName").value=""; $("customProtein").value=""; $("customKcal").value="";
+    $("plateList").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  function setNavHeight(){
+    var nav=document.querySelector("nav");
+    if(nav) document.documentElement.style.setProperty("--nav-h",nav.offsetHeight+"px");
+  }
+  setNavHeight();
+  window.addEventListener("resize",setNavHeight);
+  applyFoodView();
   calcMeta();
 
   /* ---------- Cardápio 7 dias ---------- */
@@ -1216,14 +1559,14 @@ details p{font-size:1.02rem;line-height:1.6}
     if(dieta==="vegan"){
       menuEl.innerHTML=
         meal("🌱","Café da manhã · 7h30","Tofu mexido com cúrcuma e tomate","Ou leite de soja com aveia e pasta de amendoim. Proteína primeiro, sempre.","12–15 g")+
-        meal("🥗","Almoço · 12h30",PROTEINAS_VEGANAS[d],"Arroz em porção pequena + feijão ou lentilha + prato de salada de folhas (alface, rúcula ou couve) com tomate e cenoura, azeite e limão. Proteína primeiro, salada depois.","~30 g")+
+        meal("🥗","Almoço · 12h30",PROTEINAS_VEGANAS[d],"Arroz em porção pequena + feijão ou lentilha + prato de salada de folhas (alface, rúcula, escarola, espinafre ou couve) com tomate, cenoura e brócolis no vapor, azeite e limão. Proteína primeiro, salada depois.","~30 g")+
         meal("🫛","Lanche · 15h30","Edamame ou homus com cenoura","Ou leite de soja + 1 fruta. Pequeno, mas com proteína.","7–17 g")+
         meal("🍲","Jantar · 19h30","Sopa de lentilha com couve","Ou tofu grelhado + folhas refogadas (couve, espinafre) e legumes. Nos dias de pouco apetite, a sopa desce melhor.","~18 g")+
         meal("🌙","Ceia · 21h30 (se tiver fome)","Leite de soja morno com canela","Fecha o dia com proteína sem pesar.","7 g");
     }else{
       menuEl.innerHTML=
         meal("🍳","Café da manhã · 7h30","2 ovos mexidos","Ou iogurte natural com aveia. Proteína primeiro, sempre.","12 g")+
-        meal("🍗","Almoço · 12h30",PROTEINAS[d],"Arroz em porção pequena + feijão + prato de salada de folhas (alface, rúcula ou couve) com tomate e cenoura, azeite e limão. Proteína primeiro, salada depois; coma devagar e pare na saciedade.","~30 g")+
+        meal("🍗","Almoço · 12h30",PROTEINAS[d],"Arroz em porção pequena + feijão + prato de salada de folhas (alface, rúcula, escarola, espinafre ou couve) com tomate, cenoura e brócolis no vapor, azeite e limão. Proteína primeiro, salada depois; coma devagar e pare na saciedade.","~30 g")+
         meal("🥛","Lanche · 15h30","Iogurte natural","Ou 1 ovo cozido + 1 fruta. Pequeno, mas com proteína.","6–15 g")+
         meal("🍲","Jantar · 19h30","Omelete de 2 ovos com queijo branco","Com salada de folhas ou couve refogada. Ou sopa de frango com legumes e espinafre, nos dias de pouco apetite.","~18 g")+
         meal("🌙","Ceia · 21h30 (se tiver fome)","Leite morno ou iogurte","Fecha o dia com proteína sem pesar.","7 g");
@@ -1520,8 +1863,8 @@ details p{font-size:1.02rem;line-height:1.6}
     ["Ovos","30 unidades"],["Peito de frango ou frango inteiro","1,5 kg"],["Carne moída magra","500 g"],
     ["Sardinha em lata","2 latas"],["Atum em lata","1 lata"],["Iogurte natural","7 potes"],
     ["Leite","2 litros"],["Queijo branco","300 g"],["Arroz, feijão e aveia","o básico da despensa"],
-    ["🥗 Folhas pra salada","alface, rúcula, couve ou espinafre — 2 maços/pacotes, já lavar e guardar"],
-    ["Legumes da estação","cenoura, abobrinha, tomate, pepino, cebola, alho e limão pra temperar"],
+    ["🥗 Folhas pra salada","escarola, espinafre, alface, rúcula, agrião ou couve — 2 maços/pacotes, já lavar e guardar"],
+    ["Legumes da estação","brócolis, couve-flor, cenoura, abobrinha, vagem, abóbora, batata-doce, tomate, pepino, cebola, alho e limão pra temperar"],
     ["Frutas","banana, maçã ou laranja — 7 unidades"],
     ["🌱 Pra opção vegana","tofu, proteína de soja (PTS), lentilha, grão-de-bico e leite de soja — escolha 3 pra semana"]
   ];

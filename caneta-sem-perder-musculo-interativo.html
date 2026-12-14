@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Caneta Sem Perder Músculo — Guia Interativo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -583,7 +583,128 @@ body{padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-paddin
 .assist-btn[hidden]{display:none}
 #fairCount{scroll-margin-top:96px;border-radius:14px;padding:10px 12px;margin-left:-12px}
 #fairCount.flash{animation:planFlash 1.1s ease}
-@media print{.assist-btn,.assist-panel{display:none!important}}
+/* ===== Verão vibrante premium: coral, amarelo sol e turquesa, com brilho ===== */
+:root{
+  --bg:#fff7ee;--surface:#ffffff;--surface2:#ffedd9;--ink:#2a140d;--muted:#66453a;
+  --teal:#063f3a;--teal2:#00796f;--lime:#a8e10c;--lime-ink:#2c4a05;
+  --coral:#ff3b1f;--coral-ink:#7a1400;--coral-text:#c81e00;
+  --line:#f2d7c2;--shadow:0 18px 44px rgba(255,90,31,.16);--radius:22px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0b2422;--surface:#123330;--surface2:#1a4440;--ink:#fffaf0;--muted:#cdeee6;--line:#26554f;--coral-text:#ffb59d;--shadow:0 18px 44px rgba(0,0,0,.5)}
+}
+body{background:
+  radial-gradient(900px 520px at 92% -120px,rgba(168,225,12,.45),transparent 62%),
+  radial-gradient(820px 520px at -12% 240px,rgba(0,184,169,.30),transparent 62%),
+  radial-gradient(760px 560px at 108% 46%,rgba(255,59,31,.20),transparent 64%),
+  linear-gradient(180deg,#fffaf2 0%,#fff3e4 42%,#ffeedd 100%);
+  background-color:var(--bg);background-attachment:fixed}
+@media(prefers-color-scheme:dark){
+  body{background:
+    radial-gradient(900px 520px at 92% -120px,rgba(168,225,12,.32),transparent 62%),
+    radial-gradient(820px 520px at -12% 240px,rgba(0,184,169,.30),transparent 62%),
+    radial-gradient(760px 560px at 108% 46%,rgba(255,59,31,.34),transparent 64%),
+    linear-gradient(180deg,#0e2f2c 0%,#0b2422 55%,#081b1a 100%)}
+}
+nav{background:color-mix(in srgb,var(--surface) 86%,transparent);border-bottom:2px solid rgba(255,120,40,.35);box-shadow:0 10px 28px rgba(255,90,31,.14)}
+nav a.buy{background:linear-gradient(135deg,#ff7a1a,#ff2e1f 58%,#e10600);color:#fff;box-shadow:0 10px 24px rgba(255,59,31,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+nav a:hover{background:var(--surface2)}
+.pill{background:linear-gradient(135deg,#c6f542,#8fe000);color:#2c4a05;box-shadow:0 10px 24px rgba(143,224,0,.45),inset 0 1px 0 rgba(255,255,255,.8)}
+h1 .hl{background:linear-gradient(92deg,#ff2e1f,#ff7a1a 62%,#ffb800);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .gr{background:linear-gradient(transparent 58%,#b8ec2e 58%,#b8ec2e 92%,transparent 92%)}
+.btn-coral,.tabs button.on,.age-toggle button.on,.assist-send{background:linear-gradient(135deg,#ff8a1e,#ff3b1f 55%,#e10600);border-color:#e10600;box-shadow:0 14px 30px rgba(255,59,31,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ghost{border-color:#ffb98a;box-shadow:0 8px 20px rgba(255,120,40,.16)}
+.badges a{border-color:#ffd2ae;box-shadow:0 6px 16px rgba(255,120,40,.13)}
+.badges a:hover,.badges a:active{background:#ffe9d2;border-color:var(--coral)}
+.hero-img{border:5px solid #fff;box-shadow:0 26px 56px rgba(255,90,31,.34),0 10px 26px rgba(0,150,140,.22)}
+.hero-card{background:linear-gradient(120deg,rgba(6,63,58,.95),rgba(4,82,74,.94));border:1px solid rgba(184,236,46,.55)}
+.hero-card b{color:#b8ec2e}
+.assist-top,.assist-btn{background:linear-gradient(120deg,#00a896,#00796f 48%,#ff3b1f 130%);box-shadow:0 16px 34px rgba(0,150,140,.38),inset 0 1px 0 rgba(255,255,255,.5)}
+.assist-top small{color:#d9fff4}
+.dark{background:linear-gradient(135deg,#00a896 0%,#063f3a 52%,#04524a 100%);color:#fff8ec;box-shadow:0 26px 56px rgba(6,63,58,.34),inset 0 1px 0 rgba(255,255,255,.22)}
+.dark .muted,.step p{color:#d9fff4}
+.path{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.26)}
+.path.good{background:linear-gradient(135deg,#c6f542,#8fe000);color:#2c4a05;box-shadow:0 18px 38px rgba(143,224,0,.40)}
+.bar .fat{background:linear-gradient(90deg,#ffb800,#ff7a1a)}
+.bar .muscle-bad{background:linear-gradient(90deg,#ff3b1f,#ff7a1a)}
+.bar .muscle-good{background:linear-gradient(90deg,#00796f,#00c2a8)}
+.result,.meal,.fair,.diet-card,.week-grid>div,.compare>div,.extra,.age-panel,.tool,.care-card,.offer{border-color:#f6cfb0;box-shadow:0 12px 30px rgba(255,120,40,.12)}
+.result .big{color:#e10600}
+@media(prefers-color-scheme:dark){.result .big{color:#b8ec2e}}
+.meta-box{background:linear-gradient(135deg,#fff0d6,#ffe0bd)}
+@media(prefers-color-scheme:dark){.meta-box{background:linear-gradient(135deg,#1a4440,#26554f)}}
+.meta-box .meta{color:#e10600}
+@media(prefers-color-scheme:dark){.meta-box .meta{color:#b8ec2e}}
+.day-totals,.plate-summary,.next-box,.workout-now{background:linear-gradient(120deg,#00a896,#04524a);box-shadow:0 16px 36px rgba(0,150,140,.36)}
+.day-totals b,.plate-summary .plate-totals,.next-box b,.workout-now .timer{color:#c6f542}
+.progress i{background:linear-gradient(90deg,#00b8a9,#a8e10c 58%,#ff3b1f)}
+.chip-btn,.tabs button{border-color:#f2c9a6}
+.chip-btn.on,.diet-toggle button.on{background:linear-gradient(120deg,#00a896,#00796f);border-color:#00796f;box-shadow:0 12px 26px rgba(0,150,140,.38),inset 0 0 0 2px rgba(255,255,255,.30)}
+.diet-toggle button.on.vegan{background:linear-gradient(120deg,#58b81e,#2e7d1e);border-color:#2e7d1e}
+.food{background:var(--surface);border-color:#f6dcc4}
+.food.selected{border-color:#ff3b1f;box-shadow:0 12px 26px rgba(255,59,31,.22)}
+.stepper button{border-color:#f2c9a6}
+.stepper button:last-child{background:linear-gradient(135deg,#ff8a1e,#ff2e1f);border-color:#e10600;box-shadow:0 10px 22px rgba(255,59,31,.40)}
+.feedback{background:#fff0d9}
+@media(prefers-color-scheme:dark){.feedback{background:var(--surface2)}}
+.feedback.win,.plan-note,.vegan-note,.age-week,.cep-info,.compare>div:first-child{background:linear-gradient(135deg,#c6f542,#8fe000);color:#2c4a05}
+.toggle.done .box,.day.done,.photo-week.done{background:linear-gradient(135deg,#c6f542,#8fe000);border-color:#8fe000;color:#2c4a05}
+.toggle.done{border-color:#00a896}
+.ex-item.current{border-color:#ff3b1f;box-shadow:0 12px 26px rgba(255,59,31,.20)}
+.ex-item .n{background:linear-gradient(135deg,#ffe9d2,#ffd2ae);color:#7a2b00}
+.price-box{background:linear-gradient(145deg,#ff7a1a,#ff3b1f 52%,#e10600);box-shadow:0 22px 48px rgba(225,6,0,.36),inset 0 1px 0 rgba(255,255,255,.35)}
+.price-box .price{color:#eaffb0;text-shadow:0 4px 22px rgba(184,236,46,.55)}
+.price-box .from,.price-box small{color:#ffe9d9}
+.step{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.26)}
+.step .when{color:#c6f542}
+.assist-head{background:linear-gradient(120deg,#00a896,#04524a)}
+.assist-msg.me{background:linear-gradient(120deg,#00a896,#00796f)}
+.chev{background:#ffe9d2;color:#c81e00}
+details[open]>summary .chev{background:linear-gradient(135deg,#c6f542,#8fe000);color:#2c4a05}
+.fair-quick,.leaf-box,.custom-food,.disclaimer{background:linear-gradient(135deg,#fff0d6,#ffe4c8)}
+@media(prefers-color-scheme:dark){.fair-quick,.leaf-box,.custom-food,.disclaimer{background:var(--surface2)}}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#00b8a9,#a8e10c,#ff3b1f)}
+input[type=range]::-moz-range-track{background:linear-gradient(90deg,#00b8a9,#a8e10c,#ff3b1f)}
+/* Botão de idioma com bandeiras: no menu e bem grande no começo */
+.lang-switch{display:inline-flex;align-items:center;gap:3px;background:var(--surface);border:2px solid #ffb98a;border-radius:999px;padding:3px;box-shadow:0 10px 24px rgba(255,120,40,.22),inset 0 1px 0 rgba(255,255,255,.8);flex:0 0 auto}
+.lang-switch button{display:inline-flex;align-items:center;gap:7px;border:none;background:transparent;color:var(--ink);font-weight:900;border-radius:999px;padding:8px 13px;min-height:42px;transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.lang-switch button:active{transform:scale(.95)}
+.lang-switch button.on{background:linear-gradient(135deg,#ff8a1e,#ff2e1f);color:#fff;box-shadow:0 8px 20px rgba(255,59,31,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+.lang-switch .flag{width:26px;height:18px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.28);flex:0 0 auto}
+.lang-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:20px}
+.lang-row .lang-label{font-family:Sora,sans-serif;font-weight:800;font-size:1.02rem}
+.lang-row .lang-switch button{padding:11px 18px;min-height:52px;font-size:1.05rem}
+.lang-row .lang-switch .flag{width:32px;height:22px}
+nav .lang-switch{margin-left:6px}
+nav .lang-switch button{padding:7px 10px;min-height:40px;font-size:.86rem;gap:5px}
+nav .lang-switch .flag{width:22px;height:15px}
+@media(max-width:640px){
+  nav .wrap{padding-left:8px;padding-right:8px}
+  nav a{padding:9px 6px;font-size:.86rem}
+  nav a.buy{padding:9px 10px;margin-left:4px}
+  .nav-more>summary{padding:9px 7px;font-size:.86rem}
+  nav .lang-switch{margin-left:4px;padding:2px}
+  nav .lang-switch button{padding:8px 9px;font-size:0;gap:0;min-height:40px}
+  nav .lang-switch .flag{width:23px;height:16px}
+}
+/* Branco de verão sempre: mesmo com o celular em modo escuro, nada de painel preto/apagado */
+:root{color-scheme:light}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#fff7ee;--surface:#ffffff;--surface2:#ffedd9;--ink:#2a140d;--muted:#66453a;--line:#f2d7c2;--coral-text:#c81e00;--shadow:0 18px 44px rgba(255,90,31,.16)}
+  body{background:
+    radial-gradient(900px 520px at 92% -120px,rgba(168,225,12,.45),transparent 62%),
+    radial-gradient(820px 520px at -12% 240px,rgba(0,184,169,.30),transparent 62%),
+    radial-gradient(760px 560px at 108% 46%,rgba(255,59,31,.20),transparent 64%),
+    linear-gradient(180deg,#fffaf2 0%,#fff3e4 42%,#ffeedd 100%)}
+  .result .big{color:#e10600}.meta-box{background:linear-gradient(135deg,#fff0d6,#ffe0bd)}.meta-box .meta{color:#e10600}
+  .meal .g{color:var(--teal2)}.offer li::before{color:var(--teal2)}.more-links>summary{color:var(--teal2)}
+  .fair .src{color:var(--teal2)}.cup{border-color:var(--teal2)}.food.selected{border-color:#ff3b1f}
+  .diet-tags .comum{background:#ffe3d9;color:var(--coral-ink)}
+  .warn-box{background:#fff1e8;color:#6b2a12;border-color:#ffc9ae}
+  .feedback{background:#fff0d9}.fair-quick,.leaf-box,.custom-food,.disclaimer{background:linear-gradient(135deg,#fff0d6,#ffe4c8)}
+  .assist-msg a{color:var(--teal2)}
+}
+@media print{.assist-btn,.assist-panel,.lang-row,nav .lang-switch{display:none!important}}
 @media print{nav,.cta-row,.row-btns,.tabs,.remind-banner{display:none}section{padding:24px 0}.extra,.fold{border:none}}
 </style>
 </head>
@@ -603,11 +724,13 @@ body{padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-paddin
       <a href="#mulheres">🌸 Mulheres 40+, 50+ e 60+</a>
     </div>
   </details>
+  <span class="lang-switch lang-nav" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" class="on" aria-pressed="true" aria-label="Português (Brasil)"><svg class="flag" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="2" fill="#009739"/><polygon points="15,2.4 27.2,10.5 15,18.6 2.8,10.5" fill="#fedd00"/><circle cx="15" cy="10.5" r="4.3" fill="#012169"/><path d="M11 9.1 Q15 12.1 19 11.3" stroke="#fff" stroke-width="1.1" fill="none"/></svg>PT</button><button type="button" data-set-lang="en" aria-pressed="false" aria-label="English (United States)"><svg class="flag" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="2" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.62"/><rect y="3.23" width="30" height="1.62"/><rect y="6.46" width="30" height="1.62"/><rect y="9.69" width="30" height="1.62"/><rect y="12.92" width="30" height="1.62"/><rect y="16.15" width="30" height="1.62"/><rect y="19.38" width="30" height="1.62"/></g><rect width="13" height="11.3" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.2" cy="2" r=".75"/><circle cx="5.2" cy="2" r=".75"/><circle cx="8.2" cy="2" r=".75"/><circle cx="11.2" cy="2" r=".75"/><circle cx="3.7" cy="4.6" r=".75"/><circle cx="6.7" cy="4.6" r=".75"/><circle cx="9.7" cy="4.6" r=".75"/><circle cx="2.2" cy="7.2" r=".75"/><circle cx="5.2" cy="7.2" r=".75"/><circle cx="8.2" cy="7.2" r=".75"/><circle cx="11.2" cy="7.2" r=".75"/><circle cx="3.7" cy="9.7" r=".75"/><circle cx="6.7" cy="9.7" r=".75"/><circle cx="9.7" cy="9.7" r=".75"/></g></svg>EN</button></span>
   <a href="#comprar" class="buy"><span class="only-wide">Quero o guia</span><span class="only-narrow">Comprar</span></a>
 </div></nav>
 
 <header class="hero"><div class="wrap hero-grid">
   <div>
+    <div class="lang-row"><span class="lang-label">🌎 Idioma / Language:</span><span class="lang-switch lang-hero" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" class="on" aria-pressed="true" aria-label="Português (Brasil)"><svg class="flag" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="2" fill="#009739"/><polygon points="15,2.4 27.2,10.5 15,18.6 2.8,10.5" fill="#fedd00"/><circle cx="15" cy="10.5" r="4.3" fill="#012169"/><path d="M11 9.1 Q15 12.1 19 11.3" stroke="#fff" stroke-width="1.1" fill="none"/></svg>Português</button><button type="button" data-set-lang="en" aria-pressed="false" aria-label="English (United States)"><svg class="flag" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="2" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.62"/><rect y="3.23" width="30" height="1.62"/><rect y="6.46" width="30" height="1.62"/><rect y="9.69" width="30" height="1.62"/><rect y="12.92" width="30" height="1.62"/><rect y="16.15" width="30" height="1.62"/><rect y="19.38" width="30" height="1.62"/></g><rect width="13" height="11.3" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.2" cy="2" r=".75"/><circle cx="5.2" cy="2" r=".75"/><circle cx="8.2" cy="2" r=".75"/><circle cx="11.2" cy="2" r=".75"/><circle cx="3.7" cy="4.6" r=".75"/><circle cx="6.7" cy="4.6" r=".75"/><circle cx="9.7" cy="4.6" r=".75"/><circle cx="2.2" cy="7.2" r=".75"/><circle cx="5.2" cy="7.2" r=".75"/><circle cx="8.2" cy="7.2" r=".75"/><circle cx="11.2" cy="7.2" r=".75"/><circle cx="3.7" cy="9.7" r=".75"/><circle cx="6.7" cy="9.7" r=".75"/><circle cx="9.7" cy="9.7" r=".75"/></g></svg>English</button></span></div>
     <span class="pill">💉 Usa a caneta emagrecedora?</span>
     <h1>A caneta tira a fome. <span class="hl">Você não precisa</span> perder <span class="gr">músculo</span> junto.</h1>
     <p class="lead">Comendo pouco de tudo, o corpo perde gordura <b>e</b> músculo — e vem o corpo mole. Aqui você protege o músculo com comida barata, tradicional ou vegana, e treino em casa, calistenia ou academia. <b>Inclusive pra você, mulher de 40, 50 ou 60 anos ou mais.</b></p>
@@ -2886,6 +3009,1007 @@ body{padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-paddin
     ask(input.value);
     input.value="";
   });
+})();
+</script>
+<script>
+/* ===== Idioma / Language: Português ⇄ English (bandeiras no menu e no começo) ===== */
+(function(){
+  "use strict";
+  var EXACT={
+  "Sua meta":"Your goal","Meta":"Goal","Monte seu dia":"Build your day","Cardápio":"Menu","Treino":"Workout","Mais":"More",
+  "🌱 Vegano e saladas":"🌱 Vegan & salads","🍰 Doces veganos":"🍰 Vegan sweets","🥬 Orgânicos":"🥬 Organic","📍 Feiras orgânicas":"📍 Organic markets",
+  "🍽️ Dietas":"🍽️ Diets","⏰ Horários e lembretes":"⏰ Times & reminders","🗓️ Quadro de 30 dias":"🗓️ 30-day board",
+  "💧 Água, sono e foto":"💧 Water, sleep & photo","🌸 Mulheres 40+, 50+ e 60+":"🌸 Women 40+, 50+ & 60+",
+  "Quero o guia":"Get the guide","Comprar":"Buy",
+  "💉 Usa a caneta emagrecedora?":"💉 On a GLP-1 weight-loss pen?",
+  "A caneta tira a fome.":"The pen kills your appetite.","Você não precisa":"You don't have to","perder":"lose","músculo":"muscle","junto.":"with it.",
+  "Comendo pouco de tudo, o corpo perde gordura":"Eating very little of everything, your body loses fat","e":"and",
+  "músculo — e vem o corpo mole. Aqui você protege o músculo com comida barata, tradicional ou vegana, e treino em casa, calistenia ou academia.":"muscle — and that is where the soft look comes from. Here you protect your muscle with affordable food, traditional or vegan, and training at home, calisthenics or the gym.",
+  "Inclusive pra você, mulher de 40, 50 ou 60 anos ou mais.":"Including you, if you are a woman aged 40, 50, 60 or more.",
+  "💬 Perguntar ao assistente":"💬 Ask the assistant",
+  "Dúvida sobre proteína, cardápio, treino ou feira do seu bairro? Toque aqui e pergunte — ele responde na hora, com o conteúdo do guia.":"Questions about protein, the menu, training or a market near you? Tap here and ask — it answers right away, using this guide's content.",
+  "Descobrir minha meta →":"Find my protein goal →","Ver o cardápio de 7 dias":"See the 7-day menu",
+  "🥚 Comida barata de verdade":"🥚 Truly affordable food","🌱 Cardápio vegano também":"🌱 Vegan menu too",
+  "🏠 Treino em casa, 15 minutos ›":"🏠 Home workout, 15 minutes ›","🌸 Mulheres 40+, 50+ e 60+ ›":"🌸 Women 40+, 50+ & 60+ ›",
+  "Ver tudo que tem no guia ⌄":"See everything in the guide ⌄",
+  "📱 Versão interativa + arquivo pra salvar (PDF)":"📱 Interactive version + file to save (PDF)",
+  "🥗 Folhas e salada todo dia":"🥗 Greens & salad every day","🍰 Doces veganos saudáveis":"🍰 Healthy vegan sweets",
+  "🍽️ Dietas orgânicas e comuns":"🍽️ Organic & regular diets","📍 Feiras orgânicas: capitais, interior e litoral":"📍 Organic markets: capitals, countryside & coast",
+  "⏰ Horários e lembretes do dia":"⏰ Daily times & reminders","🤸 Calistenia, sem equipamento ›":"🤸 Calisthenics, no equipment ›",
+  "🏋️ Ficha de academia A e B ›":"🏋️ Gym plan A & B ›","💧 Controle de água e sono":"💧 Water & sleep tracker",
+  "📸 Foto de progresso semanal":"📸 Weekly progress photo","🛡️ Garantia de 7 dias":"🛡️ 7-day guarantee",
+  "de proteína num dia simples, com ovo, frango, iogurte e leite — sem produto caro. Monte o seu aqui embaixo ↓":"of protein in one simple day, with eggs, chicken, yogurt and milk — no expensive products. Build yours below ↓",
+  "Dois caminhos, dois resultados":"Two paths, two results",
+  "A balança desce nos dois. O que muda é":"The scale goes down either way. What changes is","o que":"what",
+  "você perde — e como seu corpo fica depois.":"you lose — and how your body looks afterwards.",
+  "😟 Só a caneta, comendo quase nada":"😟 Pen only, eating almost nothing","Gordura":"Fat","desce":"goes down","Músculo":"Muscle",
+  "desce junto 😬":"goes down too 😬","Corpo mole, sem firmeza":"Soft body, no firmness","Metabolismo mais lento":"Slower metabolism",
+  "Fraqueza no dia a dia":"Weakness in daily life","Peso volta quando o tratamento acaba":"Weight comes back when treatment ends",
+  "💪 Caneta + proteína + força":"💪 Pen + protein + strength","protegido ✓":"protected ✓",
+  "Corpo mais firme enquanto emagrece":"Firmer body while you lose weight","Força pra rotina: escada, sacola, cadeira":"Strength for daily life: stairs, bags, chairs",
+  "Metabolismo trabalhando a seu favor":"Metabolism working for you","Hábito pronto pra manter o peso depois":"Habit ready to keep the weight off later",
+  "Ilustração do conceito, não é promessa de resultado. Cada corpo responde de um jeito — por isso o guia anda junto com seu acompanhamento médico.":"An illustration of the concept, not a promise of results. Every body responds differently — that is why this guide goes together with your medical care.",
+  "Resultado que você enxerga (e mede)":"Results you can see (and measure)",
+  "Nada de promessa milagrosa. São 4 sinais simples pra você acompanhar toda semana:":"No miracle promises. Here are 4 simple signs to track every week:",
+  "Proteína por dia":"Protein per day","A faixa de referência pra proteger o músculo, dividida em refeições pequenas.":"The reference range to protect your muscle, split into small meals.",
+  "Força por semana":"Strength per week",
+  "Em casa com garrafa de água, calistenia só com o peso do corpo, ou na academia com ficha A e B nas máquinas. É o treino que segura o músculo.":"At home with a water bottle, calisthenics with just your body weight, or at the gym with plan A and B on the machines. Training is what holds your muscle.",
+  "7 dias":"7 days","Cardápio pronto":"Ready menu","Tradicional":"Traditional",
+  "vegano, com folhas e salada em toda refeição principal, tabela de trocas e lista de compras.":"and vegan, with greens and salad at every main meal, a swap table and a shopping list.",
+  "30 dias":"30 days","Quadro de constância de 30 dias":"30-day consistency board",
+  "Marque cada dia e veja o hábito virar resultado na roupa e na força.":"Mark each day and watch the habit turn into results in your clothes and your strength.",
+  "1 · Descubra sua meta de proteína":"1 · Find your protein goal",
+  "Arraste até o seu peso. A meta usa a referência geral de 1,2 a 1,6 g por quilo — quem tem problema nos rins ou outra condição define a meta com o médico.":"Slide to your weight. The goal uses the general reference of 1.2 to 1.6 g per kilo — if you have kidney problems or another condition, set your goal with your doctor.",
+  "Seu peso hoje":"Your weight today","Seu peso em quilos":"Your weight in kilos",
+  "Não precisa ser exato. É um ponto de partida pra montar o dia — ajuste com seu médico ou nutricionista.":"It doesn't need to be exact. It is a starting point to build your day — adjust it with your doctor or dietitian.",
+  "Sua meta diária fica entre":"Your daily goal is between","em cada uma de 4 refeições":"in each of 4 meals",
+  "Proteína primeiro":"Protein first","depois o resto do prato":"then the rest of the plate",
+  "2 · Monte seu dia do seu jeito":"2 · Build your day your way",
+  "dos alimentos que você gosta — proteína, salada, legume, acompanhamento, fruta e até um docinho vegano. A":"on the foods you like — protein, salad, vegetables, sides, fruit and even a little vegan sweet. The",
+  "proteína":"protein","calorias":"calories","do dia somam na hora, aqui em cima.":"for the day add up instantly, up here.",
+  "Toque no":"Tap the",
+  "de proteína no dia":"of protein in your day","calorias do dia montado":"calories in your built day",
+  "Comece pelo café da manhã: 2 ovos já são 12 g. Toque no + e veja a barra, a proteína e as calorias andarem. 👇":"Start with breakfast: 2 eggs are already 12 g. Tap + and watch the bar, protein and calories move. 👇",
+  "○ Proteína":"○ Protein","○ Salada ou folha":"○ Salad or greens","○ Legume":"○ Vegetable","○ Acompanhamento":"○ Side dish","○ Fruta":"○ Fruit","○ Docinho vegano (se quiser)":"○ Vegan sweet (if you like)",
+  "🔎 Procurar um alimento":"🔎 Search for a food","⭐ Mais usados":"⭐ Most used","Todos":"All","🍗 Proteínas":"🍗 Proteins",
+  "🥗 Saladas e folhas":"🥗 Salads & greens","🥦 Legumes e vegetais":"🥦 Vegetables","🍠 Acompanhamentos":"🍠 Side dishes","🍌 Frutas":"🍌 Fruits","🌱 Só vegano":"🌱 Vegan only",
+  "Não achei esse alimento na lista. Sem problema: adicione o seu aqui embaixo, do seu jeito. 👇":"I couldn't find that food on the list. No problem: add your own below, your way. 👇",
+  "➕ Não achou o que você gosta? Coloque o seu":"➕ Didn't find what you like? Add your own",
+  "Escreva o alimento do seu jeito — ele entra no painel já marcado no seu dia, com a proteína e as calorias que você informar. Não sabe os números? Deixe 0 e ajuste depois.":"Write the food your way — it enters the panel already added to your day, with the protein and calories you enter. Don't know the numbers? Leave 0 and adjust later.",
+  "Nome do alimento":"Food name","Tipo":"Type","Proteína (g)":"Protein (g)","Calorias":"Calories",
+  "🍗 Proteína":"🍗 Protein","🥗 Salada ou folha":"🥗 Salad or greens","🥦 Legume":"🥦 Vegetable","🍠 Acompanhamento":"🍠 Side dish","🍌 Fruta":"🍌 Fruit","🍰 Doce vegano":"🍰 Vegan sweet",
+  "🌱 É vegano":"🌱 It's vegan","É vegano":"It's vegan","Adicionar ao meu dia":"Add to my day",
+  "🍽️ Seu dia montado":"🍽️ Your built day",
+  "Ainda nada por aqui. Toque no + dos alimentos que você gosta.":"Nothing here yet. Tap + on the foods you like.",
+  "Um dia completo tem proteína + salada ou folha + legume + acompanhamento. Troque qualquer item pelo que você prefere — escarola no lugar da rúcula, por exemplo.":"A complete day has protein + salad or greens + vegetable + side dish. Swap any item for what you prefer — escarole instead of arugula, for example.",
+  "✨ Dia tradicional pronto (90 g · ≈1.130 calorias)":"✨ Ready traditional day (90 g · ≈1,130 calories)",
+  "🌱 Dia vegano pronto (88 g · ≈1.095 calorias)":"🌱 Ready vegan day (88 g · ≈1,095 calories)","Limpar":"Clear",
+  "Valores aproximados por porção. A meta do guia é a":"Approximate values per portion. The guide's goal is",
+  "; as calorias são só referência — a quantidade certa pra você quem ajusta é seu médico ou nutricionista.":"; calories are just a reference — the right amount for you is set by your doctor or dietitian.",
+  "3 · Cardápio base de 7 dias":"3 · 7-day base menu",
+  "A estrutura é a mesma todo dia — o que muda é a proteína do almoço. Tem a versão":"The structure is the same every day — what changes is the lunch protein. There is a",
+  "tradicional":"traditional","e a versão":"version and a","🌱 vegana":"🌱 vegan",
+  ", e nas duas as":", and in both,","folhas e a salada entram todo dia":"greens and salad are in every day",". Escolha como você come:":". Choose how you eat:",
+  "🍗 Tradicional":"🍗 Traditional","🌱 Vegano":"🌱 Vegan",
+  "🔁 Trocas sem quebrar o plano":"🔁 Swaps that don't break the plan",
+  "🍗 Proteína do almoço":"🍗 Lunch protein","🥚 Ovo de todo jeito":"🥚 Eggs every way","🥛 Lanche":"🥛 Snack",
+  "🍠 Acompanhamento":"🍠 Side dish","🫘 Fibra":"🫘 Fiber","🍌 Fruta":"🍌 Fruit","🥗 Folhas da salada":"🥗 Salad greens",
+  "🥦 Legumes e vegetais":"🥦 Vegetables","🌱 Proteína vegana":"🌱 Vegan protein","🍋 Tempero da salada":"🍋 Salad dressing",
+  "🤢 E nos dias de enjoo, quando nada desce?":"🤢 And on nausea days, when nothing goes down?",
+  "A meta muda: pouquinho, várias vezes, sem forçar. Toque pra ver o plano do dia difícil:":"The goal changes: a little at a time, several times, without forcing. Tap to see the hard-day plan:",
+  "Estou enjoada hoje":"I feel nauseous today","Fechar o plano do enjoo":"Close the nausea plan",
+  "Comida fria ou morna, sem cheiro forte: iogurte, ovo cozido, fruta gelada":"Cold or warm food, without strong smells: yogurt, boiled egg, chilled fruit",
+  "Proteína líquida ou macia desce melhor: leite, iogurte, sopa batida com frango":"Liquid or soft protein goes down easier: milk, yogurt, blended chicken soup",
+  "Água aos goles, o dia todo — não espere a sede chegar":"Water in small sips, all day — don't wait to feel thirsty",
+  "Salada crua em grande quantidade pode estufar no dia do enjoo: prefira folhas cozidas ou refogadas (couve, espinafre), em porção pequena":"Lots of raw salad can bloat you on a nausea day: prefer cooked or sautéed greens (collards, spinach), in a small portion",
+  "Evite fritura, carne gorda, refeição grande de uma vez, álcool e refrigerante":"Avoid fried food, fatty meat, one big meal at once, alcohol and soda",
+  "⚠️ Enjoo forte, vômito repetido ou sem conseguir beber água: fale com seu médico. Isso não se resolve com guia.":"⚠️ Strong nausea, repeated vomiting or not being able to drink water: talk to your doctor. A guide can't fix that.",
+  "🥗 Folhas e salada: todo dia, do jeito certo":"🥗 Greens & salad: every day, the right way",
+  "Salada não é enfeite: é fibra pro intestino (que a caneta deixa preguiçoso), volume no prato e vitamina — quase sem caloria. Mas tem uma ordem que protege seu músculo:":"Salad is not decoration: it is fiber for your gut (which the pen makes sluggish), volume on the plate and vitamins — almost no calories. But there is an order that protects your muscle:",
+  "1º a proteína, 2º a salada.":"1st the protein, 2nd the salad.",
+  "Com pouco apetite, quem enche o prato só de folha fica sem proteína — e perde músculo.":"With little appetite, filling your plate only with greens leaves you without protein — and you lose muscle.",
+  "Um prato de folhas no almoço e no jantar:":"A plate of greens at lunch and dinner:",
+  "escarola, espinafre, alface, rúcula, agrião ou couve + tomate, cenoura, pepino e brócolis.":"escarole, spinach, lettuce, arugula, watercress or collards + tomato, carrot, cucumber and broccoli.",
+  "Tempere com azeite e limão.":"Dress it with olive oil and lemon.",
+  "O limão (vitamina C) ainda ajuda a absorver o ferro do feijão, da lentilha e das folhas verdes.":"The lemon (vitamin C) also helps absorb the iron from beans, lentils and leafy greens.",
+  "Lave bem as folhas":"Wash the greens well","e guarde já lavadas na geladeira: salada pronta é salada comida.":"and keep them washed in the fridge: ready salad is salad eaten.",
+  "🌱 Vegano com a caneta: dá pra proteger o músculo?":"🌱 Vegan on the pen: can you protect your muscle?",
+  "Dá — mas exige montar o dia com intenção, porque a proteína vegetal vem em porções menores. Use o botão":"Yes — but it takes building your day with intention, because plant protein comes in smaller portions. Use the",
+  "aqui em cima pra ver o cardápio de 7 dias e o filtro":"button above to see the 7-day menu and the",
+  "“Só vegano”":"“Vegan only”","no “Monte seu dia” pra somar sua meta. Os 6 cuidados:":"filter in “Build your day” to add up your goal. The 6 care points:",
+  "🌱 Proteína em toda refeição":"🌱 Protein at every meal",
+  "Tofu mexido no café, PTS ou tempeh no almoço, soja verde (edamame) ou pasta de grão-de-bico (homus) no lanche, sopa de lentilha no jantar, leite de soja na ceia.":"Scrambled tofu at breakfast, soy protein (TVP) or tempeh at lunch, edamame or hummus as a snack, lentil soup at dinner, soy milk before bed.",
+  "💊 Vitamina B12":"💊 Vitamin B12",
+  "Não existe em comida vegetal de forma confiável: quem é vegano geralmente precisa suplementar. Confirme dose e exame com seu médico.":"It doesn't exist reliably in plant food: vegans usually need to supplement. Confirm dose and blood tests with your doctor.",
+  "🍋 Ferro + vitamina C":"🍋 Iron + vitamin C",
+  "Feijão, lentilha e folhas verdes com limão na salada ou uma laranja de sobremesa: a absorção do ferro melhora muito.":"Beans, lentils and leafy greens with lemon on the salad or an orange for dessert: iron absorption improves a lot.",
+  "🫘 Combine ao longo do dia":"🫘 Combine through the day",
+  "Leguminosas (feijão, lentilha, grão-de-bico, soja) + cereais (arroz, aveia, quinoa) completam os aminoácidos que o músculo precisa.":"Legumes (beans, lentils, chickpeas, soy) + grains (rice, oats, quinoa) complete the amino acids your muscle needs.",
+  "🥜 Gordura boa sem exagero":"🥜 Good fat without excess",
+  "Pasta de amendoim, castanhas e azeite ajudam na saciedade — em colher, não em xícara, porque pesam no enjoo.":"Peanut butter, nuts and olive oil help you feel full — by the spoonful, not by the cup, because they worsen nausea.",
+  "🧪 Exames em dia":"🧪 Blood tests up to date",
+  "B12, ferro/ferritina e vitamina D merecem acompanhamento de perto durante o tratamento. Leve este cardápio pra sua nutricionista ajustar.":"B12, iron/ferritin and vitamin D deserve close follow-up during treatment. Take this menu to your dietitian to adjust.",
+  "Extras: abra só o que você procura":"Extras: open only what you're looking for",
+  "Doces, orgânicos, feiras e tipos de dieta ficam aqui, pra você abrir quando precisar. O caminho principal continua logo abaixo, nos horários do dia.":"Sweets, organic food, markets and diet types live here, for you to open when you need them. The main path continues right below, with your daily times."
+  };
+  Object.assign(EXACT,{
+  "🍰 Doces veganos e onde comprar":"🍰 Vegan sweets & where to buy them",
+  "Ideias saudáveis + lojas em Santana, São Paulo e litoral norte":"Healthy ideas + stores in Santana, São Paulo and the north coast",
+  "🍰 Ver os doces veganos no painel ↑":"🍰 See the vegan sweets in the panel ↑","🌱 Ver tudo que é vegano ↑":"🌱 See everything vegan ↑",
+  "🍌 Sem açúcar adicionado":"🍌 No added sugar","🥄 Cremoso sem leite":"🥄 Creamy without milk","🍫 Pra vontade de chocolate":"🍫 For chocolate cravings","🥜 Docinho brasileiro":"🥜 Brazilian little sweet",
+  "📍 Onde comprar doce vegano saudável":"📍 Where to buy healthy vegan sweets",
+  "Ver a fonte ↗":"See the source ↗","⚠️ Não confirmado — confirme antes de ir":"⚠️ Not confirmed — check before you go",
+  "🥬 Comida orgânica sem gastar muito":"🥬 Organic food without overspending",
+  "Onde comprar, como achar perto de casa e como economizar":"Where to buy, how to find it near home and how to save",
+  "🧺 1. Feira orgânica":"🧺 1. Organic market","📦 2. Cesta de produtor local":"📦 2. Local producer basket",
+  "🏪 3. Hortifrúti e mercado":"🏪 3. Produce store & supermarket","🌾 4. Direto do sítio ou da horta do bairro":"🌾 4. Straight from the farm or neighborhood garden",
+  "📍 Como achar perto da sua casa":"📍 How to find it near your home","💰 Como economizar":"💰 How to save money",
+  "📍 Feiras orgânicas":"📍 Organic markets",
+  "Toque aqui e escolha seu bairro ou sua zona — os endereços aparecem na hora":"Tap here and choose your neighborhood or zone — the addresses appear right away",
+  "📍 1 · Toque na sua zona — aí aparecem os bairros dela:":"📍 1 · Tap your zone — then its neighborhoods appear:",
+  "🏙️ Interior":"🏙️ Countryside","🏖️ Litoral":"🏖️ Coast","Todas as feiras":"All markets",
+  "2 · Agora toque no seu bairro — os endereços aparecem logo abaixo:":"2 · Now tap your neighborhood — the addresses appear right below:",
+  "Buscar por capital, bairro, zona ou CEP":"Search by capital, neighborhood, zone or ZIP code",
+  "Toque pra testar:":"Tap to test:","Todas":"All","São Paulo (todas as zonas)":"São Paulo (all zones)",
+  "Sudeste":"Southeast","Sul":"South","Centro-Oeste":"Midwest","Nordeste":"Northeast","Norte":"North",
+  "🍽️ Tipos de dieta":"🍽️ Diet types","Orgânica, comum, vegana, vegetariana e outras — compare e escolha":"Organic, regular, vegan, vegetarian and others — compare and choose",
+  "🥬 Dieta orgânica":"🥬 Organic diet","🛒 Dieta não orgânica (comum)":"🛒 Non-organic (regular) diet",
+  "Todas as dietas":"All diets","🥬 Só orgânicas":"🥬 Organic only","🛒 Só não orgânicas":"🛒 Non-organic only","🌱 Veganas":"🌱 Vegan","💰 Econômicas":"💰 Budget",
+  "Ver um dia dessa dieta":"See a day of this diet",
+  "4 · Horários e lembretes do seu dia":"4 · Your daily times & reminders",
+  "Com a caneta, a fome some — e é fácil esquecer de comer, beber água e treinar. Esta é a rotina do dia inteiro, na ordem certa. Toque nos horários pra ajustar à sua vida (acorda mais cedo? trabalha à noite? muda tudo).":"On the pen, hunger disappears — and it's easy to forget to eat, drink water and train. This is your whole day's routine, in the right order. Tap the times to fit your life (wake up earlier? work nights? change everything).",
+  "⏰ Calculando seu próximo lembrete…":"⏰ Calculating your next reminder…",
+  "🔔 Ativar lembretes nesta página":"🔔 Turn on reminders on this page","Testar o aviso agora":"Test the alert now",
+  "📅 Baixar lembretes pro calendário do celular":"📅 Download reminders to your phone calendar",
+  "Com a página aberta, o aviso aparece na tela (com som) no horário de cada refeição, da água e do exercício. Pra ser avisada mesmo com a página fechada, baixe os lembretes pro calendário do celular — ele toca todo dia, nos horários que você ajustou aqui.":"With the page open, the alert appears on screen (with sound) at each meal, water and exercise time. To be reminded even with the page closed, download the reminders to your phone calendar — it rings every day, at the times you set here.",
+  "🍽️ Regra de ouro":"🍽️ Golden rule","💧 Água aos goles":"💧 Water in sips","🏋️ Exercício tem hora":"🏋️ Exercise has its time",
+  "Não espere a fome: com a caneta, quem manda é o relógio. Chegou o horário, proteína no prato.":"Don't wait for hunger: on the pen, the clock is in charge. Time's up, protein on the plate.",
+  "Deixe a garrafa à vista e beba um pouco em cada lembrete. Sede é sinal atrasado.":"Keep the bottle in sight and drink a little at each reminder. Thirst is a late signal.",
+  "5 · Força 2 a 3× por semana: casa, calistenia ou academia":"5 · Strength 2 to 3× a week: home, calisthenics or gym",
+  "É esse treino que segura o músculo enquanto o peso desce. Escolha o seu jeito: em casa com garrafa de água, calistenia só com o peso do corpo, ou na academia com a ficha de treino A e B.":"This training is what holds your muscle while the weight goes down. Choose your way: at home with a water bottle, calisthenics with just your body weight, or at the gym with workout plan A and B.",
+  "🏠 Em casa (garrafa de água)":"🏠 At home (water bottle)","🤸 Calistenia (peso do corpo)":"🤸 Calisthenics (body weight)","🏋️ Na academia (ficha)":"🏋️ At the gym (plan)",
+  "👆 Toque num botão: a lista de exercícios abre logo abaixo.":"👆 Tap a button: the exercise list opens right below.",
+  "Ficha A · pernas, peito e costas":"Plan A · legs, chest & back","Ficha B · posterior, costas e ombros":"Plan B · hamstrings, back & shoulders",
+  "▶ Começar o treino guiado":"▶ Start the guided workout","📋 Copiar este treino":"📋 Copy this workout",
+  "Dor forte, dor na articulação, tontura ou falta de ar: pare e procure orientação. Como saber se funciona? Você levanta da cadeira com mais facilidade, a carga sobe aos poucos e a roupa veste melhor.":"Strong pain, joint pain, dizziness or shortness of breath: stop and get guidance. How do you know it's working? You get up from the chair more easily, the load rises little by little and your clothes fit better.",
+  "Terminei a série ✓":"I finished the set ✓","Pular descanso":"Skip rest","🏠 Treino em casa — garrafa de água":"🏠 Home workout — water bottle",
+  "6 · Lista de compras da semana":"6 · Weekly shopping list",
+  "Pra 1 pessoa, comida de verdade e barata — nada de produto importado. Toque pra marcar o que já pegou no mercado:":"For 1 person, real affordable food — no imported products. Tap to mark what you already picked up at the store:",
+  "📋 Copiar a lista":"📋 Copy the list",
+  "7 · Quadro de 30 dias":"7 · 30-day board",
+  "Não precisa ser perfeito: precisa ser constante. Toque no dia quando cumprir o básico — proteína nas refeições, água, caminhada de 15 minutos e sono regular (força 2 a 3× na semana).":"It doesn't need to be perfect: it needs to be consistent. Tap the day when you do the basics — protein at meals, water, a 15-minute walk and regular sleep (strength 2 to 3× a week).",
+  "Lista de hoje: o que já fiz":"Today's list: what I've done","Marque o que já fez hoje. Cada item conta.":"Mark what you've done today. Every item counts.",
+  "8 · Água do dia, sono e foto da semana":"8 · Daily water, sleep & weekly photo",
+  "💧 Controle de água do dia":"💧 Daily water tracker","de":"of","copos ·":"glasses ·",
+  "Comece com 1 copo agora e deixe a garrafa à vista. Aos goles, o dia todo. 💧":"Start with 1 glass now and keep the bottle in sight. Small sips, all day. 💧",
+  "💧 Bebi 1 copo (250 ml)":"💧 I drank 1 glass (250 ml)","🍶 Bebi 1 garrafinha (500 ml)":"🍶 I drank 1 small bottle (500 ml)",
+  "Desfazer 1 copo":"Undo 1 glass","Começar o dia de novo":"Start the day over","Minha meta do dia:":"My goal for today:",
+  "😴 Sono: quantas horas você dormiu?":"😴 Sleep: how many hours did you sleep?",
+  "Deitei às":"I went to bed at","Acordei às":"I woke up at","de sono":"of sleep","E como você acordou?":"And how did you wake up?",
+  "😊 Descansada":"😊 Rested","😐 Mais ou menos":"😐 So-so","🥱 Cansada":"🥱 Tired",
+  "🌙 Pra dormir melhor, o básico que funciona ⌄":"🌙 To sleep better, the basics that work ⌄",
+  "📸 Foto de progresso: 1 por semana":"📸 Progress photo: 1 per week",
+  "📸 Como tirar e comparar a foto ⌄":"📸 How to take and compare the photo ⌄",
+  "Marque aqui quando tirar a foto da semana (fica só nesta visita):":"Mark here when you take the week's photo (it stays only in this visit):",
+  "Comece hoje: a foto da semana 1 é a mais importante, porque é com ela que você vai comparar todas as outras. 📸":"Start today: the week 1 photo is the most important, because you'll compare all the others with it. 📸",
+  "9 · Mulheres 40+, 50+ e 60+: sua fase, seu plano":"9 · Women 40+, 50+ & 60+: your phase, your plan",
+  "🌸 40+ construir a reserva":"🌸 40+ build your reserve","🌺 50+ menopausa: músculo e osso":"🌺 50+ menopause: muscle & bone","🌻 60+ força, equilíbrio e autonomia":"🌻 60+ strength, balance & independence",
+  "💛 Vale pra 40+, 50+ e 60+ — os 6 cuidados ⌄":"💛 For 40+, 50+ & 60+ — the 6 care points ⌄",
+  "E depois da caneta?":"And after the pen?",
+  "O peso se mantém com o hábito construído durante o tratamento — não com força de vontade no fim dele.":"Weight stays off with the habit built during treatment — not with willpower at the end of it.",
+  "Durante":"During","Toda semana":"Every week","1× por semana":"1× per week","Se a fome voltar":"If hunger comes back",
+  "Proteína primeiro":"Protein first","Força 2–3×":"Strength 2–3×","Pesagem anotada":"Weigh-in written down","Sem culpa, com médico":"No guilt, with your doctor",
+  "Vira automático: em toda refeição, a proteína vem antes do resto.":"It becomes automatic: at every meal, protein comes before the rest.",
+  "Músculo é o que segura o metabolismo. O treino continua: em casa com garrafa, calistenia ou academia com a ficha.":"Muscle is what holds your metabolism. Training continues: at home with a bottle, calisthenics or gym with the plan.",
+  "Mesmo dia, mesmo horário. Você enxerga a tendência, não o susto do dia.":"Same day, same time. You see the trend, not the day's scare.",
+  "Fome forte depois do tratamento se resolve com acompanhamento, não com culpa.":"Strong hunger after treatment is solved with medical follow-up, not guilt.",
+  "📦 Duas versões, um preço só":"📦 Two versions, one price","Leve o guia completo":"Get the full guide",
+  "Versão interativa nesta página + arquivo pra salvar (PDF) pra guardar e imprimir":"Interactive version on this page + file to save (PDF) to keep and print",
+  "O Google tem informação solta. Aqui você tem o plano junto, na ordem certa, pra usar todo dia.":"Google has scattered information. Here you have the plan together, in the right order, to use every day.",
+  "Guia interativo + arquivo pra salvar (PDF)":"Interactive guide + file to save (PDF)",
+  "pagamento único · acesso imediato":"one-time payment · instant access",
+  "Quero proteger meu músculo →":"I want to protect my muscle →",
+  "🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro. A plataforma pode somar uma pequena taxa na página de pagamento.":"🛡️ 7-day guarantee: if it's not for you, we refund your money. The platform may add a small fee on the payment page.",
+  "Perguntas frequentes":"Frequently asked questions",
+  "Caneta Sem Perder Músculo":"GLP-1: Keep Your Muscle","Importante:":"Important:",
+  "Guia interativo + arquivo pra salvar (PDF) · R$ 29,90 · Garantia de 7 dias":"Interactive guide + file to save (PDF) · R$ 29.90 · 7-day guarantee",
+  "💬 Perguntar":"💬 Ask","💬 Assistente do guia":"💬 Guide assistant",
+  "Respondo só com o conteúdo deste guia. Conteúdo educativo — não substituo médico nem nutricionista.":"I answer only with this guide's content. Educational content — I don't replace a doctor or dietitian.",
+  "Enviar":"Send","⏰ Hora do lembrete":"⏰ Reminder time","Feito ✓":"Done ✓",
+  "Seg":"Mon","Ter":"Tue","Qua":"Wed","Qui":"Thu","Sex":"Fri","Sáb":"Sat","Dom":"Sun",
+  "Café da manhã · 7h30":"Breakfast · 7:30am","Almoço · 12h30":"Lunch · 12:30pm","Lanche · 15h30":"Snack · 3:30pm","Jantar · 19h30":"Dinner · 7:30pm","Ceia · 21h30 (se tiver fome)":"Before bed · 9:30pm (if hungry)",
+  "2 ovos mexidos":"2 scrambled eggs","Iogurte natural":"Plain yogurt","Leite morno ou iogurte":"Warm milk or yogurt",
+  "Omelete de 2 ovos com queijo branco":"2-egg omelet with white cheese",
+  "Tofu mexido com cúrcuma e tomate":"Scrambled tofu with turmeric & tomato",
+  "Edamame ou homus com cenoura":"Edamame or hummus with carrot","Sopa de lentilha com couve":"Lentil soup with collard greens",
+  "Leite de soja morno com canela":"Warm soy milk with cinnamon",
+  "Frango desfiado":"Shredded chicken","Carne moída magra":"Lean ground beef","Sardinha":"Sardines","Frango de panela":"Stewed chicken","Atum":"Tuna","Peixe grelhado ou cozido":"Grilled or boiled fish","Carne de panela":"Stewed beef",
+  "Proteína de soja refogada (PTS)":"Sautéed soy protein (TVP)","Tofu grelhado com cúrcuma":"Grilled tofu with turmeric","Lentilha bem temperada":"Well-seasoned lentils","Tempeh grelhado":"Grilled tempeh","Grão-de-bico ensopado":"Chickpea stew","Edamame com quinoa":"Edamame with quinoa","Feijão preto com tofu mexido":"Black beans with scrambled tofu"
+  });
+  var PHRASES=[
+  ["g de proteína","g of protein"],["de proteína","of protein"],["proteína no dia","protein in your day"],["calorias no dia montado","calories in your built day"],
+  ["calorias","calories"],["Calorias","Calories"],["proteína","protein"],["Proteína","Protein"],["músculo","muscle"],["Músculo","Muscle"],
+  ["meta:","goal:"],["meta","goal"],["Meta","Goal"],["Faltam só","Only"],["Faltam","You still need"],["faltam","you still need"],
+  ["Bom começo!","Good start!"],["Quase lá:","Almost there:"],["Meta de proteína batida:","Protein goal reached:"],
+  ["com ","with "],["no dia montado","in your built day"],["É assim que se protege o músculo — proteína primeiro, todo dia.","That's how you protect your muscle — protein first, every day."],
+  ["um copo de leite (ou de soja) e você bate a meta.","one glass of milk (or soy milk) and you hit the goal."],
+  ["Um lanche proteico ou um reforço no jantar fecha o dia.","A protein snack or a boost at dinner closes the day."],
+  ["Uma proteína forte no almoço — frango, sardinha, tofu ou proteína de soja — resolve metade disso.","A strong protein at lunch — chicken, sardines, tofu or soy protein — solves half of that."],
+  ["você está em","you are at"],["total até agora:","total so far:"],["Total:","Total:"],
+  ["Busca:","Search:"],["alimento(s) encontrado(s), de","food(s) found, out of"],["no painel.","in the panel."],
+  ["Mostrando","Showing"],["alimentos.","foods."],["alimento colocado por você","food added by you"],
+  ["Pra fechar o dia, ainda falta escolher:","To complete the day, you still need to choose:"],
+  ["Pegue o que você gosta — tem escarola, espinafre, brócolis, batata-doce e muito mais na lista.","Pick what you like — there's escarole, spinach, broccoli, sweet potato and much more on the list."],
+  ["Dia completo: proteína + salada ou folha + legume + acompanhamento, do seu jeito.","Complete day: protein + salad or greens + vegetable + side dish, your way."],
+  ["Se as calorias ficaram muito baixas pro seu tamanho, acrescente uma fruta ou um acompanhamento maior e converse com seu médico ou nutricionista.","If calories came out too low for your size, add a fruit or a bigger side dish and talk to your doctor or dietitian."],
+  ["salada ou folha","salad or greens"],["acompanhamento","side dish"],["legume","vegetable"],["(se quiser)","(if you like)"],
+  ["Ex.: escarola, brócolis, batata-doce, espinafre, tofu, brigadeiro vegano…","E.g.: escarole, broccoli, sweet potato, spinach, tofu, vegan brigadeiro…"],
+  ["Ex.: escarola refogada da feira","E.g.: sautéed escarole from the market"],
+  ["ovos mexidos","scrambled eggs"],["ovo cozido","boiled egg"],["Omelete de 2 ovos com queijo","2-egg omelet with cheese"],
+  ["de frango cozido","cooked chicken"],["de carne moída magra","lean ground beef"],["de carne de panela magra","lean stewed beef"],
+  ["de peixe grelhado ou cozido","grilled or boiled fish"],["lata de sardinha escorrida","can of drained sardines"],
+  ["lata de atum em água escorrido","can of drained tuna in water"],["de camarão cozido","cooked shrimp"],
+  ["Iogurte grego natural","Plain Greek yogurt"],["Iogurte natural","Plain yogurt"],["copo de leite","glass of milk"],
+  ["de queijo branco (minas)","white cheese (minas)"],["de queijo cottage (fresco e leve, de potinho)","cottage cheese (fresh and light, in a tub)"],
+  ["de ricota temperada","seasoned ricotta"],["concha de feijão carioca","ladle of carioca beans"],["concha de feijão preto","ladle of black beans"],
+  ["Lentilha cozida","Cooked lentils"],["Grão-de-bico cozido","Cooked chickpeas"],["Ervilha cozida","Cooked peas"],
+  ["Soja em grão cozida","Cooked soybeans"],["Tofu firme — queijo de soja","Firm tofu — soy cheese"],["Tempeh — soja fermentada","Tempeh — fermented soy"],
+  ["Proteína de soja — PTS","Soy protein — TVP"],["Edamame — soja verde na vagem","Edamame — green soy in the pod"],
+  ["Seitan — proteína do trigo","Seitan — wheat protein"],["Homus — pasta de grão-de-bico","Hummus — chickpea spread"],
+  ["Pasta de amendoim","Peanut butter"],["Leite de soja","Soy milk"],["Iogurte vegetal de soja","Soy plant yogurt"],
+  ["Queijo vegano","Vegan cheese"],["Castanha-de-caju","Cashew nuts"],["Amendoim torrado sem sal","Roasted unsalted peanuts"],
+  ["Sementes de abóbora","Pumpkin seeds"],["Linhaça moída","Ground flaxseed"],
+  ["Escarola","Escarole"],["Espinafre","Spinach"],["Alface","Lettuce"],["Rúcula","Arugula"],["Couve crua fatiada","Sliced raw collard greens"],
+  ["Agrião","Watercress"],["Acelga","Swiss chard"],["Repolho fatiado","Sliced cabbage"],["Chicória","Chicory"],
+  ["Folhas de mostarda","Mustard greens"],["Ora-pro-nóbis","Ora-pro-nóbis (Brazilian leafy green)"],["Taioba bem cozida","Well-cooked taioba leaves"],
+  ["Bertalha","Malabar spinach"],["Tomate","Tomato"],["Pepino","Cucumber"],["Cenoura ralada","Grated carrot"],
+  ["Beterraba crua ralada","Grated raw beet"],["Cebola roxa","Red onion"],["Rabanete","Radishes"],["Pimentão cru","Raw bell pepper"],
+  ["Broto de feijão — moyashi","Bean sprouts — moyashi"],["Palmito pupunha","Pupunha palm hearts"],["Salsinha e cebolinha","Parsley & chives"],
+  ["Brócolis cozido","Cooked broccoli"],["Couve-flor cozida","Cooked cauliflower"],["Abobrinha refogada","Sautéed zucchini"],
+  ["Berinjela refogada","Sautéed eggplant"],["Vagem cozida","Cooked green beans"],["Quiabo refogado","Sautéed okra"],
+  ["Abóbora cabotiá","Kabocha squash"],["Abóbora moranga","Moranga pumpkin"],["Chuchu cozido","Cooked chayote"],
+  ["Cenoura cozida","Cooked carrot"],["Beterraba cozida","Cooked beet"],["Couve refogada","Sautéed collard greens"],
+  ["Couve-de-bruxelas","Brussels sprouts"],["Aspargos","Asparagus"],["Alcachofra","Artichoke"],["Ervilha-torta","Snow peas"],
+  ["Jiló refogado","Sautéed jiló (scarlet eggplant)"],["Maxixe cozido","Cooked maxixe"],["Cogumelos shimeji/shiitake","Shimeji/shiitake mushrooms"],
+  ["Alho-poró refogado","Sautéed leek"],["Cebola refogada","Sautéed onion"],["Pimentão refogado","Sautéed bell pepper"],
+  ["Molho de tomate caseiro","Homemade tomato sauce"],["Nabo cozido","Cooked turnip"],
+  ["Batata-doce cozida","Cooked sweet potato"],["Batata cozida","Cooked potato"],["Mandioca cozida","Cooked cassava"],
+  ["Inhame cozido","Cooked yam"],["Cará cozido","Cooked cará yam"],["Mandioquinha cozida","Cooked arracacha"],
+  ["Arroz branco cozido","Cooked white rice"],["Arroz integral cozido","Cooked brown rice"],["Quinoa cozida","Cooked quinoa"],
+  ["Aveia","Oats"],["Cuscuz de milho cozido","Cooked corn couscous"],["Polenta mole","Soft polenta"],["Macarrão cozido","Cooked pasta"],
+  ["Pão integral","Whole-wheat bread"],["Pão francês","French bread roll"],["Tapioca","Tapioca crepe"],["Milho cozido","Cooked corn"],
+  ["Farinha de mandioca","Cassava flour"],["Granola sem açúcar","Sugar-free granola"],
+  ["Banana assada com canela","Baked banana with cinnamon"],["Maçã assada com canela","Baked apple with cinnamon"],
+  ["Sorvete de banana congelada","Frozen banana ice cream"],["Pudim de chia com leite de coco","Chia pudding with coconut milk"],
+  ["Creme de abacate com cacau — mousse","Avocado cocoa cream — mousse"],["Chocolate 70% vegano","70% vegan chocolate"],
+  ["Tâmaras grandes","Large dates"],["Damasco seco","Dried apricots"],["Uva-passa","Raisins"],["Paçoca de amendoim","Peanut paçoca"],
+  ["Brigadeiro vegano","Vegan brigadeiro"],["Beijinho vegano","Vegan beijinho (coconut sweet)"],
+  ["Bolinho de chocolate vegano — brownie","Vegan chocolate brownie"],["Bolo de banana sem açúcar","Sugar-free banana cake"],
+  ["Bolo de cenoura vegano","Vegan carrot cake"],["Biscoito vegano — cookie","Vegan cookie"],["Goiabada","Guava paste"],
+  ["Açaí com banana sem xarope","Açaí with banana, no syrup"],["Salada de frutas","Fruit salad"],
+  ["Gelatina de ágar-ágar com fruta","Agar-agar fruit jelly"],["Cocada vegana pequena","Small vegan coconut sweet"],
+  ["Pão de melado vegano","Vegan molasses cake"],["Curau de milho vegano","Vegan corn curau pudding"],["Canjica vegana","Vegan canjica (hominy pudding)"],
+  ["Doce de abóbora com coco","Pumpkin coconut sweet"],
+  ["Banana","Banana"],["Maçã","Apple"],["Laranja","Orange"],["Mamão papaia","Papaya"],["Melancia","Watermelon"],["Abacaxi","Pineapple"],
+  ["Manga","Mango"],["Morango","Strawberries"],["Uva","Grapes"],["Pera","Pear"],["Kiwi","Kiwi"],["Abacate","Avocado"],["Goiaba","Guava"],
+  ["Maracujá","Passion fruit"],["Caqui","Persimmon"],["Ameixa","Plums"],["Pêssego","Peach"],["Coco fresco","Fresh coconut"],
+  ["(1 prato)","(1 plate)"],["(1 xícara)","(1 cup)"],["(1/2 xícara)","(1/2 cup)"],["(1 unidade)","(1 piece)"],["(1/2 unidade)","(1/2 piece)"],
+  ["(2 col. sopa)","(2 tbsp)"],["(2 colheres de sopa)","(2 tablespoons)"],["(3 colheres de sopa)","(3 tablespoons)"],
+  ["(4 colheres de sopa)","(4 tablespoons)"],["(1 fatia)","(1 slice)"],["(1 espiga)","(1 ear)"],["(1 potinho)","(1 small pot)"],
+  ["(fatia pequena)","(small slice)"],["(1 banana batida)","(1 blended banana)"],["(polpa de 1 unidade)","(pulp of 1 fruit)"],
+  ["(2 unidades)","(2 pieces)"],["(4 unidades)","(4 pieces)"],["(5 unidades)","(5 pieces)"],["(1 fatia grande)","(1 large slice)"],
+  ["(1 unidade média)","(1 medium piece)"],["(50 g seca)","(50 g dry)"],["(3 col. sopa de goma)","(3 tbsp tapioca starch)"],
+  ["café da manhã clássico","classic breakfast"],["lanche rápido","quick snack"],["jantar completo","complete dinner"],
+  ["almoço que segura o músculo","lunch that holds your muscle"],["troca do frango","swap for chicken"],
+  ["bem macia, sem gordura aparente","very tender, no visible fat"],["tilápia, pescada, o que estiver barato","tilapia, hake, whatever is cheap"],
+  ["barata e poderosa","cheap and powerful"],["prático, sem cozinhar","practical, no cooking"],["quando tiver, sem fritar","when you have it, not fried"],
+  ["lanche proteico","protein snack"],["lanche leve","light snack"],["antes de dormir","before bed"],
+  ["com o omelete do jantar","with the dinner omelet"],["leve e proteico","light and high-protein"],["com ervas e azeite","with herbs and olive oil"],
+  ["fibra + proteína","fiber + protein"],["com laranja ou limão, absorve melhor o ferro","with orange or lemon, iron absorbs better"],
+  ["sopa ou acompanhamento","soup or side dish"],["ensopado ou pasta de grão-de-bico (homus)","stew or hummus"],
+  ["na sopa, no arroz ou refogada","in soup, rice or sautéed"],["salada de soja bem temperada","well-seasoned soybean salad"],
+  ["mexido, grelhado ou na sopa","scrambled, grilled or in soup"],["proteína vegetal concentrada","concentrated plant protein"],
+  ["refogada, tipo carne moída","sautéed, like ground beef"],["lanche proteico vegano","vegan protein snack"],
+  ["é o glúten do trigo; evite se for celíaco","it's wheat gluten; avoid if celiac"],["com cenoura ou pepino","with carrot or cucumber"],
+  ["com fruta ou aveia","with fruit or oats"],["café da manhã ou ceia","breakfast or before bed"],
+  ["confira a proteína no rótulo","check the protein on the label"],["é pelo sabor: tem pouca proteína","it's for flavor: low in protein"],
+  ["um punhadinho pequeno","a small handful"],["barato e sacia","cheap and filling"],["na salada ou na sopa","on salad or soup"],
+  ["no iogurte, na fruta ou no pudim","in yogurt, fruit or pudding"],["na aveia ou na vitamina","in oats or a smoothie"],
+  ["no lugar da rúcula, se você prefere","instead of arugula, if you prefer"],["cru na salada ou refogado rapidinho","raw in salad or quickly sautéed"],
+  ["lisa, crespa, romana ou roxa","smooth, curly, romaine or purple"],["o amarguinho que muita gente ama","the little bitterness many people love"],
+  ["bem fininha, com limão","very thinly sliced, with lemon"],["picante e cheio de ferro","peppery and full of iron"],
+  ["crua fatiada ou refogada","sliced raw or sautéed"],["verde ou roxo, crocante","green or purple, crunchy"],
+  ["prima da escarola","escarole's cousin"],["refogadas ficam suaves","sautéed they turn mild"],["refogada com alho","sautéed with garlic"],
+  ["sempre bem cozida, nunca crua","always well cooked, never raw"],["refogada, tipo espinafre","sautéed, like spinach"],
+  ["com azeite e orégano","with olive oil and oregano"],["frescor e volume no prato","freshness and volume on the plate"],
+  ["crocância e cor na salada","crunch and color in the salad"],["docinha, com limão","sweet, with lemon"],
+  ["fatiada bem fina","very thinly sliced"],["crocante e picante","crunchy and peppery"],["verde, vermelho ou amarelo","green, red or yellow"],
+  ["refogado rapidinho","quickly sautéed"],["na salada, com limão","in salad, with lemon"],["tempero que levanta tudo","seasoning that lifts everything"],
+  ["no vapor, com limão e alho","steamed, with lemon and garlic"],["no vapor ou assada","steamed or roasted"],["macia e leve","soft and light"],
+  ["com tomate e ervas","with tomato and herbs"],["com alho, sem passar do ponto","with garlic, not overcooked"],
+  ["sequinho, na frigideira quente","dry and crisp, in a hot pan"],["assada ou cozida, docinha","roasted or boiled, sweet"],
+  ["na sopa ou refogada","in soup or sautéed"],["leve, pega o tempero da panela","light, takes on the pan's seasoning"],
+  ["em rodelas, com ervas","in rounds, with herbs"],["com limão, depois de cozida","with lemon, after cooking"],
+  ["com um fio de azeite e alho","with a drizzle of olive oil and garlic"],["assada fica douradinha","roasted it turns golden"],
+  ["grelhados rapidinho","quickly grilled"],["cozida, com limão","boiled, with lemon"],["refogada, ainda crocante","sautéed, still crunchy"],
+  ["pra quem gosta do amargo","for those who like bitterness"],["refogado com tomate","sautéed with tomato"],
+  ["no azeite com shoyu","in olive oil with soy sauce"],["macio e perfumado","soft and fragrant"],
+  ["dourada, adoça o prato","golden, sweetens the dish"],["com cebola e tomate","with onion and tomato"],
+  ["tomate cozido com ervas","tomato cooked with herbs"],["na sopa ou refogado","in soup or sautéed"],
+  ["energia que sustenta, porção pequena","sustaining energy, small portion"],["com casca, mais fibra","with skin, more fiber"],
+  ["aipim/macaxeira, bem macia","cassava, very soft"],["macio, bom pra sopa","soft, good for soup"],["primo do inhame","yam's cousin"],
+  ["batata-baroa, docinha","arracacha, sweet"],["porção pequena, proteína primeiro","small portion, protein first"],
+  ["mais fibra que o branco","more fiber than white rice"],["grão com proteína de verdade","a grain with real protein"],
+  ["com leite, iogurte ou fruta","with milk, yogurt or fruit"],["com ovo ou tofu mexido","with egg or scrambled tofu"],
+  ["com molho de tomate e proteína","with tomato sauce and protein"],["porção pequena, molho com proteína","small portion, sauce with protein"],
+  ["com ovo, pasta de grão-de-bico (homus) ou pasta de amendoim","with egg, hummus or peanut butter"],
+  ["com ovo mexido dentro","with scrambled egg inside"],["recheie com proteína: ovo, frango ou tofu","fill with protein: egg, chicken or tofu"],
+  ["com um fio de azeite e sal","with a drizzle of olive oil and salt"],["farofinha por cima, sem exagerar","a little farofa on top, don't overdo it"],
+  ["confira o rótulo: algumas são doces","check the label: some are sweet"],
+  ["a fruta mais prática que existe","the most practical fruit there is"],["com casca, bem lavada","with skin, well washed"],
+  ["depois do feijão, ajuda o ferro","after beans, helps the iron"],["ajuda o intestino","helps your gut"],
+  ["hidrata e refresca","hydrates and refreshes"],["gelado, desce bem","chilled, goes down well"],["docinha, porção pequena","sweet, small portion"],
+  ["com iogurte fica sobremesa","with yogurt it becomes dessert"],["congele e coma como balinha","freeze and eat like candy"],
+  ["macia e docinha","soft and sweet"],["vitamina C pra acompanhar o ferro","vitamin C to go with the iron"],
+  ["gordura boa que sacia","good fat that fills you up"],["fibra e vitamina C","fiber and vitamin C"],
+  ["azedinho, no iogurte vegetal","tangy, in plant yogurt"],["bem maduro, docinho","very ripe, sweet"],
+  ["da estação, mais barato","in season, cheaper"],["um pedacinho, porque é calórico","a small piece, because it's high in calories"],
+  ["doce sem açúcar adicionado","sweet with no added sugar"],["quentinha, com cravo","warm, with cloves"],
+  ["só banana congelada batida","just blended frozen banana"],["chia hidratada com fruta por cima","hydrated chia with fruit on top"],
+  ["cremoso, sem leite","creamy, no milk"],["confira no rótulo: sem leite","check the label: no milk"],
+  ["doce natural, bem concentrado","natural sweet, very concentrated"],["docinho pra matar a vontade","little sweet to kill the craving"],
+  ["na aveia ou pura, pouquinho","in oats or plain, just a little"],["amendoim, açúcar e sal — 1 só","peanuts, sugar and salt — just 1"],
+  ["feito com leite vegetal","made with plant milk"],["coco com leite vegetal","coconut with plant milk"],
+  ["de cacau, bem chocolatudo","cocoa, very chocolatey"],["adoçado pela banana madura","sweetened by ripe banana"],
+  ["com cobertura fina de cacau","with a thin cocoa topping"],["com gotas de chocolate sem leite","with dairy-free chocolate chips"],
+  ["uma fatia fina, com queijo vegano","a thin slice, with vegan cheese"],
+  ["sem xarope de guaraná nem leite condensado","no guarana syrup or condensed milk"],
+  ["sem açúcar, com suco de laranja","no sugar, with orange juice"],["firme sem gelatina animal","firm without animal gelatin"],
+  ["coco com açúcar de coco ou mascavo","coconut with coconut or brown sugar"],["especiarias e melado, sem mel","spices and molasses, no honey"],
+  ["milho com leite de coco e canela","corn with coconut milk and cinnamon"],
+  ["com leite de coco, amendoim e canela","with coconut milk, peanuts and cinnamon"],["caseiro, com cravo e canela","homemade, with cloves and cinnamon"]
+  ];
+  PHRASES.push(
+  ["Ou iogurte natural com aveia. Proteína primeiro, sempre.","Or plain yogurt with oats. Protein first, always."],
+  ["Ou leite de soja com aveia e pasta de amendoim. Proteína primeiro, sempre.","Or soy milk with oats and peanut butter. Protein first, always."],
+  ["Arroz em porção pequena + feijão + prato de salada de folhas (alface, rúcula, escarola, espinafre ou couve) com tomate, cenoura e brócolis no vapor, azeite e limão. Proteína primeiro, salada depois; coma devagar e pare na saciedade.","Small portion of rice + beans + a plate of leafy salad (lettuce, arugula, escarole, spinach or collards) with tomato, carrot and steamed broccoli, olive oil and lemon. Protein first, salad after; eat slowly and stop when full."],
+  ["Arroz em porção pequena + feijão ou lentilha + prato de salada de folhas (alface, rúcula, escarola, espinafre ou couve) com tomate, cenoura e brócolis no vapor, azeite e limão. Proteína primeiro, salada depois.","Small portion of rice + beans or lentils + a plate of leafy salad (lettuce, arugula, escarole, spinach or collards) with tomato, carrot and steamed broccoli, olive oil and lemon. Protein first, salad after."],
+  ["Ou 1 ovo cozido + 1 fruta. Pequeno, mas com proteína.","Or 1 boiled egg + 1 fruit. Small, but with protein."],
+  ["Ou leite de soja + 1 fruta. Pequeno, mas com proteína.","Or soy milk + 1 fruit. Small, but with protein."],
+  ["Com salada de folhas ou couve refogada. Ou sopa de frango com legumes e espinafre, nos dias de pouco apetite.","With leafy salad or sautéed collards. Or chicken soup with vegetables and spinach, on low-appetite days."],
+  ["Ou tofu grelhado + folhas refogadas (couve, espinafre) e legumes. Nos dias de pouco apetite, a sopa desce melhor.","Or grilled tofu + sautéed greens (collards, spinach) and vegetables. On low-appetite days, soup goes down easier."],
+  ["Fecha o dia com proteína sem pesar.","Closes the day with protein, without heaviness."],
+  ["Frango ↔ carne moída magra ↔ sardinha ↔ atum ↔ peixe","Chicken ↔ lean ground beef ↔ sardines ↔ tuna ↔ fish"],
+  ["Mexido ↔ omelete ↔ cozido","Scrambled ↔ omelet ↔ boiled"],
+  ["Iogurte natural ↔ leite ↔ queijo branco","Plain yogurt ↔ milk ↔ white cheese"],
+  ["Batata-doce ↔ arroz ↔ mandioca ↔ inhame ↔ quinoa (porção pequena)","Sweet potato ↔ rice ↔ cassava ↔ yam ↔ quinoa (small portion)"],
+  ["Feijão ↔ lentilha ↔ grão-de-bico","Beans ↔ lentils ↔ chickpeas"],
+  ["Banana ↔ maçã ↔ laranja — a que estiver barata","Banana ↔ apple ↔ orange — whichever is cheap"],
+  ["Escarola ↔ espinafre ↔ alface ↔ rúcula ↔ agrião ↔ couve crua fatiada — escolha a que você gosta, misture 2 tipos e varie na semana","Escarole ↔ spinach ↔ lettuce ↔ arugula ↔ watercress ↔ sliced raw collards — pick what you like, mix 2 kinds and vary through the week"],
+  ["Brócolis ↔ couve-flor ↔ abobrinha ↔ vagem ↔ abóbora ↔ beterraba — no vapor, refogados ou assados","Broccoli ↔ cauliflower ↔ zucchini ↔ green beans ↔ pumpkin ↔ beet — steamed, sautéed or roasted"],
+  ["Tofu (queijo de soja) ↔ tempeh (soja fermentada) ↔ proteína de soja (PTS) ↔ lentilha ↔ grão-de-bico ↔ edamame (soja verde)","Tofu (soy cheese) ↔ tempeh (fermented soy) ↔ soy protein (TVP) ↔ lentils ↔ chickpeas ↔ edamame (green soy)"],
+  ["Azeite + limão + sal ↔ vinagre + mostarda — evite molho cremoso pronto, que pesa e enjoa","Olive oil + lemon + salt ↔ vinegar + mustard — avoid ready creamy dressing, which is heavy and worsens nausea"],
+  ["Vegano não precisa viver sem doce.","Vegans don't have to live without sweets."],
+  ["A regra com a caneta é simples: proteína primeiro, docinho depois, em porção pequena — doce não substitui refeição, e muito açúcar de uma vez pode piorar o enjoo.","The rule on the pen is simple: protein first, little sweet after, in a small portion — sweets don't replace a meal, and lots of sugar at once can worsen nausea."],
+  ["Quem tem diabetes ou outra condição confirma a porção com o médico.","If you have diabetes or another condition, confirm the portion with your doctor."],
+  ["No painel aqui em cima, toque em","In the panel above, tap"],["pra montar o dia já contando o docinho nas calorias:","to build your day already counting the little sweet in the calories:"],
+  ["Banana assada com canela, maçã assada, sorvete de banana congelada batida e salada de frutas. Doce da própria fruta.","Baked banana with cinnamon, baked apple, blended frozen banana ice cream and fruit salad. Sweetness from the fruit itself."],
+  ["Pudim de chia com leite de coco, creme de abacate (mousse) com cacau e curau de milho com leite de coco.","Chia pudding with coconut milk, avocado cocoa cream (mousse) and corn curau with coconut milk."],
+  ["Chocolate 70% sem leite (confira o rótulo), bolinho de chocolate vegano (brownie) em fatia pequena e brigadeiro vegano — 1 ou 2, sem culpa.","70% dairy-free chocolate (check the label), vegan chocolate brownie in a small slice and vegan brigadeiro — 1 or 2, no guilt."],
+  ["Paçoca de amendoim (1 só), goiabada em fatia fina, doce de abóbora com coco e canjica vegana com leite de coco.","Peanut paçoca (just 1), guava paste in a thin slice, pumpkin coconut sweet and vegan canjica with coconut milk."],
+  ["Lojas pesquisadas em 14/12/2026","Stores researched on Dec 14, 2026"],["começando por Santana e Zona Norte","starting with Santana and the North Zone"],
+  ["depois o centro expandido de São Paulo e o litoral norte.","then greater downtown São Paulo and the north coast."],
+  ["Confirme endereço, horário e se o doce é mesmo vegano antes de ir — loja muda de lugar e cardápio muda.","Confirm the address, hours and whether the sweet is really vegan before you go — stores move and menus change."],
+  ["Onde está “⚠️ Não confirmado”","Where it says “⚠️ Not confirmed”"],
+  ["a fonte é listagem, rede social ou material antigo: trate como pista, não como certeza.","the source is a listing, social media or old material: treat it as a clue, not a certainty."],
+  ["Restaurante saudável com opções veganas e sem glúten no cardápio — brigadeiros e tortinhas veganas aparecem entre as sobremesas.","Healthy restaurant with vegan and gluten-free options on the menu — vegan brigadeiros and little pies appear among the desserts."],
+  ["Não é 100% vegano: confirme o ingrediente do doce escolhido.","It's not 100% vegan: confirm the ingredients of the sweet you choose."],
+  ["Confeitaria sem glúten com linha “sem leite / vegano”: docinhos, brigadeiro, bolinho de chocolate (brownie), bolo de pote e bolos.","Gluten-free bakery with a “dairy-free / vegan” line: little sweets, brigadeiro, chocolate brownie, jar cakes and cakes."],
+  ["As fontes divergem no endereço de Santana — cardápio de 2024 indica Rua Augusto Tolle, 588; uma listagem indica Rua Dona Luiza Tolle, 678. Confirme antes de sair.","Sources disagree on the Santana address — a 2024 menu says Rua Augusto Tolle, 588; a listing says Rua Dona Luiza Tolle, 678. Confirm before you leave."],
+  ["endereço a confirmar (ver acima)","address to be confirmed (see above)"],
+  ["Sobremesas veganas saudáveis, com ingredientes integrais e sem açúcar refinado: tortinhas, mini bolos, bolinho de chocolate (brownie) e pão de melado.","Healthy vegan desserts, with whole ingredients and no refined sugar: little pies, mini cakes, chocolate brownie and molasses cake."],
+  ["A listagem pesquisada indica possível fechamento temporário — confirme se está aberta.","The listing researched indicates a possible temporary closure — confirm it's open."],
+  ["Loja de doces artesanais saudáveis e veganos nos Jardins, sem leite, ovos e soja nos produtos pesquisados. Boa pra docinho pequeno e presente.","Healthy handmade vegan sweet shop in Jardins, with no milk, eggs or soy in the products researched. Good for a small sweet and gifts."],
+  ["Padaria artesanal vegana, com ingredientes de pequenos produtores e maioria orgânicos: bolo no pote, chocotone vegano e pães de fermentação natural.","Handmade vegan bakery, with ingredients from small producers and mostly organic: jar cake, vegan chocotone and naturally fermented breads."],
+  ["Restaurante 100% vegano com sobremesas pra levar: brigadeiro de colher, bolinho de chocolate (brownie), bolo de pote de chocolate com paçoca, pavê e curau de milho.","100% vegan restaurant with desserts to go: spoon brigadeiro, chocolate brownie, chocolate jar cake with paçoca, pavê and corn curau."],
+  ["Confeitaria e café 100% vegano: torta de banana (banoffee), bolo gelado de coco, brigadeiros e tortas. Doce de confeitaria, pra ocasião especial — porção pequena.","100% vegan bakery and café: banana pie (banoffee), chilled coconut cake, brigadeiros and pies. Bakery sweets, for special occasions — small portion."],
+  ["Padaria e café vegano e sem glúten, com bolo caseiro, bolo zero açúcar (pergunte a disponibilidade), bolinho de chocolate (brownie) e brigadeiro.","Vegan gluten-free bakery and café, with homemade cake, zero-sugar cake (ask about availability), chocolate brownie and brigadeiro."],
+  ["Bistrô 100% vegano no litoral norte, com sobremesas caseiras (bolos e tortas veganas) e um pequeno empório vegano. Fonte de listagem e avaliações — confirme horário e endereço antes de ir.","100% vegan bistro on the north coast, with homemade desserts (vegan cakes and pies) and a small vegan grocery. Source: listing and reviews — confirm hours and address before you go."],
+  ["Não achou loja na sua cidade?","Didn't find a store in your city?"],
+  ["Abra o mapa do Google no celular (Google Maps) e busque","Open Google Maps on your phone and search"],
+  ["“doces veganos perto de mim”","“vegan sweets near me”"],["“confeitaria vegana” + sua cidade","“vegan bakery” + your city"],
+  ["“doces saudáveis sem açúcar” + seu bairro","“healthy sugar-free sweets” + your neighborhood"],
+  ["Antes de comprar, pergunte: “é vegano mesmo, sem leite e sem ovo? Tem açúcar?” — e confira o rótulo.","Before buying, ask: “is it really vegan, no milk and no egg? Does it have sugar?” — and check the label."],
+  ["Comida orgânica é a plantada sem veneno (agrotóxico) e sem adubo químico.","Organic food is grown without poison (pesticides) and without chemical fertilizer."],
+  ["Não precisa trocar tudo de uma vez: comece pelas folhas que você come cruas — alface, rúcula, escarola, espinafre, couve e tomate.","You don't need to switch everything at once: start with the greens you eat raw — lettuce, arugula, escarole, spinach, collards and tomato."],
+  ["Veja onde achar, do mais barato pro mais prático:","See where to find it, from cheapest to most practical:"],
+  ["É onde costuma sair mais barato, porque você compra direto de quem planta.","It's usually the cheapest, because you buy straight from who grows it."],
+  ["Pergunte na feira do seu bairro ou na prefeitura: “tem feira orgânica aqui perto? Que dia é?”","Ask at your neighborhood market or city hall: “is there an organic market near here? What day?”"],
+  ["Você assina e recebe toda semana uma caixa com folhas, legumes e frutas da época, em casa ou num ponto de retirada.","You subscribe and receive a weekly box with seasonal greens, vegetables and fruit, at home or at a pickup point."],
+  ["Sem atravessador, o preço cai. Comece pela cesta pequena.","With no middleman, the price drops. Start with the small basket."],
+  ["Procure a prateleira escrito “orgânicos”.","Look for the shelf labeled “organic”."],
+  ["Confira o selo de orgânico na embalagem — é ele que garante que não tem veneno.","Check the organic seal on the package — that's what guarantees no poison."],
+  ["“Natural” escrito no rótulo, sozinho, não garante nada.","“Natural” written on the label, alone, guarantees nothing."],
+  ["Muitos sítios perto da cidade vendem na porteira ou entregam.","Many farms near the city sell at the gate or deliver."],
+  ["Grupo de WhatsApp do bairro e igreja/comunidade costumam indicar quem vende.","Neighborhood WhatsApp groups and church/community usually point to who sells."],
+  ["Abra o mapa do Google no celular (Google Maps) e busque:","Open Google Maps on your phone and search:"],
+  ["“feira orgânica perto de mim” ou “cesta orgânica” + o nome da sua cidade","“organic market near me” or “organic basket” + your city's name"],
+  ["No Google, busque “mapa de feiras orgânicas”","On Google, search “mapa de feiras orgânicas” (organic markets map)"],
+  ["existe um mapa gratuito com feiras orgânicas do Brasil inteiro, com endereço e dia da semana.","there is a free map with organic markets across Brazil, with address and day of the week."],
+  ["Na feira comum, pergunte ao feirante: “o senhor sabe onde tem banca ou feira orgânica?” Quem vende comida conhece todo mundo.","At the regular market, ask the vendor: “do you know where there's an organic stall or market?” People who sell food know everyone."],
+  ["Compre o que é da estação.","Buy what's in season."],
+  ["Folha e fruta da época custam bem menos — e têm mais gosto. Se está caro, provavelmente não é época dela.","Seasonal greens and fruit cost much less — and taste better. If it's expensive, it's probably not its season."],
+  ["Divida a cesta com uma vizinha ou familiar: sai mais barato pra cada uma e nada estraga na geladeira.","Split the basket with a neighbor or family member: it's cheaper for each of you and nothing spoils in the fridge."],
+  ["Não precisa ser tudo orgânico.","It doesn't all need to be organic."],
+  ["Priorize o que você come cru e com casca (folhas, tomate, morango, maçã). O resto, lave bem e siga o plano.","Prioritize what you eat raw with skin (greens, tomato, strawberries, apple). The rest, wash well and follow the plan."],
+  ["Congele o que sobrar (couve fatiada, legumes picados pra sopa) e monte o cardápio da semana com o que veio na cesta — não o contrário.","Freeze what's left (sliced collards, chopped vegetables for soup) and build the week's menu from what came in the basket — not the other way around."],
+  ["Mesmo orgânico, lave bem as folhas em água corrente antes de comer.","Even organic, wash greens well under running water before eating."],
+  ["E desconfie de “orgânico” muito mais barato que o comum, sem selo e sem saber de onde veio: pergunte a origem.","And be suspicious of “organic” much cheaper than regular, with no seal and no known origin: ask where it came from."],
+  ["Guia com indicação nas","Guide with listings in the"],["capitais","state capitals"],
+  ["no interior e no litoral — incluindo o litoral paulista, do Guarujá a Ubatuba e de Santos a Peruíbe.","in the countryside and on the coast — including the São Paulo coast, from Guarujá to Ubatuba and from Santos to Peruíbe."],
+  ["Em São Paulo, por zona: Norte, Sul, Leste, Oeste e Centro — e na Zona Norte, Santana e Santa Teresinha (Santa Terezinha) vêm primeiro","In São Paulo, by zone: North, South, East, West and Center — and in the North Zone, Santana and Santa Teresinha (Santa Terezinha) come first"],
+  ["que é a região principal de lá.","which is the main region there."],
+  ["Pesquise do jeito que você souber: cidade, bairro, zona, rua, dia da semana ou CEP (o CEP inteiro ou só o começo dele).","Search however you know: city, neighborhood, zone, street, day of the week or ZIP code (the whole ZIP or just its beginning)."],
+  ["Pelo CEP, o guia reconhece sua zona em São Paulo — ou sua cidade no interior e no litoral — e mostra primeiro as feiras da sua região:","By ZIP code, the guide recognizes your zone in São Paulo — or your city in the countryside and coast — and shows your region's markets first:"],
+  ["Santana e Santa Teresinha, na Zona Norte: na pesquisa, a região não apareceu com uma feira exclusivamente orgânica confirmada.","Santana and Santa Teresinha, in the North Zone: in the research, the region didn't show a confirmed exclusively organic market."],
+  ["Por isso entraram aqui as feiras livres de Santana e de Santa Teresinha — nelas, pergunte ao feirante pela banca de orgânicos e confira o selo — junto das opções orgânicas mais perto da região, na Vila Guilherme e no Jardim São Paulo.","That's why the regular street markets of Santana and Santa Teresinha are here — at them, ask the vendor for the organic stall and check the seal — together with the closest organic options, in Vila Guilherme and Jardim São Paulo."],
+  ["Busque “Santana” ou “Santa Terezinha” aqui embaixo pra ver todas.","Search “Santana” or “Santa Terezinha” below to see them all."],
+  ["Confirme o dia e o horário antes de ir. Feira muda de dia, de lugar e até acaba. Pesquisa feita em 14/12/2026.","Confirm the day and time before you go. Markets change days, places and even close. Research done on Dec 14, 2026."],
+  ["Onde está o selo “⚠️ Não confirmado — confirme antes de ir”","Where there's the badge “⚠️ Not confirmed — check before you go”"],
+  ["a informação veio de listagem, rede social ou fonte antiga — trate como pista, não como certeza, e confira na fonte antes de sair de casa.","the information came from a listing, social media or an old source — treat it as a clue, not a certainty, and check the source before leaving home."],
+  ["Em várias feiras, o termo usado é “agroecológico” ou “agricultura familiar”, que nem sempre significa certificação orgânica.","At many markets, the term used is “agroecological” or “family farming”, which doesn't always mean organic certification."],
+  ["Não sabe o nome do bairro? Digite seu CEP — pode ser só os 3 primeiros números.","Don't know the neighborhood name? Type your ZIP code — just the first 3 numbers works."],
+  ["Ex.: 020 é Zona Norte, 040 é Zona Sul, 033 é Zona Leste, 054 é Zona Oeste e 010 é Centro.","E.g.: 020 is North Zone, 040 is South Zone, 033 is East Zone, 054 is West Zone and 010 is Center."],
+  ["Santana · Zona Norte","Santana · North Zone"],["CEP 02047 · Zona Norte","ZIP 02047 · North Zone"],["Bairro: Moema","Neighborhood: Moema"],
+  ["Zona Leste","East Zone"],["CEP 05435 · Zona Oeste","ZIP 05435 · West Zone"],["Feira no sábado","Saturday market"],
+  ["SP · Zona Norte","SP · North Zone"],["SP · Zona Sul","SP · South Zone"],["SP · Zona Leste","SP · East Zone"],["SP · Zona Oeste","SP · West Zone"],["SP · Centro","SP · Center"],
+  ["Zona Norte","North Zone"],["Zona Sul","South Zone"],["Zona Oeste","West Zone"],["Centro","Center"],["Interior","Countryside"],["Litoral","Coast"],
+  ["Não achou perto de você, ou a feira mudou?","Didn't find one near you, or did the market change?"],
+  ["Busque no mapa do Google (Google Maps) “feira orgânica perto de mim” e pergunte na feira do seu bairro — quem vende comida conhece todo mundo.","Search Google Maps for “feira orgânica perto de mim” (organic market near me) and ask at your neighborhood market — people who sell food know everyone."],
+  ["Em São Paulo, dá pra reconfirmar na lista oficial da prefeitura:","In São Paulo, you can reconfirm on city hall's official list:"],
+  ["feiras livres de SP","SP street markets"],
+  ["✓ Fonte recente/oficial","✓ Recent/official source"],["CEP da região:","Area ZIP:"],
+  ["Confirmar dia e horário na fonte →","Confirm day & time at the source →"],
+  ["Mostrar todas as","Show all"],["feiras","markets"],["feira","market"],
+  ["2 · Agora toque","2 · Now tap"],["na sua cidade","your city"],["no seu bairro","your neighborhood"],
+  ["— os endereços aparecem logo abaixo:","— the addresses appear right below:"],
+  ["Ver todos os endereços:","See all addresses:"],
+  ["é da","is in the"],["de São Paulo","of São Paulo"],["Mostrando as feiras da","Showing the markets of the"],
+  ["da região de CEP mais perto pra mais longe.","from the closest ZIP area to the farthest."],
+  ["é da Grande São Paulo","is in Greater São Paulo"],["fora da capital.","outside the capital."],
+  ["da capital, que é o lado mais perto de você — e busque também pelo nome da sua cidade.","of the capital, which is the side closest to you — and also search by your city's name."],
+  ["é da região de","is in the region of"],["Mostrando as feiras e lojas de lá — confirme o dia e o horário antes de ir.","Showing the markets and stores there — confirm the day and time before you go."],
+  ["Mostrando as feiras de lá — confirme o dia e o horário antes de ir.","Showing the markets there — confirm the day and time before you go."],
+  ["Não reconheci esse CEP no guia (ele cobre as capitais e cidades do interior e litoral listadas). Tente buscar pelo nome da sua cidade ou do seu bairro.","I didn't recognize that ZIP code in the guide (it covers the capitals and the listed countryside and coastal cities). Try searching by your city or neighborhood name."],
+  ["Segunda-feira","Monday"],["Terça-feira","Tuesday"],["Quarta-feira","Wednesday"],["Quinta-feira","Thursday"],["Sexta-feira","Friday"],
+  ["Segunda","Monday"],["Terça","Tuesday"],["Quarta","Wednesday"],["Quinta","Thursday"],["Sexta","Friday"],["Sábado","Saturday"],["Domingo","Sunday"],
+  ["sábado","Saturday"],["domingo","Sunday"],["segunda","Monday"],["terça","Tuesday"],["quarta","Wednesday"],["quinta","Thursday"],["sexta","Friday"],
+  ["feira livre tradicional (não é feira exclusivamente orgânica; pergunte pela banca de orgânicos)","traditional street market (not exclusively organic; ask for the organic stall)"],
+  ["segundo o cadastro — feira livre (não é feira exclusivamente orgânica; pergunte pela banca de orgânicos)","per the registry — street market (not exclusively organic; ask for the organic stall)"],
+  ["feira livre noturna da Prefeitura (hortifrúti comum; pergunte pela banca de orgânicos)","city hall night street market (regular produce; ask for the organic stall)"],
+  ["segundo a fonte","per the source"],["Não confirmado","Not confirmed"],["não confirmado","not confirmed"],
+  ["confirmar atualidade","confirm it's current"],["horários variam","hours vary"],["confirmar se continua","confirm it's still running"],
+  ["bairro não confirmado","neighborhood not confirmed"],["fonte antiga, confirmar","old source, confirm"],
+  ["normalmente; orgânicos entre expositores, não 100% orgânica confirmada","usually; organic among vendors, not confirmed 100% organic"],
+  ["horário divergente nas fontes, confirmar","sources disagree on hours, confirm"],["periodicidade não confirmada","frequency not confirmed"],
+  ["na edição anunciada; periodicidade não confirmada","in the announced edition; frequency not confirmed"],
+  ["atualidade não confirmada","currency not confirmed"],["atualidade em 2026 não confirmada","2026 currency not confirmed"],
+  ["quinzenalmente","every two weeks"],["confirmar calendário atual","confirm current calendar"],
+  ["segundo retorno anunciado","per announced return"],["confirmar horário","confirm hours"],
+  ["não confirmado por fonte oficial atual","not confirmed by a current official source"],["segundo cadastro","per registry"],
+  ["edição em","edition on"],["listagem antiga, não confirmado","old listing, not confirmed"],
+  ["número/bairro não informados","number/neighborhood not provided"],["edições periódicas; dia fixo não confirmado","periodic editions; fixed day not confirmed"],
+  ["mensalmente, geralmente primeira semana do mês","monthly, usually the first week of the month"],
+  ["pela manhã","in the morning"],["fonte antiga, atual não confirmado","old source, current status not confirmed"],
+  ["Feira Orgânica","Organic Market"],["Feira de Orgânicos","Organic Market"],["Feira Livre","Street Market"],["Feira Noturna","Night Market"],
+  ["Feira Agroecológica","Agroecological Market"],["Feira Ecológica","Ecological Market"],["Feirão Orgânico","Organic Market Fair"],
+  ["Mercado Orgânico","Organic Market"],["loja de orgânicos","organic store"],["loja orgânica/agroecológica","organic/agroecological store"],
+  ["A verdade que ninguém conta: comida orgânica não tem mais proteína que a comum.","The truth nobody tells: organic food doesn't have more protein than regular food."],
+  ["Um ovo orgânico e um ovo comum protegem seu músculo do mesmo jeito.","An organic egg and a regular egg protect your muscle the same way."],
+  ["O que muda é o veneno (agrotóxico), o preço e onde você compra.","What changes is the poison (pesticides), the price and where you buy."],
+  ["Então a regra é simples: primeiro a proteína, depois a origem — e nunca deixe de comer salada só porque ela não é orgânica.","So the rule is simple: protein first, origin second — and never skip salad just because it isn't organic."],
+  ["Sem agrotóxico e sem adubo químico; procure o selo de orgânico","No pesticides and no chemical fertilizer; look for the organic seal"],
+  ["Melhor pra folhas e o que você come cru: alface, rúcula, escarola, espinafre, couve, tomate.","Best for greens and what you eat raw: lettuce, arugula, escarole, spinach, collards, tomato."],
+  ["Mais barata na feira orgânica e na cesta do produtor — veja o guia das capitais aqui em cima.","Cheapest at the organic market and producer basket — see the capitals guide above."],
+  ["Compre da estação: folha e fruta da época custam bem menos.","Buy in season: seasonal greens and fruit cost much less."],
+  ["É a comida do mercado e da feira comum — funciona igual pra proteger o músculo.","It's supermarket and regular market food — it works just as well to protect muscle."],
+  ["Custa menos e acha em qualquer lugar: é a dieta de quem precisa economizar.","It costs less and is found anywhere: it's the diet for those who need to save."],
+  ["Lave bem folhas, frutas e legumes em água corrente e tire as folhas de fora.","Wash greens, fruit and vegetables well under running water and remove outer leaves."],
+  ["Priorize o bolso: proteína todo dia vale mais que orgânico uma vez por semana.","Prioritize your wallet: protein every day is worth more than organic once a week."],
+  ["O meio-termo que funciona: misture.","The middle ground that works: mix."],
+  ["Folhas e tomate orgânicos da feira + ovo, frango, feijão e arroz comuns do mercado.","Organic greens and tomato from the market + regular eggs, chicken, beans and rice from the supermarket."],
+  ["Você gasta pouco, come sem veneno onde mais importa e bate a meta de proteína todo dia.","You spend little, eat without poison where it matters most and hit your protein goal every day."],
+  ["dieta(s) — todas com proteína primeiro, orgânica ou comum.","diet(s) — all with protein first, organic or regular."],
+  ["Orgânica","Organic"],["Não orgânica","Non-organic"],["Vegana","Vegan"],["Vegetariana","Vegetarian"],["Econômica","Budget"],
+  ["Tradicional orgânica","Organic traditional"],["Tradicional comum e barata","Regular, affordable traditional"],
+  ["Vegana orgânica","Organic vegan"],["Vegana comum e barata","Regular, affordable vegan"],
+  ["Vegetariana (ovo e leite)","Vegetarian (egg & milk)"],["Mediterrânea","Mediterranean"],
+  ["Com menos arroz e pão","With less rice and bread"],["Sem lactose e leve pro enjoo","Lactose-free & light for nausea"],
+  ["Com carne e ovo","With meat & egg"],["Sem produto animal","No animal products"],["Com ovo e leite","With egg & milk"],
+  ["Peixe e azeite","Fish & olive oil"],["Arroz e pão pequenos","Small rice & bread"],["Digestão leve","Light digestion"],
+  ["de proteína no dia","of protein in the day"],["Custo:","Cost:"],["médio/alto","medium/high"],["baixo/médio","low/medium"],["baixo","low"],["médio","medium"],
+  ["feira orgânica + cesta","organic market + basket"],["mercado + feira comum","supermarket + regular market"],
+  ["feira + loja de orgânicos","market + organic store"],["mercado e feira comum","supermarket & regular market"],
+  ["você escolhe a origem","you choose the origin"],["sardinha barateia tudo","sardines make it all cheaper"],
+  ["orgânico ou comum","organic or regular"],["Café:","Breakfast:"],["Almoço:","Lunch:"],["Lanche:","Snack:"],["Jantar:","Dinner:"],
+  ["Pra economizar:","To save:"],["Não sabe qual escolher?","Don't know which to choose?"]
+  );
+  PHRASES.push(
+  ["Força 2 a 3× na semana no horário marcado — em casa, calistenia ou academia, com a ficha A ou B do dia; nos outros dias, caminhada de 15 minutos no mesmo horário.","Strength 2 to 3× a week at the set time — at home, calisthenics or gym, with plan A or B of the day; on other days, a 15-minute walk at the same time."],
+  ["Acordar + copo de água","Wake up + glass of water"],["Comece o dia hidratando, antes do café.","Start the day hydrating, before coffee."],
+  ["Café da manhã proteico","Protein breakfast"],["2 ovos mexidos ou iogurte com aveia","2 scrambled eggs or yogurt with oats"],
+  ["Água + levantar do lugar","Water + get up from your seat"],["Um copo de água e 2 minutinhos em pé ou andando.","A glass of water and 2 little minutes standing or walking."],
+  ["Almoço — proteína primeiro","Lunch — protein first"],["A proteína do dia + arroz pequeno + feijão + salada de folhas","The day's protein + small rice + beans + leafy salad"],
+  ["Lanche proteico","Protein snack"],["Iogurte natural ou 1 ovo cozido + fruta","Plain yogurt or 1 boiled egg + fruit"],
+  ["Exercício do dia","Exercise of the day"],
+  ["Força 2 a 3× na semana: em casa, calistenia ou academia (ficha A ou B); nos outros dias, caminhada de 15 minutos.","Strength 2 to 3× a week: at home, calisthenics or gym (plan A or B); on other days, a 15-minute walk."],
+  ["Jantar leve e proteico","Light, high-protein dinner"],
+  ["Omelete com salada de folhas, sopa de frango — ou, vegano, sopa de lentilha com couve","Omelet with leafy salad, chicken soup — or, vegan, lentil soup with collards"],
+  ["Ceia (só se tiver fome)","Before bed (only if hungry)"],["Leite morno ou iogurte pra fechar a meta","Warm milk or yogurt to close the goal"],
+  ["Dormir em horário regular","Sleep at a regular time"],["Sono regular protege o músculo e controla a fome de amanhã.","Regular sleep protects muscle and controls tomorrow's hunger."],
+  ["Próximo lembrete:","Next reminder:"],["(amanhã)","(tomorrow)"],["lembretes ativados ✓","reminders on ✓"],
+  ["em ","in "],["min","min"],["agora","now"],
+  ["Lembretes ativados — tocar pra desligar","Reminders on — tap to turn off"],
+  ["Lembretes ativados ✓ Com esta página aberta, o aviso aparece na tela com som em cada horário. Pra ser avisada com a página fechada, baixe os lembretes pro calendário do celular.","Reminders on ✓ With this page open, the alert appears on screen with sound at each time. To be reminded with the page closed, download the reminders to your phone calendar."],
+  ["Notificações do navegador liberadas também.","Browser notifications allowed too."],
+  ["Lembretes desta página desligados. Os do calendário do celular (se você baixou) continuam tocando normalmente.","This page's reminders are off. Your phone calendar ones (if you downloaded them) keep ringing normally."],
+  ["Arquivo baixado ✓ Abra o arquivo e confirme pra adicionar os","File downloaded ✓ Open the file and confirm to add the"],
+  ["lembretes diários no calendário do celular — eles tocam todo dia, mesmo com esta página fechada.","daily reminders to your phone calendar — they ring every day, even with this page closed."],
+  ["Teste de lembrete ✓","Reminder test ✓"],["Funcionou! No horário de verdade, o aviso vem assim:","It worked! At the real time, the alert comes like this:"],
+  ["15 a 20 minutos, 2 a 3× por semana, com uma cadeira, uma parede e garrafas de água cheias. Comece devagar: na 1ª semana, faça 2 séries de cada; depois, 3.","15 to 20 minutes, 2 to 3× a week, with a chair, a wall and full water bottles. Start slowly: in week 1, do 2 sets of each; then 3."],
+  ["20 a 30 minutos, 2 a 3× por semana, só com o peso do corpo. Aqueça 3 a 5 minutos (marcha no lugar, círculos de ombro e punho). Faça cada exercício no degrau que você consegue com postura boa — a progressão de cada um está logo abaixo da lista.","20 to 30 minutes, 2 to 3× a week, just your body weight. Warm up 3 to 5 minutes (march in place, shoulder and wrist circles). Do each exercise at the step you can with good posture — each one's progression is right below the list."],
+  ["Academia, 35 a 45 minutos. Aqueça 5 minutos na bicicleta ou esteira leve, depois siga a ficha na ordem. Descanse 60 a 90 segundos entre as séries — o treino guiado conta pra você.","Gym, 35 to 45 minutes. Warm up 5 minutes on the bike or light treadmill, then follow the plan in order. Rest 60 to 90 seconds between sets — the guided workout counts for you."],
+  ["Academia, 35 a 45 minutos. Aqueça 5 minutos na bicicleta ou esteira leve, depois siga a ficha na ordem. Alterne com a Ficha A, sempre com 1 dia de descanso no meio.","Gym, 35 to 45 minutes. Warm up 5 minutes on the bike or light treadmill, then follow the plan in order. Alternate with Plan A, always with 1 rest day in between."],
+  ["🤸 Calistenia — peso do corpo, sem equipamento","🤸 Calisthenics — body weight, no equipment"],
+  ["🏋️ Ficha A — pernas, peito e costas","🏋️ Plan A — legs, chest & back"],
+  ["🏋️ Ficha B — posterior, costas e ombros","🏋️ Plan B — hamstrings, back & shoulders"],
+  ["Agachamento com garrafa de água","Squat with a water bottle"],["Flexão na parede","Wall push-up"],
+  ["Ponte de glúteo no chão","Glute bridge on the floor"],["Remada com garrafa de água","Row with a water bottle"],
+  ["Panturrilha em pé","Standing calf raise"],["Agachamento livre (peso do corpo)","Free squat (body weight)"],
+  ["Flexão de braço (no seu degrau)","Push-up (at your step)"],["Barra adaptada (remada invertida)","Adapted bar (inverted row)"],
+  ["Afundo (um lado de cada vez)","Lunge (one side at a time)"],["Ponte de glúteo","Glute bridge"],["Prancha","Plank"],
+  ["Empurrar com as pernas no aparelho a 45° (leg press)","Leg press machine at 45°"],
+  ["Supino na máquina — empurrar com o peito (chest press)","Machine chest press"],
+  ["Remada baixa no cabo","Seated cable row"],["Cadeira extensora","Leg extension"],["Panturrilha na máquina","Machine calf raise"],
+  ["Abdominal na máquina ou prancha","Machine crunch or plank"],["Cadeira flexora","Leg curl"],
+  ["Puxada alta na máquina (lat pulldown)","Lat pulldown machine"],
+  ["Elevação do quadril com carga (hip thrust) ou glúteo na máquina","Weighted hip thrust or glute machine"],
+  ["Desenvolvimento na máquina (ombros)","Machine shoulder press"],
+  ["Rosca direta na máquina ou com halteres","Machine or dumbbell curl"],["Tríceps na polia (corda ou barra)","Cable triceps (rope or bar)"],
+  ["pernas e glúteo","legs & glutes"],["peito e braços","chest & arms"],["glúteo e parte de trás da coxa","glutes & back of thigh"],
+  ["costas e braços","back & arms"],["panturrilha","calves"],["peito, ombros e braços","chest, shoulders & arms"],
+  ["barriga e centro do corpo","belly & core"],["frente da coxa","front of thigh"],["parte de trás da coxa","back of thigh"],
+  ["glúteo","glutes"],["ombros e braços","shoulders & arms"],["frente do braço (bíceps)","front of arm (biceps)"],
+  ["parte de trás do braço (tríceps)","back of arm (triceps)"],
+  ["repetições","reps"],["de cada lado","each side"],["segundos","seconds"],["ou","or"],["séries","sets"],["descanso","rest"],["carga","load"],
+  ["Exercício","Exercise"],["Série","Set"],["de","of"],["Descanso 😮‍💨","Rest 😮‍💨"],
+  ["Respire, tome um gole de água. Próxima série já vem.","Breathe, take a sip of water. Next set is coming."],
+  ["Treino completo 🎉","Workout complete 🎉"],["Você protegeu seu músculo hoje!","You protected your muscle today!"],
+  ["Anote no quadro de 30 dias. Próxima força em 2 ou 3 dias — constância vence intensidade.","Mark it on the 30-day board. Next strength session in 2 or 3 days — consistency beats intensity."],
+  ["Ficha copiada ✓ Cola nas notas ou no seu WhatsApp e leve pra academia.","Plan copied ✓ Paste it in your notes or WhatsApp and take it to the gym."],
+  ["Treino copiado ✓ Cola nas notas ou no seu WhatsApp.","Workout copied ✓ Paste it in your notes or WhatsApp."],
+  ["Ovos","Eggs"],["unidades","pieces"],["Peito de frango ou frango inteiro","Chicken breast or whole chicken"],
+  ["Sardinha em lata","Canned sardines"],["latas","cans"],["Atum em lata","Canned tuna"],["lata","can"],["potes","tubs"],
+  ["Leite","Milk"],["litros","liters"],["Queijo branco","White cheese"],["Arroz, feijão e aveia","Rice, beans & oats"],
+  ["o básico da despensa","pantry basics"],["Folhas pra salada","Salad greens"],
+  ["escarola, espinafre, alface, rúcula, agrião ou couve — 2 maços/pacotes, já lavar e guardar","escarole, spinach, lettuce, arugula, watercress or collards — 2 bunches/packs, wash and store right away"],
+  ["Legumes da estação","Seasonal vegetables"],
+  ["brócolis, couve-flor, cenoura, abobrinha, vagem, abóbora, batata-doce, tomate, pepino, cebola, alho e limão pra temperar","broccoli, cauliflower, carrot, zucchini, green beans, pumpkin, sweet potato, tomato, cucumber, onion, garlic and lemon for seasoning"],
+  ["Frutas","Fruit"],["banana, maçã ou laranja — 7 unidades","banana, apple or orange — 7 pieces"],
+  ["Pra opção vegana","For the vegan option"],
+  ["tofu, proteína de soja (PTS), lentilha, grão-de-bico e leite de soja — escolha 3 pra semana","tofu, soy protein (TVP), lentils, chickpeas and soy milk — pick 3 for the week"],
+  ["Lista copiada ✓ Cola nas notas ou no seu WhatsApp.","List copied ✓ Paste it in your notes or WhatsApp."],
+  ["de 30 dias marcados — o dia 1 começa hoje. 💪","of 30 days marked — day 1 starts today. 💪"],
+  ["de 30 dias — a constância está nascendo. Continue!","of 30 days — consistency is being born. Keep going!"],
+  ["de 30 dias — o hábito já está se formando. 🔥","of 30 days — the habit is already forming. 🔥"],
+  ["de 30 dias — reta final, seu músculo agradece!","of 30 days — final stretch, your muscle thanks you!"],
+  ["30 de 30! 🎉 Um mês protegendo seu músculo. É assim que o resultado fica.","30 of 30! 🎉 One month protecting your muscle. That's how results stay."],
+  ["Proteína em todas as refeições","Protein at every meal"],["Água ao longo do dia","Water through the day"],
+  ["Fibra no prato (salada de folhas, feijão, aveia, fruta)","Fiber on the plate (leafy salad, beans, oats, fruit)"],
+  ["Caminhei 15 minutos","I walked 15 minutes"],
+  ["Treino de força — casa, calistenia ou academia (2 a 3× na semana)","Strength training — home, calisthenics or gym (2 to 3× a week)"],
+  ["Dormi em horário regular","I slept at a regular time"],["Foto de progresso (1× por semana)","Progress photo (1× per week)"],
+  ["feitos hoje. Sem perfeição — constância.","done today. No perfection — consistency."],
+  ["🎉 Dia completo! Marque o dia no quadro de 30 dias aqui em cima.","🎉 Complete day! Mark the day on the 30-day board above."],
+  ["Cada copo aqui tem","Each glass here has"],["A meta de partida é 8 copos (2 litros) — ajuste com os botões − e + se o seu médico passou outra quantidade.","The starting goal is 8 glasses (2 liters) — adjust with the − and + buttons if your doctor gave you another amount."],
+  ["Toque em “Bebi 1 copo” cada vez que beber:","Tap “I drank 1 glass” each time you drink:"],
+  ["copos","glasses"],["litro","liter"],["litros","liters"],
+  ["Um copo em cada refeição e um em cada lembrete resolve. 💧","One glass at each meal and one at each reminder does it. 💧"],
+  ["Mais da metade!","More than half!"],["pra fechar o dia. Continue aos goles. 💪","to close the day. Keep sipping. 💪"],
+  ["Meta batida! 🎉","Goal reached! 🎉"],["copos hoje. Seu corpo — e seu intestino — agradecem.","glasses today. Your body — and your gut — thank you."],
+  ["Passou da meta em","You went over the goal by"],["copo(s). Se foi dia quente ou de treino, tudo bem. Sem exagero: água também tem medida.","glass(es). If it was a hot or training day, that's fine. Don't overdo it: water has a measure too."],
+  ["Aos goles, não de uma vez.","In sips, not all at once."],
+  ["Com a caneta, encher o estômago de água de uma vez pode dar enjoo. Um pouco em cada lembrete do dia funciona melhor.","On the pen, filling your stomach with water at once can cause nausea. A little at each reminder works better."],
+  ["Xixi amarelo bem clarinho é sinal de que a água está em dia. Amarelo forte o dia todo: beba mais um pouco.","Very light yellow pee is a sign your water is on track. Strong yellow all day: drink a bit more."],
+  ["Dia quente ou dia de treino pede um pouco mais de água que o normal.","A hot day or training day asks for a bit more water than usual."],
+  ["Quem tem problema nos rins, no coração ou outra condição pode ter um limite de água passado pelo médico. Nesse caso, vale a quantidade que ele passou — ajuste a meta aqui em cima.","If you have kidney, heart or another condition, you may have a water limit from your doctor. In that case, their amount rules — adjust the goal above."],
+  ["Coloque a hora que você deitou pra dormir e a hora que acordou","Enter the time you went to bed and the time you woke up"],
+  ["A referência geral pra adulto é 7 a 9 horas por noite:","The general reference for adults is 7 to 9 hours per night:"],
+  ["Menos de 6 horas é pouco. Sono curto aumenta a fome no dia seguinte e atrapalha a proteção do músculo. Tente deitar 30 minutos mais cedo hoje — um passo de cada vez.","Less than 6 hours is too little. Short sleep increases hunger the next day and hurts muscle protection. Try going to bed 30 minutes earlier today — one step at a time."],
+  ["Quase lá: entre 6 e 7 horas. A referência geral é 7 a 9 horas. Deitar um pouco mais cedo ou acordar um pouco mais tarde já fecha a conta.","Almost there: between 6 and 7 hours. The general reference is 7 to 9 hours. Going to bed a bit earlier or waking a bit later closes the gap."],
+  ["Dentro da referência de 7 a 9 horas. Sono em dia ajuda a controlar a fome, o humor e a recuperação do treino. Mantenha o horário.","Within the 7 to 9 hour reference. Good sleep helps control hunger, mood and training recovery. Keep the schedule."],
+  ["Mais de 9 horas. Uma noite ou outra, tudo bem — o corpo pedindo descanso. Se todo dia você precisa de muito sono e mesmo assim acorda cansada, conte pro seu médico.","More than 9 hours. One night or another, fine — your body asking for rest. If every day you need lots of sleep and still wake up tired, tell your doctor."],
+  ["Acordar descansada é o melhor sinal de que o sono está funcionando. Repita o horário de ontem.","Waking up rested is the best sign sleep is working. Repeat yesterday's schedule."],
+  ["Mais ou menos acontece. Olhe a lista aqui embaixo: celular na cama, café à tarde e jantar pesado são os ladrões de sono mais comuns.","So-so happens. Look at the list below: phone in bed, afternoon coffee and heavy dinner are the most common sleep thieves."],
+  ["Acordar cansada todo dia não é normal, mesmo dormindo muitas horas. Se isso se repetir por semanas — ou tiver ronco forte — fale com seu médico.","Waking up tired every day is not normal, even sleeping many hours. If it repeats for weeks — or there's loud snoring — talk to your doctor."],
+  ["Semana","Week"],["toque quando tirar","tap when you take it"],["foto tirada","photo taken"],
+  ["foto(s) marcada(s). Guarde no álbum “Meu progresso” e compare de 4 em 4 semanas — sem pressa. 📸","photo(s) marked. Keep them in a “My progress” album and compare every 4 weeks — no rush. 📸"],
+  ["fotos marcadas! Agora compare a semana 1 com a mais recente, lado a lado: mesma pose, mesma roupa. É aí que o progresso aparece.","photos marked! Now compare week 1 with the most recent, side by side: same pose, same clothes. That's where progress shows."],
+  ["A balança mente um pouco: ela não separa gordura de músculo nem de água.","The scale lies a little: it doesn't separate fat from muscle or water."],
+  ["A foto mostra o que a balança não mostra — a roupa vestindo melhor, a cintura afinando, o corpo mais firme.","The photo shows what the scale doesn't — clothes fitting better, waist getting smaller, body firmer."],
+  ["Você não precisa enviar foto nenhuma pra cá: a foto fica guardada só no seu celular, num álbum seu.","You don't need to send any photo here: the photo stays only on your phone, in your own album."],
+  ["Aqui é só a orientação de como tirar e comparar.","Here it's just guidance on how to take and compare it."],
+  ["Este guia foi feito pensando em você também.","This guide was made thinking of you too."],
+  ["Depois dos 40, os hormônios mudam, o sono pode piorar e o corpo perde músculo e osso com mais facilidade — justamente quando a caneta tira a fome e fica fácil comer proteína de menos.","After 40, hormones change, sleep can worsen and the body loses muscle and bone more easily — exactly when the pen takes hunger away and it's easy to eat too little protein."],
+  ["A boa notícia: força e proteína funcionam em qualquer idade","The good news: strength and protein work at any age"],
+  ["e começar devagar conta. Toque na sua idade e veja o foco da sua fase:","and starting slowly counts. Tap your age and see your phase's focus:"],
+  ["Não é tarde. Aos 40, você constrói a reserva. Aos 50, protege músculo e osso na menopausa. Aos 60 ou mais, ganha força, equilíbrio e autonomia pra viver do seu jeito. O plano é o mesmo — muda o cuidado.","It's not late. At 40, you build your reserve. At 50, you protect muscle and bone in menopause. At 60 or more, you gain strength, balance and independence to live your way. The plan is the same — the care changes."],
+  ["🌸 40+ — construir a reserva de músculo","🌸 40+ — build your muscle reserve"],
+  ["🌺 50+ — menopausa: músculo e osso juntos","🌺 50+ — menopause: muscle & bone together"],
+  ["🌻 60+ — força, equilíbrio e autonomia","🌻 60+ — strength, balance & independence"],
+  ["Sua semana 40+:","Your 40+ week:"],["Sua semana 50+:","Your 50+ week:"],["Sua semana 60+:","Your 60+ week:"],
+  ["Cardápio de 7 dias tradicional e vegano","7-day traditional and vegan menu"],
+  ["com trocas e plano dos dias de enjoo","with swaps and a nausea-day plan"],
+  ["Monte seu dia com proteína e calorias — inclusive doces veganos","Build your day with protein and calories — including vegan sweets"],
+  ["Treino em casa","Home workout"],["calistenia ou academia com ficha A e B","calisthenics or gym with plan A and B"],
+  ["Horários, lembretes, água, sono, foto semanal e quadro de 30 dias","Times, reminders, water, sleep, weekly photo and 30-day board"],
+  ["Extras: dietas, orgânicos e feiras nas capitais, interior e litoral","Extras: diets, organic food and markets in capitals, countryside and coast"],
+  ["Trilha pra mulheres 40+, 50+ e 60+ e plano pra manter o peso depois","Track for women 40+, 50+ and 60+ and a plan to keep weight off later"],
+  ["conteúdo educativo sobre alimentação e exercício para quem usa caneta emagrecedora com acompanhamento médico.","educational content about food and exercise for people using a weight-loss pen with medical care."],
+  ["Não substitui médico nem nutricionista, não indica dose e não promete resultado individual.","It doesn't replace a doctor or dietitian, doesn't indicate doses and doesn't promise individual results."],
+  ["Quem tem problema nos rins ou outra condição de saúde deve definir metas com o profissional que acompanha o tratamento.","If you have kidney problems or another health condition, set goals with the professional following your treatment."],
+  ["Enjoo forte, vômito repetido ou dificuldade pra beber água: procure seu médico.","Strong nausea, repeated vomiting or difficulty drinking water: see your doctor."],
+  ["Pergunte: proteína, treino, feiras…","Ask: protein, training, markets…"],
+  ["Sua pergunta sobre o guia","Your question about the guide"],["Fechar o assistente","Close the assistant"],
+  ["Assistente do guia","Guide assistant"],["Perguntas rápidas","Quick questions"],["Seções do guia","Guide sections"],
+  ["Abrir o treino em casa","Open the home workout"],["Abrir o treino de calistenia","Open the calisthenics workout"],["Abrir a ficha de academia","Open the gym plan"],
+  ["Progresso da meta de proteína","Protein goal progress"],["O que já tem no seu dia","What's already in your day"],
+  ["Filtrar alimentos por tipo","Filter foods by type"],["Tipo de cardápio","Menu type"],["Dias da semana","Days of the week"],
+  ["Qual ficha de academia","Which gym plan"],["Progresso da água do dia","Daily water progress"],
+  ["Diminuir a meta de copos","Decrease the glass goal"],["Aumentar a meta de copos","Increase the glass goal"],
+  ["Tirar","Remove"],["Adicionar","Add"],["Quantidade de","Quantity of"],["Horário de","Time for"],["Carga de","Load for"],["em quilos","in kilos"]
+  );
+  Object.assign(EXACT,{
+  "Serve pra qualquer caneta emagrecedora?":"Does it work for any weight-loss pen?",
+  "Sim. O guia é sobre alimentação e força durante o tratamento com a caneta emagrecedora (o remédio que os médicos chamam de GLP-1) em geral — não fala de dose nem de marca. Dose e medicação são sempre com seu médico.":"Yes. The guide is about food and strength during treatment with a weight-loss pen (the medicine doctors call GLP-1) in general — it doesn't talk about doses or brands. Dose and medication are always with your doctor.",
+  "Preciso de proteína em pó (o tal do whey) ou produto caro?":"Do I need protein powder (whey) or expensive products?",
+  "Não. O plano usa ovo, frango, sardinha, feijão, iogurte e leite — comida barata de mercado. A proteína em pó pode ajudar quem quer, mas não é obrigatória.":"No. The plan uses eggs, chicken, sardines, beans, yogurt and milk — affordable supermarket food. Protein powder can help those who want it, but it's not required.",
+  "Sou vegana. Consigo bater a meta de proteína?":"I'm vegan. Can I hit the protein goal?",
+  "Posso comer salada à vontade?":"Can I eat salad freely?",
+  "Preciso comprar tudo orgânico?":"Do I need to buy everything organic?",
+  "Comida orgânica tem mais proteína? Preciso dela pra proteger o músculo?":"Does organic food have more protein? Do I need it to protect muscle?",
+  "O dia da feira orgânica da minha cidade está certo?":"Is my city's organic market day correct?",
+  "Não treino nada. Consigo fazer?":"I don't train at all. Can I do it?",
+  "E se eu tiver academia? Tem ficha de treino?":"What if I have a gym? Is there a workout plan?",
+  "O que é calistenia? Serve pra quem está começando?":"What is calisthenics? Is it for beginners?",
+  "Qual carga eu uso na academia? E quando aumento?":"What load do I use at the gym? And when do I increase it?",
+  "O guia substitui médico ou nutricionista?":"Does the guide replace a doctor or dietitian?",
+  "Não. É conteúdo educativo pra você usar junto com seu acompanhamento. Não mude dose nem pare o tratamento por conta própria.":"No. It's educational content to use together with your medical care. Don't change doses or stop treatment on your own.",
+  "Os lembretes tocam mesmo com a página fechada?":"Do reminders ring even with the page closed?",
+  "Quanta água eu preciso beber por dia?":"How much water do I need to drink per day?",
+  "Preciso enviar minha foto de progresso pra alguém?":"Do I need to send my progress photo to anyone?",
+  "Tenho mais de 40, 50 ou 60 anos. O guia serve pra mim?":"I'm over 40, 50 or 60. Is the guide for me?",
+  "Estou na menopausa. Preciso de reposição hormonal ou suplemento?":"I'm in menopause. Do I need hormone therapy or supplements?",
+  "Como recebo depois de pagar?":"How do I receive it after paying?",
+  "O acesso é imediato após a confirmação do pagamento, com o arquivo pra salvar no celular (PDF) e a versão interativa pra usar no celular.":"Access is immediate after payment confirmation, with the file to save on your phone (PDF) and the interactive version to use on your phone.",
+  "Quanta proteína eu preciso?":"How much protein do I need?","Cardápio vegano":"Vegan menu",
+  "Treino em casa ou academia?":"Home workout or gym?","Feira orgânica perto de mim":"Organic market near me",
+  "Tenho 50 anos, e agora?":"I'm 50, now what?","Doce vegano pode?":"Are vegan sweets allowed?",
+  "Oi! Eu respondo com o conteúdo deste guia. Pergunte sobre proteína, cardápio, treino, feiras, mulheres 40+ ou doces veganos — ou toque numa pergunta rápida aqui embaixo.":"Hi! I answer with this guide's content. Ask about protein, menu, training, markets, women 40+ or vegan sweets — or tap a quick question below.",
+  "Descobrir minha meta":"Find my goal","Ver o cardápio vegano":"See the vegan menu","Ver o cardápio de 7 dias":"See the 7-day menu",
+  "Folhas e salada todo dia":"Greens & salad every day","Abrir o treino":"Open the workout","Buscar feiras orgânicas":"Search organic markets",
+  "Mulheres 40+, 50+ e 60+":"Women 40+, 50+ & 60+","Doces veganos e onde comprar":"Vegan sweets & where to buy them",
+  "Plano dos dias de enjoo":"Nausea-day plan","Água, sono e foto":"Water, sleep & photo","Horários e lembretes":"Times & reminders",
+  "Leve o guia completo":"Get the full guide","Lista de compras da semana":"Weekly shopping list","Quadro de 30 dias":"30-day board",
+  "E depois da caneta?":"And after the pen?","Perguntas frequentes":"Frequently asked questions",
+  "Isso eu não sei responder pelo guia. Posso ajudar com: proteína e meta, cardápio tradicional ou vegano, saladas e folhas, treino (casa, calistenia ou academia), feiras orgânicas, mulheres 40+/50+/60+, doces veganos, enjoo, água, sono, horários e como comprar. Toque numa pergunta rápida ou tente outras palavras.":"I don't know how to answer that from the guide. I can help with: protein and goals, traditional or vegan menu, salads and greens, training (home, calisthenics or gym), organic markets, women 40+/50+/60+, vegan sweets, nausea, water, sleep, times and how to buy. Tap a quick question or try other words.",
+  "A referência do guia é 1,2 a 1,6 g de proteína por quilo de peso — pra maioria, algo entre 80 e 120 g por dia, dividido em 4 refeições (proteína primeiro, depois o resto do prato). Arraste seu peso na calculadora e monte o dia no painel pra ver a meta encher. Quem tem problema nos rins define a meta com o médico.":"The guide's reference is 1.2 to 1.6 g of protein per kilo of body weight — for most people, somewhere between 80 and 120 g per day, split into 4 meals (protein first, then the rest of the plate). Slide your weight in the calculator and build your day in the panel to watch the goal fill up. If you have kidney problems, set your goal with your doctor.",
+  "Dá pra proteger o músculo sendo vegana: tofu mexido no café, proteína de soja (PTS) ou tempeh no almoço, edamame no lanche, sopa de lentilha no jantar e leite de soja na ceia — um dia assim chega a 88 g de proteína. No cardápio, toque no botão 🌱 Vegano. E cuide da vitamina B12 com seu médico, porque ela não vem da comida vegetal.":"You can protect your muscle as a vegan: scrambled tofu at breakfast, soy protein (TVP) or tempeh at lunch, edamame as a snack, lentil soup at dinner and soy milk before bed — a day like that reaches 88 g of protein. In the menu, tap the 🌱 Vegan button. And take care of vitamin B12 with your doctor, because it doesn't come from plant food.",
+  "O cardápio base é simples e se repete: 2 ovos mexidos no café; no almoço, uma proteína (frango, sardinha, carne magra ou peixe) + arroz pequeno + feijão + prato de salada; lanche com iogurte ou ovo cozido; omelete ou sopa no jantar. Tem a versão tradicional e a 🌱 vegana, e as trocas ficam logo abaixo do cardápio.":"The base menu is simple and repeats: 2 scrambled eggs at breakfast; at lunch, a protein (chicken, sardines, lean beef or fish) + small rice + beans + a plate of salad; a snack with yogurt or boiled egg; omelet or soup at dinner. There's a traditional version and a 🌱 vegan one, and the swaps are right below the menu.",
+  "Folha e salada entram todo dia, no almoço e no jantar: escarola, espinafre, alface, rúcula, agrião ou couve + tomate, cenoura e brócolis, com azeite e limão. A ordem importa: 1º a proteína, 2º a salada — com pouco apetite, encher-se só de folha deixa o músculo sem proteção. No painel “Monte seu dia” você troca a rúcula pela escarola, se preferir.":"Greens and salad are in every day, at lunch and dinner: escarole, spinach, lettuce, arugula, watercress or collards + tomato, carrot and broccoli, with olive oil and lemon. Order matters: 1st the protein, 2nd the salad — with little appetite, filling up only on greens leaves muscle unprotected. In the “Build your day” panel you can swap arugula for escarole, if you prefer.",
+  "Força 2 a 3× por semana, do seu jeito: em casa com garrafa de água (15 a 20 min), calistenia só com o peso do corpo, ou na academia alternando a ficha A e a B, com 1 dia de descanso entre os treinos. A carga certa deixa as últimas 2 repetições difíceis, com a postura boa; completou o máximo em todas as séries, aumente o menor peso da máquina.":"Strength 2 to 3× a week, your way: at home with a water bottle (15 to 20 min), calisthenics with just your body weight, or at the gym alternating plan A and B, with 1 rest day between workouts. The right load makes the last 2 reps hard, with good posture; complete the maximum in every set, increase by the machine's smallest weight.",
+  "Nos Extras do guia tem a busca de feiras orgânicas das 27 capitais, do interior e do litoral: digite sua cidade, bairro, zona ou CEP (pode ser só o começo, ex.: 020 é Zona Norte de SP). Santana e Santa Teresinha aparecem primeiro na Zona Norte. Confirme dia e horário na fonte antes de ir, porque feira muda.":"In the guide's Extras there's the organic market search for the 27 capitals, countryside and coast: type your city, neighborhood, zone or ZIP code (just the beginning works, e.g.: 020 is São Paulo's North Zone). Santana and Santa Teresinha appear first in the North Zone. Confirm day and time at the source before you go, because markets change.",
+  "Tem trilha própria pra sua fase: aos 40+, construir a reserva de músculo e cuidar do sono; aos 50+, na menopausa, músculo e osso juntos (proteína, cálcio, força com progressão e conversa com a médica sobre o osso); aos 60+, força, equilíbrio e autonomia, com cadeira e apoio. Toque na sua idade na seção das mulheres e veja o foco e a semana ideal. Reposição hormonal e suplemento são decisão médica.":"There's a track for your phase: at 40+, build your muscle reserve and care for sleep; at 50+, in menopause, muscle and bone together (protein, calcium, progressive strength and a talk with your doctor about bone); at 60+, strength, balance and independence, with a chair and support. Tap your age in the women's section and see the focus and ideal week. Hormone therapy and supplements are medical decisions.",
+  "Doce vegano saudável cabe: banana assada com canela, sorvete de banana congelada, pudim de chia, chocolate 70% sem leite, paçoca (1 só). A regra: proteína primeiro, docinho depois, em porção pequena — doce não substitui refeição. Nos Extras tem também onde comprar, começando por Santana e Zona Norte. Quem tem diabetes confirma a porção com o médico.":"Healthy vegan sweets fit: baked banana with cinnamon, frozen banana ice cream, chia pudding, 70% dairy-free chocolate, paçoca (just 1). The rule: protein first, little sweet after, in a small portion — sweets don't replace a meal. In the Extras there's also where to buy, starting with Santana and the North Zone. If you have diabetes, confirm the portion with your doctor.",
+  "No dia de enjoo, a meta muda: pouquinho, várias vezes, sem forçar. Comida fria ou morna e sem cheiro forte (iogurte, ovo cozido, fruta gelada), proteína líquida ou macia, água aos goles e folhas cozidas em porção pequena. Evite fritura e refeição grande. Enjoo forte, vômito repetido ou sem conseguir beber água: fale com seu médico.":"On a nausea day, the goal changes: a little at a time, several times, without forcing. Cold or warm food without strong smells (yogurt, boiled egg, chilled fruit), liquid or soft protein, water in sips and cooked greens in a small portion. Avoid fried food and big meals. Strong nausea, repeated vomiting or not being able to drink water: talk to your doctor.",
+  "Três cuidados simples: água aos goles ao longo do dia (meta de partida: 8 copos de 250 ml), sono de 7 a 9 horas em horário regular, e 1 foto de progresso por semana — mesmo dia, hora, lugar e roupa, guardada só no seu celular. Compare de 4 em 4 semanas: a roupa mostra o que a balança não mostra.":"Three simple care points: water in sips through the day (starting goal: 8 glasses of 250 ml), 7 to 9 hours of sleep on a regular schedule, and 1 progress photo per week — same day, time, place and clothes, kept only on your phone. Compare every 4 weeks: clothes show what the scale doesn't.",
+  "Com a caneta, quem manda é o relógio, não a fome. Na seção de horários você ajusta cada refeição, a água e o exercício à sua vida, ativa o aviso nesta página e pode baixar os lembretes pro calendário do celular, pra tocar todo dia mesmo com a página fechada.":"On the pen, the clock is in charge, not hunger. In the times section you adjust each meal, water and exercise to your life, turn on alerts on this page and can download reminders to your phone calendar, to ring every day even with the page closed.",
+  "O guia completo custa R$ 29,90, pagamento único: esta versão interativa + o arquivo pra salvar (PDF), com acesso imediato após o pagamento e garantia de 7 dias — se não for pra você, devolvemos seu dinheiro. A plataforma pode somar uma pequena taxa na página de pagamento.":"The full guide costs R$ 29.90, one-time payment: this interactive version + the file to save (PDF), with instant access after payment and a 7-day guarantee — if it's not for you, we refund your money. The platform may add a small fee on the payment page.",
+  "A lista da semana é comida barata de mercado: ovos, frango, sardinha, feijão, iogurte, leite, folhas, legumes e fruta da estação — nada de produto importado. Você marca o que já pegou e copia a lista pro celular.":"The weekly list is affordable supermarket food: eggs, chicken, sardines, beans, yogurt, milk, greens, vegetables and seasonal fruit — no imported products. You mark what you picked up and copy the list to your phone.",
+  "Não precisa ser perfeito, precisa ser constante: marque cada dia em que cumprir o básico (proteína, água, caminhada de 15 minutos, sono regular e força 2 a 3× na semana) e veja o quadro de 30 dias encher. Semana sem diferença na balança não é fracasso — compare a foto e a roupa.":"It doesn't need to be perfect, it needs to be consistent: mark each day you do the basics (protein, water, 15-minute walk, regular sleep and strength 2 to 3× a week) and watch the 30-day board fill up. A week with no scale difference is not failure — compare the photo and your clothes.",
+  "O peso se mantém com o hábito construído durante o tratamento: proteína primeiro em toda refeição, força 2 a 3× por semana e pesagem anotada 1× por semana. Se a fome voltar forte depois, isso se resolve com acompanhamento médico, não com culpa. Não pare nem mude a dose por conta própria.":"Weight stays off with the habit built during treatment: protein first at every meal, strength 2 to 3× a week and a written weigh-in 1× per week. If hunger comes back strong afterwards, that's solved with medical follow-up, not guilt. Don't stop or change the dose on your own.",
+  "Isso eu não respondo: dose, remédio e ajuste pra diabetes, rins ou outra condição são sempre com o médico que acompanha seu tratamento. O guia é conteúdo educativo sobre comida e força, pra usar junto com esse acompanhamento — ele não substitui médico nem nutricionista.":"That I don't answer: dose, medication and adjustments for diabetes, kidneys or another condition are always with the doctor following your treatment. The guide is educational content about food and strength, to use together with that care — it doesn't replace a doctor or dietitian."
+  });
+  PHRASES.push(
+  ["você","you"],["Você","You"],["pra você","for you"],["seu","your"],["sua","your"],["seus","your"],["suas","your"],
+  ["comida","food"],["comer","eat"],["refeição","meal"],["refeições","meals"],["café da manhã","breakfast"],
+  ["almoço","lunch"],["jantar","dinner"],["lanche","snack"],["ceia","before-bed snack"],["prato","plate"],["salada","salad"],
+  ["folhas","greens"],["folha","greens"],["legumes","vegetables"],["fruta","fruit"],["frutas","fruit"],["doce","sweet"],["doces","sweets"],
+  ["treino","workout"],["treinar","train"],["exercício","exercise"],["exercícios","exercises"],["força","strength"],["academia","gym"],
+  ["em casa","at home"],["casa","home"],["cadeira","chair"],["parede","wall"],["garrafa de água","water bottle"],["garrafa","bottle"],
+  ["água","water"],["sono","sleep"],["dormir","sleep"],["foto","photo"],["semana","week"],["dia","day"],["dias","days"],
+  ["horário","time"],["horários","times"],["lembrete","reminder"],["lembretes","reminders"],["calendário","calendar"],["celular","phone"],
+  ["médico","doctor"],["médica","doctor"],["nutricionista","dietitian"],["tratamento","treatment"],["enjoo","nausea"],
+  ["fome","hunger"],["peso","weight"],["gordura","fat"],["corpo","body"],["saúde","health"],["osso","bone"],["ossos","bones"],
+  ["mulheres","women"],["mulher","woman"],["menopausa","menopause"],["idade","age"],["anos","years"],
+  ["orgânica","organic"],["orgânico","organic"],["orgânicas","organic"],["orgânicos","organic"],["vegano","vegan"],["vegana","vegan"],
+  ["feira","market"],["feiras","markets"],["bairro","neighborhood"],["cidade","city"],["mercado","supermarket"],["loja","store"],["lojas","stores"],
+  ["comprar","buy"],["compra","purchase"],["preço","price"],["barato","cheap"],["barata","cheap"],["caro","expensive"],
+  ["proteína primeiro","protein first"],["primeiro","first"],["depois","after"],["antes","before"],["sempre","always"],["nunca","never"],
+  ["também","also"],["muito","very"],["mais","more"],["menos","less"],["bem","well"],["devagar","slowly"],["pequeno","small"],["pequena","small"],
+  ["grande","big"],["novo","new"],["nova","new"],["mesmo","same"],["mesma","same"],["cada","each"],["todo","every"],["toda","every"],["todos","all"],["todas","all"],
+  ["quando","when"],["onde","where"],["como","how"],["porque","because"],["mas","but"],["sem","without"],["sobre","about"],
+  ["ajuda","helps"],["ajudar","help"],["precisa","needs"],["preciso","I need"],["pode","can"],["podem","can"],["consegue","can"],
+  ["faça","do"],["faz","does"],["fazer","do"],["toque","tap"],["Toque","Tap"],["veja","see"],["olhe","look"],["comece","start"],["Comece","Start"],
+  ["evite","avoid"],["Evite","Avoid"],["confirme","confirm"],["Confirme","Confirm"],["pergunte","ask"],["escolha","choose"],["Escolha","Choose"],
+  ["lave","wash"],["Lave","Wash"],["beba","drink"],["coma","eat"],["durma","sleep"],["caminhe","walk"],["caminhada","walk"],
+  ["minutos","minutes"],["minuto","minute"],["hora","hour"],["horas","hours"],["vezes","times"],["vez","time"],
+  ["séries","sets"],["série","set"],["carga","load"],["máquina","machine"],["máquinas","machines"],["ficha","plan"],
+  ["joelho","knee"],["ombro","shoulder"],["costas","back"],["pernas","legs"],["perna","leg"],["braços","arms"],["braço","arm"],
+  ["peito","chest"],["quadril","hip"],["postura","posture"],["descanso","rest"],["aquecer","warm up"],["aqueça","warm up"],
+  ["dor","pain"],["articulação","joint"],["articulações","joints"],["equilíbrio","balance"],["autonomia","independence"],
+  ["cálcio","calcium"],["vitamina","vitamin"],["ferro","iron"],["exames","blood tests"],["exame","test"],["sangue","blood"],
+  ["garantia","guarantee"],["pagamento","payment"],["acesso","access"],["arquivo","file"],["versão","version"],["guia","guide"],
+  ["pergunta","question"],["perguntas","questions"],["resposta","answer"],["conteúdo","content"],["educativo","educational"],
+  ["lista","list"],["compras","shopping"],["quadro","board"],["constância","consistency"],["hábito","habit"],["resultado","result"],
+  ["balança","scale"],["roupa","clothes"],["cintura","waist"],["progresso","progress"],["comparar","compare"],
+  ["copo","glass"],["copos","glasses"],["litro","liter"],["sede","thirst"],["intestino","gut"],["estômago","stomach"],
+  ["açúcar","sugar"],["sal","salt"],["azeite","olive oil"],["limão","lemon"],["alho","garlic"],["cebola","onion"],
+  ["ovo","egg"],["ovos","eggs"],["frango","chicken"],["carne","meat"],["peixe","fish"],["queijo","cheese"],["iogurte","yogurt"],
+  ["feijão","beans"],["lentilha","lentils"],["grão-de-bico","chickpeas"],["soja","soy"],["arroz","rice"],["aveia","oats"],
+  ["batata","potato"],["cenoura","carrot"],["tomate","tomato"],["couve","collard greens"],["espinafre","spinach"],
+  ["alface","lettuce"],["rúcula","arugula"],["escarola","escarole"],["brócolis","broccoli"],["abóbora","pumpkin"],
+  ["banana","banana"],["maçã","apple"],["laranja","orange"],["coco","coconut"],["amendoim","peanut"],["canela","cinnamon"],
+  ["quarto","bedroom"],["cama","bed"],["noite","night"],["manhã","morning"],["tarde","afternoon"],["hoje","today"],["amanhã","tomorrow"],
+  ["agora","now"],["aqui","here"],["ali","there"],["perto","near"],["longe","far"],["dentro","inside"],["fora","outside"],
+  ["bom","good"],["boa","good"],["melhor","better"],["difícil","hard"],["fácil","easy"],["importante","important"],["simples","simple"],
+  ["seguro","safe"],["segura","safe"],["firme","firm"],["leve","light"],["pesado","heavy"],["forte","strong"],["fraco","weak"],
+  ["não","not"],["Não","No"],["sim","yes"],["só","only"],["já","already"],["ainda","still"],["muita","much"],["pouco","little"],["pouca","little"],
+  ["nessa","in this"],["neste","in this"],["nesta","in this"],["desse","of this"],["dessa","of this"],["dele","his"],["dela","her"],
+  ["para","for"],["pra","for"],["por","by"],["pelo","by the"],["pela","by the"],["ao","to the"],["à","to the"],["aos","to the"],["às","at"],
+  ["da","of the"],["dos","of the"],["das","of the"],["na","in the"],["nos","in the"],["nas","in the"],
+  ["uma","a"],["uns","some"],["umas","some"],["ou","or"],["que","that"],["se","if"],["em","in"],["de","of"],["com","with"]
+  );
+  PHRASES.push(
+  ["2 a 3×","2 to 3×"],["2–3×","2–3×"],["calistenia","calisthenics"],["Calistenia","Calisthenics"],
+  ["ficha de academia","gym plan"],["ficha de treino","workout plan"],["nos outros dias","on other days"],
+  ["por semana","per week"],["em toda refeição","at every meal"],["toda refeição","every meal"],
+  ["pelo menos","at least"],["entre um treino e outro","between workouts"],["Como usar a ficha:","How to use the plan:"],
+  ["alterne","alternate"],["agrotóxico","pesticides"],["agrotóxicos","pesticides"],
+  ["Pra quem quer comer sem agrotóxico sem abrir mão de ovo, frango e iogurte.","For those who want to eat without pesticides without giving up eggs, chicken and yogurt."],
+  ["Folhas, legumes e frutas da feira orgânica; proteína com selo quando couber no bolso.","Greens, vegetables and fruit from the organic market; sealed protein when it fits the budget."],
+  ["orgânico só nas folhas e no tomate; o resto, comum bem lavado.","organic only for greens and tomato; the rest, regular and well washed."],
+  ["A dieta do mercado e da feira do bairro: ovo, frango inteiro, sardinha e feijão.","The supermarket and neighborhood market diet: eggs, whole chicken, sardines and beans."],
+  ["É a que mais protege o músculo por real gasto — sem produto caro.","It's the one that protects muscle most per real spent — no expensive products."],
+  ["Lave bem as folhas e tire as de fora. Salada comum comida todo dia vale mais que orgânica rara.","Wash greens well and remove outer leaves. Regular salad eaten every day is worth more than rare organic."],
+  ["Folhas, legumes e grãos orgânicos com proteína vegetal em toda refeição: tofu, tempeh, lentilha, grão-de-bico e edamame.","Organic greens, vegetables and grains with plant protein at every meal: tofu, tempeh, lentils, chickpeas and edamame."],
+  ["Vegano precisa cuidar da vitamina B12: confirme suplemento e exames com seu médico.","Vegans need to care for vitamin B12: confirm supplements and blood tests with your doctor."],
+  ["A versão vegana do bolso: proteína de soja (PTS), lentilha, feijão e grão-de-bico do mercado.","The budget vegan version: soy protein (TVP), lentils, beans and chickpeas from the supermarket."],
+  ["Proteína vegetal barata existe — é só montar o dia com intenção.","Affordable plant protein exists — just build your day with intention."],
+  ["Limão na salada ajuda a absorver o ferro do feijão e da lentilha. E cuide da B12 com seu médico.","Lemon on salad helps absorb iron from beans and lentils. And care for B12 with your doctor."],
+  ["Sem carne, mas com ovo, iogurte e queijo — o caminho mais fácil pra bater a meta sem carne.","No meat, but with eggs, yogurt and cheese — the easiest path to hit the goal without meat."],
+  ["Funciona com produto orgânico ou comum: você escolhe pelo bolso.","Works with organic or regular products: you choose by your wallet."],
+  ["Ovo é a proteína mais barata que existe. Orgânico ou comum, ele segura seu músculo igual.","Eggs are the cheapest protein there is. Organic or regular, they hold your muscle the same."],
+  ["Peixe, sardinha, azeite, folhas, legumes e feijão.","Fish, sardines, olive oil, greens, vegetables and beans."],
+  ["Boa pra quem enjoa de frango e quer variar — sardinha em lata é a versão barata e poderosa.","Good for those tired of chicken who want variety — canned sardines are the cheap, powerful version."],
+  ["Folhas orgânicas + sardinha comum = o melhor dos dois mundos, sem gastar muito.","Organic greens + regular sardines = the best of both worlds, without spending much."],
+  ["Pra quem quer reduzir o carboidrato sem cortar tudo: proteína e salada ocupam o prato, arroz e pão viram porção pequena.","For those who want to reduce carbs without cutting everything: protein and salad fill the plate, rice and bread become a small portion."],
+  ["Não é zero carboidrato — com a caneta, comer pouquíssimo é o erro.","It's not zero carb — on the pen, eating very little is the mistake."],
+  ["Tem diabetes ou usa remédio pra glicose? Reduzir carboidrato muda a glicemia: ajuste com seu médico antes.","Have diabetes or use glucose medication? Reducing carbs changes blood sugar: adjust with your doctor first."],
+  ["Pra quem não tolera leite ou está nos dias de enjoo: proteína macia e sem lactose, comida fria ou morna, pouquinho várias vezes.","For those who don't tolerate milk or are on nausea days: soft lactose-free protein, cold or warm food, a little at a time several times."],
+  ["Salada crua em grande quantidade pode estufar no dia do enjoo: prefira couve e espinafre refogados, em porção pequena.","Lots of raw salad can bloat you on a nausea day: prefer sautéed collards and spinach, in a small portion."],
+  ["comece pela tradicional comum e barata","start with the regular, affordable traditional one"],
+  ["ou a vegana comum","or the regular vegan one"],["se você não come produto animal","if you don't eat animal products"],
+  ["some as folhas orgânicas da feira quando der, e monte seu dia na calculadora aqui em cima pra ver a meta encher.","add organic market greens when you can, and build your day in the calculator above to watch the goal fill up."],
+  ["Quem tem doença nos rins, diabetes ou outra condição ajusta a dieta com o médico ou a nutricionista que acompanha o tratamento.","If you have kidney disease, diabetes or another condition, adjust the diet with the doctor or dietitian following your treatment."],
+  ["Segure a garrafa cheia junto ao peito, sente pra trás como se fosse sentar na cadeira e levante. Difícil? Sente e levante da cadeira, sem as mãos se conseguir.","Hold the full bottle against your chest, sit back as if sitting on a chair and stand up. Hard? Sit and stand from the chair, without hands if you can."],
+  ["Pés afastados da parede, corpo reto, dobre e estique os braços devagar.","Feet away from the wall, body straight, bend and straighten your arms slowly."],
+  ["Deitada, pés no chão, suba o quadril e aperte o glúteo no topo por 2 segundos.","Lying down, feet on the floor, lift your hips and squeeze your glutes at the top for 2 seconds."],
+  ["Garrafa cheia em cada mão, tronco inclinado, cotovelo pra trás, como quem serra madeira.","Full bottle in each hand, torso leaning, elbow back, like sawing wood."],
+  ["Segurando na parede, suba na ponta dos pés e desça devagar.","Holding the wall, rise onto your toes and lower slowly."],
+  ["Pés na largura dos ombros, sente pra trás e desça até onde o joelho não dói, joelhos alinhados com os pés. Começando? Sente e levante da cadeira.","Feet shoulder-width apart, sit back and lower until your knees don't hurt, knees aligned with feet. Starting out? Sit and stand from the chair."],
+  ["Parede → bancada firme → joelhos no chão → chão. Corpo reto como uma tábua, desça devagar. Punho doendo? Volte um degrau.","Wall → firm counter → knees on floor → floor. Body straight like a board, lower slowly. Wrist hurting? Go back one step."],
+  ["Segure numa mesa pesada e firme ou barra baixa, corpo reto e inclinado, puxe o peito até a borda. Teste o apoio antes — nada de móvel leve ou porta.","Hold a heavy, firm table or low bar, body straight and leaning, pull your chest to the edge. Test the support first — no light furniture or doors."],
+  ["Um pé na frente, desça reto como um elevador. Segure na cadeira no começo; joelho da frente alinhado com o pé, sem cair pra dentro.","One foot in front, lower straight like an elevator. Hold the chair at first; front knee aligned with foot, not falling inward."],
+  ["Deitada, pés no chão, suba o quadril e aperte o glúteo por 2 segundos. Ficou fácil? Um pé só no chão.","Lying down, feet on the floor, lift your hips and squeeze your glutes for 2 seconds. Got easy? One foot only on the floor."],
+  ["Antebraços no chão, corpo reto da cabeça ao calcanhar, respirando normal. Comece com os joelhos no chão e suba o tempo aos poucos.","Forearms on the floor, body straight from head to heel, breathing normally. Start with knees on the floor and increase time little by little."],
+  ["É o agachamento com garrafa, só que na máquina. Pés na largura dos ombros, desça até onde for confortável e empurre sem travar o joelho no final.","It's the bottle squat, just on the machine. Feet shoulder-width apart, lower as far as comfortable and push without locking your knee at the end."],
+  ["É a flexão na parede, na máquina. Ajuste o banco pra alça ficar na altura do peito e empurre sem bater as placas na volta.","It's the wall push-up, on the machine. Adjust the seat so handles are at chest height and push without slamming the plates on return."],
+  ["É a remada com garrafa, no cabo. Peito aberto, puxe a alça até a barriga e aperte as costas por 1 segundo.","It's the bottle row, on the cable. Chest open, pull the handle to your belly and squeeze your back for 1 second."],
+  ["Estique a perna devagar e desça controlando. Carga leve a moderada — aqui manda o movimento, não o peso.","Straighten your leg slowly and lower with control. Light to moderate load — here movement rules, not weight."],
+  ["Sentada ou em pé, na máquina que tiver. Suba o máximo que der, segure 1 segundo e desça devagar.","Seated or standing, on whichever machine there is. Rise as high as you can, hold 1 second and lower slowly."],
+  ["Na máquina, carga leve. Na prancha, joelhos no chão vale — o importante é o corpo reto, sem prender a respiração.","On the machine, light load. In plank, knees on floor counts — what matters is a straight body, without holding your breath."],
+  ["Dobre o joelho puxando o apoio pra trás, devagar. É o parceiro da ponte de glúteo de casa.","Bend your knee pulling the pad back, slowly. It's the partner of the home glute bridge."],
+  ["Puxe a barra até a altura do queixo/peito, peito aberto, sem balançar o corpo. Suba controlando.","Pull the bar to chin/chest height, chest open, without swinging your body. Rise with control."],
+  ["É a ponte de glúteo, com carga. Aperte o glúteo no topo por 2 segundos. Não tem a máquina? Faça a ponte no chão com uma anilha leve no quadril.","It's the glute bridge, with load. Squeeze your glutes at the top for 2 seconds. No machine? Do the bridge on the floor with a light plate on your hips."],
+  ["Empurre pra cima sem travar o cotovelo. Carga leve: ombro gosta de movimento bem feito, não de peso.","Push up without locking your elbow. Light load: shoulders like well-done movement, not weight."],
+  ["Cotovelo colado no corpo, suba e desça devagar, sem balançar.","Elbow glued to your body, rise and lower slowly, without swinging."],
+  ["Cotovelo parado do lado do corpo, só o antebraço se mexe. É o músculo do “tchauzinho” — ele agradece.","Elbow still beside your body, only the forearm moves. It's the “bye-bye” muscle — it thanks you."],
+  ["Como usar a ficha: alterne A → B → A → B","How to use the plan: alternate A → B → A → B"],
+  ["com pelo menos 1 dia de descanso entre um treino e outro.","with at least 1 rest day between workouts."],
+  ["Comece com 5 minutos de bicicleta ou esteira leve pra aquecer.","Start with 5 minutes of bike or light treadmill to warm up."],
+  ["Na primeira vez em cada máquina, peça pro instrutor da academia ajustar o banco e mostrar o movimento — é o trabalho dele, não tenha vergonha.","The first time on each machine, ask the gym instructor to adjust the seat and show the movement — that's their job, don't be shy."],
+  ["Leve esta ficha no celular.","Take this plan on your phone."],
+  ["Treina 2× na semana (o mínimo que funciona)","Train 2× a week (the minimum that works)"],
+  ["Treina 3× na semana (quando já pegou o ritmo)","Train 3× a week (when you've got the rhythm)"],
+  ["Segunda: Ficha A · Quinta: Ficha B","Monday: Plan A · Thursday: Plan B"],
+  ["Nos outros dias, caminhada de 15 minutos. Na semana seguinte, repete igual.","On other days, a 15-minute walk. The next week, repeat the same."],
+  ["Segunda: A · Quarta: B · Sexta: A","Monday: A · Wednesday: B · Friday: A"],
+  ["Na outra semana: B · A · B","The other week: B · A · B"],["Nunca dois dias seguidos sem descanso.","Never two days in a row without rest."],
+  ["Qual carga usar?","What load to use?"],
+  ["Na 1ª semana, carga leve, só pra aprender o movimento.","In week 1, light load, just to learn the movement."],
+  ["Depois, a carga certa é aquela em que as últimas 2 repetições ficam difíceis","Then, the right load is the one where the last 2 reps get hard"],
+  ["mas você termina a série com a postura boa — sem precisar parar no meio.","but you finish the set with good posture — without stopping in the middle."],
+  ["Quando aumentar a carga?","When to increase the load?"],
+  ["Quando você completar o número maior de repetições em todas as séries (ex.: 12, 12 e 12) com boa postura, na próxima vez aumente o menor peso que a máquina deixar","When you complete the highest rep number in every set (e.g.: 12, 12 and 12) with good posture, next time increase by the smallest weight the machine allows"],
+  ["Subir devagar é o que protege o músculo sem machucar.","Increasing slowly is what protects muscle without injury."],
+  ["Anote a carga de cada máquina","Write down each machine's load"],
+  ["Use o campo “carga” em cada exercício da lista aqui em cima e toque em “Copiar este treino” pra colar nas notas do celular ou no seu WhatsApp.","Use the “load” field in each exercise in the list above and tap “Copy this workout” to paste into your phone notes or WhatsApp."],
+  ["Sem anotar, você não sabe se está evoluindo.","Without writing it down, you don't know if you're progressing."],
+  ["Descanso entre séries","Rest between sets"],
+  ["60 a 90 segundos nos exercícios grandes (aparelho de empurrar com as pernas, puxada, remada) e 60 segundos nos pequenos.","60 to 90 seconds on big exercises (leg press, pulldown, row) and 60 seconds on small ones."],
+  ["O treino guiado aqui em cima já conta esse tempo pra você.","The guided workout above already counts this time for you."],
+  ["Devagar ganha de pesado","Slow beats heavy"],
+  ["Suba em 2 segundos e desça em 2 segundos, sem soltar o peso de uma vez.","Rise in 2 seconds and lower in 2 seconds, without dropping the weight at once."],
+  ["Movimento controlado trabalha o músculo e poupa a articulação.","Controlled movement works the muscle and spares the joint."],
+  ["Depois do treino","After training"],
+  ["Na próxima refeição, proteína primeiro — como no cardápio aqui em cima.","At the next meal, protein first — like in the menu above."],
+  ["É a dupla treino + proteína que segura o músculo; um sem o outro rende metade.","It's the training + protein duo that holds muscle; one without the other yields half."],
+  ["O exercício de casa vira qual máquina?","The home exercise becomes which machine?"],
+  ["É o mesmo músculo trabalhado — só muda a ferramenta.","It's the same muscle worked — only the tool changes."],
+  ["Se um dia não der pra ir à academia, faça a versão de casa e não perca a semana:","If one day you can't go to the gym, do the home version and don't lose the week:"],
+  ["Não foi à academia? → Faça o treino de casa no mesmo dia. Constância vence o lugar.","Didn't go to the gym? → Do the home workout the same day. Consistency beats place."],
+  ["Calistenia é treinar com o peso do próprio corpo — sem garrafa, sem máquina, sem mensalidade.","Calisthenics is training with your own body weight — no bottle, no machine, no membership."],
+  ["Dá pra fazer na sala, no quintal ou na praça, em 20 a 30 minutos, 2 a 3× por semana, com 1 dia de descanso entre os treinos.","You can do it in the living room, yard or park, in 20 to 30 minutes, 2 to 3× a week, with 1 rest day between workouts."],
+  ["O segredo não é fazer o exercício mais difícil: é fazer o nível certo pra você hoje e subir um degrau de cada vez.","The secret isn't doing the hardest exercise: it's doing the right level for you today and climbing one step at a time."],
+  ["Progressão simples: suba um degrau de cada vez","Simple progression: climb one step at a time"],
+  ["A regra é a mesma pra todos os exercícios: quando você completar o número maior de repetições (ou o tempo maior) em todas as séries, em 2 treinos seguidos","The rule is the same for all exercises: when you complete the highest rep number (or longest time) in every set, in 2 workouts in a row"],
+  ["com a postura boa — aí sim sobe pro próximo degrau.","with good posture — then climb to the next step."],
+  ["Se o degrau novo ficar pesado demais, volte um e junte mais repetições.","If the new step is too heavy, go back one and add more reps."],
+  ["Sem pressa: tendão e articulação demoram mais pra fortalecer que o músculo.","No rush: tendons and joints take longer to strengthen than muscle."],
+  ["Flexão de braço","Push-up"],["Barra adaptada (remada invertida)","Adapted bar (inverted row)"],["Afundo","Lunge"],
+  ["Cuidado com as articulações","Care for your joints"],["Aqueça 3 a 5 minutos","Warm up 3 to 5 minutes"],
+  ["Joelho alinhado com o pé","Knee aligned with foot"],["Punho doendo na flexão?","Wrist hurting in push-ups?"],
+  ["Devagar e sem tranco","Slow and without jerking"],["Dor na junta é sinal de parar","Joint pain is a sign to stop"],
+  ["Calistenia ou garrafa de água?","Calisthenics or water bottle?"],
+  ["Esta ficha é um ponto de partida pra quem está começando e usa a caneta com acompanhamento médico.","This plan is a starting point for beginners using the pen with medical care."],
+  ["Quem tem problema no joelho, na coluna, no coração ou outra condição ajusta os exercícios com o médico, o fisioterapeuta ou o profissional de educação física que acompanha o tratamento.","If you have knee, spine, heart or another condition, adjust exercises with the doctor, physiotherapist or physical education professional following your treatment."],
+  ["Sentiu dor aguda na articulação? Pare aquele exercício e peça orientação — dor muscular leve no dia seguinte é normal, dor na junta não é.","Felt sharp joint pain? Stop that exercise and get guidance — mild muscle soreness the next day is normal, joint pain is not."],
+  ["Três cuidados simples que fazem diferença com a caneta: beber água ao longo do dia (a sede some junto com a fome), dormir bem (sono ruim aumenta a fome e atrapalha o músculo) e tirar 1 foto por semana pra enxergar o progresso que a balança não mostra.","Three simple care points that make a difference on the pen: drink water through the day (thirst disappears along with hunger), sleep well (bad sleep increases hunger and hurts muscle) and take 1 photo per week to see progress the scale doesn't show."],
+  ["Mesma hora pra deitar e acordar","Same time to go to bed and wake up"],["até no fim de semana. O corpo gosta de rotina.","even on weekends. The body likes routine."],
+  ["Celular longe da cama na última meia hora. Luz e vídeo acordam o cérebro.","Phone away from bed in the last half hour. Light and video wake the brain."],
+  ["Café só até o meio da tarde. Café, chá preto e energético no fim do dia roubam o sono da noite.","Coffee only until mid-afternoon. Coffee, black tea and energy drinks late in the day steal the night's sleep."],
+  ["Jantar leve e não muito tarde. Com a caneta, refeição pesada à noite piora o enjoo e o refluxo.","Light dinner, not too late. On the pen, a heavy meal at night worsens nausea and reflux."],
+  ["Quarto escuro, fresco e quieto. Cortina fechada e ventilador já resolvem pra maioria.","Dark, cool, quiet bedroom. Closed curtains and a fan solve it for most people."],
+  ["Ronco forte, acordar sufocada, ou sono que nunca descansa mesmo dormindo 8 horas: conte pro seu médico. Pode ser apneia do sono, e isso tem tratamento.","Loud snoring, waking up gasping, or sleep that never rests you even after 8 hours: tell your doctor. It could be sleep apnea, and that has treatment."],
+  ["Mesmo dia, mesma hora","Same day, same time"],["Mesmo lugar e mesma luz","Same place and same light"],["Mesma roupa","Same clothes"],
+  ["Celular parado, na altura do peito","Phone still, at chest height"],["3 poses, rapidinho","3 poses, quickly"],
+  ["Guarde num álbum só seu","Keep it in your own album"],["Como comparar (sem se enganar)","How to compare (without fooling yourself)"],
+  ["Compare de 4 em 4 semanas","Compare every 4 weeks"],["não de semana em semana.","not week to week."],
+  ["Olhe a roupa e a cintura","Look at clothes and waist"],["não só o rosto.","not just the face."],
+  ["Se quiser, some a fita métrica: meça a cintura na altura do umbigo, 1× por semana, no mesmo horário da foto. Anote do lado da foto.","If you like, add a tape measure: measure your waist at navel height, 1× per week, at the same time as the photo. Write it beside the photo."],
+  ["Semana sem diferença não é fracasso.","A week with no difference is not failure."],
+  ["Retenção de água, ciclo menstrual e intestino preso escondem o progresso por alguns dias. Continue o plano e compare na próxima.","Water retention, menstrual cycle and constipation hide progress for a few days. Continue the plan and compare next time."],
+  ["Nessa fase, muitas mulheres entram na perimenopausa: o ciclo muda, o sono piora, a gordura se junta mais na barriga e o músculo começa a diminuir aos poucos.","In this phase, many women enter perimenopause: the cycle changes, sleep worsens, fat gathers more on the belly and muscle starts decreasing little by little."],
+  ["É a melhor hora de criar sua reserva de força — o músculo que você constrói agora é o que vai te proteger aos 50, 60 e além.","It's the best time to build your strength reserve — the muscle you build now is what will protect you at 50, 60 and beyond."],
+  ["Na menopausa, a queda do estrogênio acelera a perda de osso e de músculo, a cintura aumenta com mais facilidade e os calorões podem roubar o sono.","In menopause, the drop in estrogen accelerates bone and muscle loss, the waist grows more easily and hot flashes can steal sleep."],
+  ["A caneta ajuda no peso — mas, sem proteína e força, o risco é emagrecer com o corpo mole e o osso fraco. É exatamente isso que este plano evita.","The pen helps with weight — but, without protein and strength, the risk is losing weight with a soft body and weak bones. That's exactly what this plan avoids."],
+  ["Aqui o objetivo maior é a sua independência: levantar da cadeira sem ajuda, subir escada, carregar a sacola do mercado e não cair.","Here the biggest goal is your independence: get up from the chair without help, climb stairs, carry the grocery bag and not fall."],
+  ["A perda natural de músculo dessa fase, somada à pouca fome da caneta, pede cuidado redobrado — e começar devagar funciona em qualquer idade.","This phase's natural muscle loss, added to the pen's low hunger, asks for extra care — and starting slowly works at any age."],
+  ["Proteína sem pular refeição","Protein without skipping meals"],["Força com progressão","Progressive strength"],
+  ["Sono em dia","Sleep on track"],["O ciclo mudou? Conte pra sua médica","Cycle changed? Tell your doctor"],
+  ["Osso na pauta","Bone on the agenda"],["Força é o seu remédio de músculo e osso","Strength is your muscle and bone medicine"],
+  ["Calorão e sono","Hot flashes & sleep"],["Coração e cintura","Heart & waist"],
+  ["Proteína em toda refeição","Protein at every meal"],["Sentar, levantar e equilibrar","Sit, stand & balance"],
+  ["Casa segura contra queda","Fall-safe home"],["Remédios e exames revisados","Medications & tests reviewed"],
+  ["Proteína primeiro, sempre","Protein first, always"],["Cálcio no prato","Calcium on the plate"],
+  ["Vitamina D com exame","Vitamin D with a test"],["Articulação respeitada","Joints respected"],
+  ["Equilíbrio também se treina","Balance is trained too"],["Exames e preventivos em dia","Tests & screenings up to date"],
+  ["Procure sua médica sem esperar:","See your doctor without waiting:"],
+  ["calculadora de meta","goal calculator"],["casa, calistenia ou academia","home, calisthenics or gym"],
+  ["meta de proteína","protein goal"],["treino em casa com cadeira e parede","home workout with chair and wall"],
+  ["treino de casa ou a ficha de academia","home workout or the gym plan"]
+  );
+  PHRASES.sort(function(a,b){return b[0].length-a[0].length;});
+  function translateString(s){
+    var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/); if(!m||!m[2]) return s;
+    var core=m[2];
+    if(Object.prototype.hasOwnProperty.call(EXACT,core)) return m[1]+EXACT[core]+m[3];
+    var out=core;
+    for(var i=0;i<PHRASES.length;i++){
+      var p=PHRASES[i];
+      if(out.indexOf(p[0])===-1) continue;
+      var esc=p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      var re=new RegExp("(^|[^A-Za-z\u00C0-\u00FF])"+esc+"(?![A-Za-z\u00C0-\u00FF])","g");
+      out=out.replace(re,function(mm,pre){return pre+p[1];});
+    }
+    return m[1]+out+m[3];
+  }
+  var lang="pt", origText=new WeakMap(), lastEN=new WeakMap(), origAttr=new WeakMap(), busy=false;
+  function skipNode(node){
+    var el=node.nodeType===1?node:node.parentElement;
+    while(el){
+      if(el.classList&&(el.classList.contains("lang-switch")||el.classList.contains("lang-label"))) return true;
+      if(el.classList&&el.classList.contains("assist-msg")&&el.classList.contains("me")) return true;
+      if(el.tagName==="SCRIPT"||el.tagName==="STYLE") return true;
+      el=el.parentElement;
+    }
+    return false;
+  }
+  function translateTextNode(node){
+    if(skipNode(node)) return;
+    var cur=node.nodeValue;
+    if(!cur||!cur.trim()) return;
+    if(lastEN.get(node)===cur) return;
+    origText.set(node,cur);
+    var en=translateString(cur);
+    lastEN.set(node,en);
+    if(en!==cur) node.nodeValue=en;
+  }
+  var ATTRS=["placeholder","aria-label","title","alt"];
+  function translateAttrs(el){
+    if(!el.getAttribute||skipNode(el)) return;
+    ATTRS.forEach(function(a){
+      var v=el.getAttribute(a); if(!v) return;
+      var rec=origAttr.get(el)||{};
+      if(rec[a]&&rec[a].en===v) return;
+      rec[a]={pt:v,en:translateString(v)};
+      origAttr.set(el,rec);
+      if(rec[a].en!==v) el.setAttribute(a,rec[a].en);
+    });
+  }
+  function walk(root){
+    if(root.nodeType===3){ translateTextNode(root); return; }
+    if(root.nodeType!==1) return;
+    translateAttrs(root);
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+    var n;
+    while((n=tw.nextNode())){
+      if(n.nodeType===3) translateTextNode(n); else translateAttrs(n);
+    }
+  }
+  function restore(){
+    busy=true;
+    var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+    var n;
+    while((n=tw.nextNode())){
+      if(n.nodeType===3){
+        var pt=origText.get(n);
+        if(pt!==undefined&&n.nodeValue===lastEN.get(n)) n.nodeValue=pt;
+      }else{
+        var rec=origAttr.get(n);
+        if(rec) ATTRS.forEach(function(a){ if(rec[a]&&n.getAttribute(a)===rec[a].en) n.setAttribute(a,rec[a].pt); });
+      }
+    }
+    busy=false;
+  }
+  var observer=new MutationObserver(function(muts){
+    if(lang!=="en"||busy) return;
+    busy=true;
+    muts.forEach(function(mu){
+      if(mu.type==="characterData") translateTextNode(mu.target);
+      else mu.addedNodes.forEach(function(nd){ walk(nd); });
+    });
+    busy=false;
+  });
+  function setLang(l){
+    lang=(l==="en")?"en":"pt";
+    document.documentElement.lang=(lang==="en")?"en":"pt-BR";
+    document.title=(lang==="en")?"GLP-1: Keep Your Muscle — Interactive Guide":"Caneta Sem Perder Músculo — Guia Interativo";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"),function(b){
+      var on=b.getAttribute("data-set-lang")===lang;
+      b.classList.toggle("on",on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    if(lang==="en"){ busy=true; walk(document.body); busy=false; }
+    else restore();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"),function(b){
+    b.addEventListener("click",function(){ setLang(b.getAttribute("data-set-lang")); });
+  });
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  var q=(location.search||"").match(/[?&]lang=(en|pt)\b/);
+  if(q) setLang(q[1]);
 })();
 </script>
 </body>

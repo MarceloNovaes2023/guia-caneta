@@ -862,6 +862,27 @@ body.sector-mode .hero{padding:30px 0 44px}
 .menu-btn{background:linear-gradient(120deg,#00b8a9,#009688);box-shadow:0 10px 24px rgba(0,184,169,.35),inset 0 1px 0 rgba(255,255,255,.55)}
 
 @media print{nav,.cta-row,.row-btns,.tabs,.remind-banner{display:none}section{padding:24px 0}.extra,.fold{border:none}}
+
+/* ===== Monte seu dia: tocar numa categoria MOSTRA os alimentos na tela ===== */
+.plate-hint{margin-top:20px;font-size:1.08rem;font-weight:700}
+.plate-check{margin-top:10px}
+.plate-check button{border:2px solid var(--line);border-radius:999px;padding:11px 16px;min-height:52px;
+  font:inherit;font-weight:800;background:var(--surface);color:var(--muted);cursor:pointer;
+  box-shadow:0 5px 14px rgba(255,120,40,.14);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+.plate-check button:hover{transform:translateY(-2px);border-color:#ff8a1e;color:var(--ink)}
+.plate-check button:active{transform:scale(.95)}
+.plate-check button.done{background:linear-gradient(135deg,#c6f542,#8fe000);border-color:#8fe000;color:#2c4a05}
+.plate-check button.viewing{border-color:var(--coral);color:var(--ink);box-shadow:0 10px 22px rgba(255,59,31,.28)}
+.plate-check button.done.viewing{color:#2c4a05}
+.food-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.food-filters .chip-btn{padding:12px 10px;min-height:56px;font-size:1rem;line-height:1.25}
+@media(min-width:760px){.food-filters{display:flex}.food-filters .chip-btn{padding:12px 19px}}
+.food-count{background:linear-gradient(135deg,#eaffc4,#d8f79a);color:#2c4a05;border:2px solid #a8e10c;
+  border-radius:18px;padding:15px 17px;font-size:1.1rem;line-height:1.5;margin-top:18px;
+  scroll-margin-top:190px}
+@media(max-width:760px){.food-count{scroll-margin-top:300px}}
+.food-count.flash{animation:planFlash 1.2s ease}
 </style>
 </head>
 <body>
@@ -999,12 +1020,13 @@ body.sector-mode .hero{padding:30px 0 44px}
     </div>
     <div class="progress" role="progressbar" aria-label="Progresso da meta de proteína" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
     <div class="feedback" id="feedback">Comece pelo café da manhã: 2 ovos já são 12 g. Toque no + e veja a barra, a proteína e as calorias andarem. 👇</div>
-    <div class="plate-check" id="plateCheck" aria-label="O que já tem no seu dia">
-      <span data-check="proteina">○ Proteína</span><span data-check="salada">○ Salada ou folha</span><span data-check="legume">○ Legume</span><span data-check="acomp">○ Acompanhamento</span><span data-check="fruta">○ Fruta</span><span data-check="doce">○ Docinho vegano (se quiser)</span>
+    <p class="plate-hint">👇 <b>Toque</b> em Proteína, Salada, Legume… pra ver os alimentos e escolher:</p>
+    <div class="plate-check" id="plateCheck" role="group" aria-label="Escolher alimentos por tipo">
+      <button type="button" data-check="proteina" aria-pressed="false">○ Proteína</button><button type="button" data-check="salada" aria-pressed="false">○ Salada ou folha</button><button type="button" data-check="legume" aria-pressed="false">○ Legume</button><button type="button" data-check="acomp" aria-pressed="false">○ Acompanhamento</button><button type="button" data-check="fruta" aria-pressed="false">○ Fruta</button><button type="button" data-check="doce" aria-pressed="false">○ Docinho vegano (se quiser)</button>
     </div>
     <label for="foodSearch" style="font-weight:800;display:block;margin-top:22px">🔎 Procurar um alimento</label>
     <input class="fair-search food-search" id="foodSearch" type="search" inputmode="search" placeholder="Ex.: escarola, brócolis, batata-doce, espinafre, tofu, brigadeiro vegano…" autocomplete="off" style="margin-top:8px">
-    <div class="row-btns" role="group" aria-label="Filtrar alimentos por tipo">
+    <div class="row-btns food-filters" role="group" aria-label="Filtrar alimentos por tipo">
       <button class="chip-btn on" type="button" data-filter="popular" aria-pressed="true">⭐ Mais usados</button>
       <button class="chip-btn" type="button" data-filter="all" aria-pressed="false">Todos</button>
       <button class="chip-btn" type="button" data-filter="proteina" aria-pressed="false">🍗 Proteínas</button>
@@ -2064,21 +2086,40 @@ body.sector-mode .hero{padding:30px 0 44px}
     });
     CATS.forEach(function(c){ headings[c[0]].hidden=!shownByCat[c[0]]; });
     $("foodEmpty").hidden=shown>0;
+    var FILTER_LABELS={popular:"⭐ Mais usados",all:"Todos os alimentos",proteina:"🍗 Proteínas",salada:"🥗 Saladas e folhas",legume:"🥦 Legumes e vegetais",acomp:"🍠 Acompanhamentos",fruta:"🍌 Frutas",doce:"🍰 Doces veganos",vegan:"🌱 Só vegano"};
     $("foodCount").textContent=foodQuery
-      ? "Busca: "+shown+" alimento(s) encontrado(s), de "+FOODS.length+" no painel."
-      : "Mostrando "+shown+" de "+FOODS.length+" alimentos.";
+      ? "🔎 Busca — "+shown+" alimento(s) encontrado(s) aqui embaixo 👇 Toque no + pra colocar no seu dia."
+      : FILTER_LABELS[currentFilter]+" — "+shown+" alimentos aqui embaixo 👇 Toque no + do que você gosta pra colocar no seu dia.";
   }
-  function setFilter(mode){
+  function showFoodsNow(){
+    var banner=$("foodCount");
+    banner.classList.remove("flash"); void banner.offsetWidth; banner.classList.add("flash");
+    banner.scrollIntoView({behavior:"instant",block:"start"});
+  }
+  function setFilter(mode,scroll){
     currentFilter=mode;
     Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
       var on=b.getAttribute("data-filter")===mode;
       b.className="chip-btn"+(on?" on":"");
       b.setAttribute("aria-pressed",on?"true":"false");
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(el){
+      var on=el.getAttribute("data-check")===mode;
+      el.classList.toggle("viewing",on);
+      el.setAttribute("aria-pressed",on?"true":"false");
+    });
     applyFoodView();
+    if(scroll) showFoodsNow();
+  }
+  function pickCategory(mode){
+    $("foodSearch").value=""; foodQuery="";
+    setFilter(mode,true);
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
-    b.addEventListener("click",function(){ setFilter(b.getAttribute("data-filter")); });
+    b.addEventListener("click",function(){ pickCategory(b.getAttribute("data-filter")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(el){
+    el.addEventListener("click",function(){ pickCategory(el.getAttribute("data-check")); });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto-filter]"),function(a){
     a.addEventListener("click",function(){ $("foodSearch").value=""; foodQuery=""; setFilter(a.getAttribute("data-goto-filter")); });
@@ -2107,7 +2148,7 @@ body.sector-mode .hero{padding:30px 0 44px}
     Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(el){
       var cat=el.getAttribute("data-check"), label="";
       CATS.forEach(function(c){ if(c[0]===cat) label=c[2]; });
-      el.className=byCat[cat]?"done":"";
+      el.className=(byCat[cat]?"done":"")+(currentFilter===cat?" viewing":"");
       el.textContent=(byCat[cat]?"✓ ":"○ ")+label+(cat==="doce"?" (se quiser)":"");
     });
     var list=$("plateList"); list.innerHTML="";
@@ -3394,6 +3435,7 @@ body.sector-mode .hero{padding:30px 0 44px}
   "Toque no":"Tap the",
   "de proteína no dia":"of protein in your day","calorias do dia montado":"calories in your built day",
   "Comece pelo café da manhã: 2 ovos já são 12 g. Toque no + e veja a barra, a proteína e as calorias andarem. 👇":"Start with breakfast: 2 eggs are already 12 g. Tap + and watch the bar, protein and calories move. 👇",
+  "em Proteína, Salada, Legume… pra ver os alimentos e escolher:":"on Protein, Salad, Vegetable… to see the foods and choose:",
   "○ Proteína":"○ Protein","○ Salada ou folha":"○ Salad or greens","○ Legume":"○ Vegetable","○ Acompanhamento":"○ Side dish","○ Fruta":"○ Fruit","○ Docinho vegano (se quiser)":"○ Vegan sweet (if you like)",
   "🔎 Procurar um alimento":"🔎 Search for a food","⭐ Mais usados":"⭐ Most used","Todos":"All","🍗 Proteínas":"🍗 Proteins",
   "🥗 Saladas e folhas":"🥗 Salads & greens","🥦 Legumes e vegetais":"🥦 Vegetables","🍠 Acompanhamentos":"🍠 Side dishes","🍌 Frutas":"🍌 Fruits","🌱 Só vegano":"🌱 Vegan only",
@@ -3560,6 +3602,9 @@ body.sector-mode .hero{padding:30px 0 44px}
   ["Um lanche proteico ou um reforço no jantar fecha o dia.","A protein snack or a boost at dinner closes the day."],
   ["Uma proteína forte no almoço — frango, sardinha, tofu ou proteína de soja — resolve metade disso.","A strong protein at lunch — chicken, sardines, tofu or soy protein — solves half of that."],
   ["você está em","you are at"],["total até agora:","total so far:"],["Total:","Total:"],
+  ["alimento(s) encontrado(s) aqui embaixo 👇 Toque no + pra colocar no seu dia.","food(s) found right below 👇 Tap + to add it to your day."],
+  ["alimentos aqui embaixo 👇 Toque no + do que você gosta pra colocar no seu dia.","foods right below 👇 Tap + on what you like to add it to your day."],
+  ["Todos os alimentos","All foods"],["🔎 Busca","🔎 Search"],
   ["Busca:","Search:"],["alimento(s) encontrado(s), de","food(s) found, out of"],["no painel.","in the panel."],
   ["Mostrando","Showing"],["alimentos.","foods."],["alimento colocado por você","food added by you"],
   ["Pra fechar o dia, ainda falta escolher:","To complete the day, you still need to choose:"],
@@ -3987,7 +4032,7 @@ body.sector-mode .hero{padding:30px 0 44px}
   ["Sua pergunta sobre o guia","Your question about the guide"],["Fechar o assistente","Close the assistant"],
   ["Assistente do guia","Guide assistant"],["Perguntas rápidas","Quick questions"],["Seções do guia","Guide sections"],
   ["Abrir o treino em casa","Open the home workout"],["Abrir o treino de calistenia","Open the calisthenics workout"],["Abrir a ficha de academia","Open the gym plan"],
-  ["Progresso da meta de proteína","Protein goal progress"],["O que já tem no seu dia","What's already in your day"],
+  ["Progresso da meta de proteína","Protein goal progress"],["O que já tem no seu dia","What's already in your day"],["Escolher alimentos por tipo","Choose foods by type"],
   ["Filtrar alimentos por tipo","Filter foods by type"],["Tipo de cardápio","Menu type"],["Dias da semana","Days of the week"],
   ["Qual ficha de academia","Which gym plan"],["Progresso da água do dia","Daily water progress"],
   ["Diminuir a meta de copos","Decrease the glass goal"],["Aumentar a meta de copos","Increase the glass goal"],

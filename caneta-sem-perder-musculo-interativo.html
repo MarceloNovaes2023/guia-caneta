@@ -910,6 +910,14 @@ body.sector-mode .hero{padding:30px 0 44px}
 .food .stepper output{min-width:36px;text-align:center;font-family:Sora,sans-serif;font-size:1.3rem;font-weight:800}
 .food .stepper .plus-btn{flex:1;height:54px;border-radius:999px;font-size:1.14rem;font-weight:800;letter-spacing:.01em}
 .food.selected .food-photo{border-color:#ff3b1f}
+/* Correção celular (Safari iPhone): botão flutuante Perguntar cortado à direita. Overflow horizontal de qualquer seção alargava a página e empurrava o botão fixo para fora da tela. */
+html,body{overflow-x:clip;max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+main,section,.wrap{min-width:0}
+img,video,iframe{max-width:100%}
+.assist-btn{right:max(16px,env(safe-area-inset-right,0px));width:auto;max-width:calc(100vw - 32px);white-space:nowrap}
+.assist-panel{right:max(16px,env(safe-area-inset-right,0px));max-width:calc(100vw - 24px)}
+@media(max-width:560px){.assist-btn{right:max(12px,env(safe-area-inset-right,0px));max-width:calc(100vw - 24px)}.assist-panel{right:max(12px,env(safe-area-inset-right,0px));left:12px;width:auto}}
 </style>
 </head>
 <body>
